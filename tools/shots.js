@@ -125,8 +125,43 @@ async function compare(){
   return report;
 }
 
+/* WIDE=1: the port alone, at phone widths. There's no prototype to compare
+   with — it was only ever 960 wide — so the check is that the drawing covers
+   the whole wider view: Godot clears to magenta here, and any magenta pixel
+   left is a strip some drawing function didn't reach. */
+async function wideShots(){
+  const page = await (await chromium.launch()).newPage();
+  let bad = false;
+  for (const width of [1169, 1200]){
+    const spec = path.join(OUT, 'spec.json');
+    fs.writeFileSync(spec, JSON.stringify({ out: OUT, width, spots: SPOTS }, null, 1));
+    const r = spawnSync(GODOT, ['--path', path.resolve(__dirname, '..', 'game'), '--', '--shots=' + spec],
+                        { encoding: 'utf8', timeout: 120000 });
+    if (r.status !== 0){ console.log('godot exit', r.status); bad = true; }
+    for (const s of SPOTS){
+      const f = path.join(OUT, `${s.name}.wide${width}.png`);
+      if (!fs.existsSync(f)){ console.log(`${s.name} at ${width}: MISSING  FAIL`); bad = true; continue; }
+      const res = await page.evaluate(async src => {
+        const i = await new Promise(r => { const im = new Image(); im.onload = () => r(im); im.src = 'data:image/png;base64,' + src; });
+        const c = document.createElement('canvas'); c.width = i.width; c.height = i.height;
+        const x = c.getContext('2d'); x.drawImage(i, 0, 0);
+        const d = x.getImageData(0, 0, i.width, i.height).data;
+        let magenta = 0;
+        for (let k = 0; k < d.length; k += 4) if (d[k] > 240 && d[k+1] < 15 && d[k+2] > 240) magenta++;
+        return { w: i.width, h: i.height, magenta };
+      }, fs.readFileSync(f).toString('base64'));
+      const ok = res.magenta === 0 && res.w === width;
+      if (!ok) bad = true;
+      console.log(`${s.name.padEnd(15)}${width}x${res.h}   unpainted pixels ${String(res.magenta).padStart(6)}   ${ok ? 'PASS' : 'FAIL'}`);
+    }
+  }
+  await page.context().browser().close();
+  process.exit(bad ? 1 : 0);
+}
+
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
+  if (process.env.WIDE) return wideShots();
   await prototypeShots();
   const status = godotShots();
   const report = await compare();

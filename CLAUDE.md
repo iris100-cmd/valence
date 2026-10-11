@@ -57,6 +57,8 @@ When you change combat, geometry or balance, **write the script that would catch
 
 **Drawing is the prototype's code, through a canvas stand-in.** `render/canvas2d.gd` implements the slice of CanvasRenderingContext2D the prototype uses; `render/paint/*.gd` are line-for-line ports of its draw functions, each starting by unpacking `v.c`, `v.cam`, `v.cam_y`, `v.time` … so the body reads like the original. Same camera rule: world-layer functions subtract `cam` and never `camY`. Keep `seeded()` call order exactly as the original — every tuft and crack depends on it.
 
+**Wider screens see more world to the sides**, at the same 540 height, up to 20:9 (1200 wide) — `main.gd` `view_size_for`. Draw with `v.W` / `v.H`, never 960 / 540, except where the prototype itself wrote 540.
+
 **Looks are measured too.** `npm run shots` poses both games identically at 15 places and compares the frames (limits: mean ≤ 1.2/255, ≤ 0.4% of pixels off). Images land in `build/shots/` — look at the `.compare.png` files, but trust the numbers. `godot --path game -- --bench` prints per-layer drawing cost.
 
 ---
@@ -108,6 +110,7 @@ npm test                  # the Godot tests, headless (~6s)
 ONLY=<text> npm test      # just the tests whose file::name contains <text>
 npm run game              # play the port; npm run edit opens the Godot editor
 npm run shots             # does it look like the prototype? (opens a Godot window briefly)
+WIDE=1 npm run shots      # does the drawing cover a phone-width view?
 npm run data              # copy reference/ tables into game/data/
 npm run test:proto        # the prototype: town + reach + moves + levels (~3 min)
 node prototype/tests/<name>.js

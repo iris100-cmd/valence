@@ -42,6 +42,8 @@ func _ready() -> void:
 	hud = Hud.new()
 	add_child(hud)
 	hud.help_lines = HELP
+	get_tree().root.size_changed.connect(_fit)
+	_fit()
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--shots="):
 			_shots(a.substr(8))
@@ -102,6 +104,13 @@ func _shots(spec_path: String) -> void:
 	set_physics_process(false)
 	hud.visible = false
 	var spec: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(spec_path))
+	var width := int(spec.get("width", 960))
+	if width != 960:
+		# anything the drawing doesn't cover shows up magenta
+		RenderingServer.set_default_clear_color(Color.MAGENTA)
+		get_window().size = Vector2i(width * 2, 1080)
+		await get_tree().process_frame
+		_fit()
 	for s in spec.spots:
 		pose(sim, s)
 		sim.step(Dev.DT)
@@ -109,9 +118,10 @@ func _shots(spec_path: String) -> void:
 		await get_tree().process_frame
 		await RenderingServer.frame_post_draw
 		var img := get_viewport().get_texture().get_image()
-		if img.get_size() != Vector2i(960, 540):
-			img.resize(960, 540, Image.INTERPOLATE_BILINEAR)
-		img.save_png(spec.out.path_join(s.name + ".godot.png"))
+		var want := Vector2i(int(sim.W), 540)
+		if img.get_size() != want:
+			img.resize(want.x, want.y, Image.INTERPOLATE_BILINEAR)
+		img.save_png(spec.out.path_join(s.name + (".godot.png" if width == 960 else ".wide%d.png" % width)))
 	get_tree().quit()
 
 
@@ -201,6 +211,30 @@ func _layer(name: String, fn: Callable) -> void:
 	var t0 := Time.get_ticks_usec()
 	fn.call(view)
 	layer_us[name] = layer_us.get(name, 0) + Time.get_ticks_usec() - t0
+
+
+# ── wider screens ─────────────────────────────────────────────────────────
+# Decided at stage 1: a screen wider than 16:9 sees more of the world to
+# either side, at the same height — up to 20:9, the widest common phone
+# (1200 wide). Past that, and on anything squarer than 16:9, the extra
+# becomes bars. Height never changes: the camera's bands, the motes and
+# everything else vertical were written for 540, and stay exactly that.
+
+const MAX_ASPECT := 20.0 / 9.0
+
+
+static func view_size_for(win: Vector2) -> Vector2i:
+	var a := win.x / maxf(win.y, 1.0)
+	if a <= 16.0 / 9.0 + 1e-6:
+		return Vector2i(960, 540)
+	return Vector2i(int(round(540.0 * minf(a, MAX_ASPECT))), 540)
+
+
+func _fit() -> void:
+	var size := view_size_for(Vector2(get_window().size))
+	get_tree().root.content_scale_size = size
+	sim.W = size.x
+	sim.H = size.y
 
 
 # ── stage 1 dev keys ─────────────────────────────────────────────────────

@@ -77,7 +77,7 @@ These get written to `reference/golden.json` once, from the frozen build, with a
 - **Every control is a named action** — move, jump, light, heavy, swap 1–4, swap next, party, summon, bond, talk, map — never a raw key. Touch controls later are just another way to press the same actions. So is a controller, which Steam players expect anyway; controller bindings come almost free.
 - **Vesper is the one aimed attack.** Her basic attack aims at the mouse — the only one in the game. Aim goes through its own input: mouse on PC, right stick on a controller, and on a phone it's a milestone 2 decision (auto-aim, or drag to aim).
 - **The heavy** is right-click (or ctrl+click on a trackpad) today; it becomes the *heavy* action.
-- **Screen shapes.** Designed at 960×540 (16:9). Phones are wider (about 19.5:9) and have notches. The HUD anchors to the safe area. Whether a wider screen *sees more world* is a decision for stage 1 — the lesson-hold membrane and the sealed seam both depend on what's on screen.
+- **Screen shapes.** Designed at 960×540 (16:9). Phones are wider (about 19.5:9) and have notches. A wider screen sees more world to the sides, up to 20:9 (decided at stage 1). The HUD anchors to the safe area.
 - **Menus**: nothing that only works on hover, tap targets sized for a thumb, text readable on a six-inch screen.
 - **Performance** is measured on both phones at the end of milestone 1, in the heaviest places: the High Road (37 cutters), the Brine fight, Firstlight.
 
@@ -106,7 +106,7 @@ What it turned out to involve:
 - **For stage 3:** falling out of the bottom of the world returns you to your last safe spot however far away it is, unlike the spike return, which refuses past 520px. It can't happen in the current map (no bottomless columns), but the port keeps the 520px rule for both.
 - Everything else is in `reference/README.md`.
 
-### Stage 1 — moving through the world ✅ *built 2026-10-11 — waiting on your feel check*
+### Stage 1 — moving through the world ✅ *done 2026-10-11 — you played it: "pretty similar"*
 
 - Solids, one-ways, gratings, polarity climbing, crumbling ledges, breakable walls, camera, area names.
 - All ten characters' movement — jump, Wick's double jump, Lume's glide — and swapping.
@@ -122,6 +122,8 @@ What it turned out to involve:
 - **It looks the same, measured:** `npm run shots` photographs both games at 15 places and compares them pixel by pixel. Every place is under 1 of 255 average difference and 0.21% of pixels — what's left is edge smoothing, which the canvas does and the stand-in doesn't. It caught one real fault: electron glows painted far too bright (the Sink was at 0.96%), fixed by modelling the canvas's blur properly.
 - **Drawing is too slow for a phone.** It started at 50ms a frame; windowing the world-wide ground bands and flatness-based curve tessellation brought it to 11.6ms at worst on this Mac (`godot --path game -- --bench`). Fine for 60fps here, not on a phone 3–5× slower. The fix is known — draw what doesn't move once and keep it — and belongs in stage 5, when there's a phone to measure on.
 - **The real keys are tested**, end to end: key events go in through Godot's input, and the player has to walk, jump, swap, bond and teleport.
+
+- **Decided: a wider screen sees more world to the sides.** Same height always (every vertical number in the game was written for 540); a screen wider than 16:9 widens the view up to 20:9 — 1200 wide, the widest common phone — and bars past that. Squarer screens (a 16:10 Mac, an iPad) keep the exact 960×540 with thin bars. `WIDE=1 npm run shots` checks the drawing covers the whole view at phone widths; breaking it leaves ~70,000 pixels bare and fails.
 
 Stage 1 dev keys, until the story and menus arrive: `[` `]` change who's in the party · `B` become water (and back) · `T` / `shift+T` jump to the next / previous named place · `H` hide the key list.
 
@@ -176,7 +178,6 @@ To be planned in detail when we get there.
 
 | | When |
 |---|---|
-| Does a wider screen see more world? | Stage 1 |
 | Renderer | Stage 5, on measured numbers |
 | Touch scheme; Vesper's aim on a phone | M2 |
 | Server provider (e.g. Nakama, PlayFab, Firebase) | M4 |

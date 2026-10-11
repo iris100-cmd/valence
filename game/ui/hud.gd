@@ -36,7 +36,7 @@ func _ready() -> void:
 	_area_sub.label_settings.shadow_size = 6
 	for l in [_area_name, _area_sub]:
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		l.size = Vector2(960, 40)
+		l.size = Vector2(960, 40)        # widened to the view in _process
 		l.modulate.a = 0
 		add_child(l)
 
@@ -90,6 +90,9 @@ func show_area(a: Variant) -> void:
 
 
 func _process(delta: float) -> void:
+	var vw := get_viewport().get_visible_rect().size.x     # 960, or wider on a wider screen
+	_area_name.size.x = vw
+	_area_sub.size.x = vw
 	# the area banner: .8s fade, rising 10px as it comes in
 	var want := 1.0 if (_area_shown != null and get_parent().sim.area_now != null) else 0.0
 	_area_a = move_toward(_area_a, want, delta / 0.8)
@@ -105,7 +108,7 @@ func _process(delta: float) -> void:
 		_toast_t -= delta
 	_toast_a = move_toward(_toast_a, 1.0 if _toast_t > 0 else 0.0, delta / 0.3)
 	_toast_panel.reset_size()
-	_toast_panel.position = Vector2((960 - _toast_panel.size.x) / 2, 222 + 6 * (1 - _toast_a))
+	_toast_panel.position = Vector2((vw - _toast_panel.size.x) / 2, 222 + 6 * (1 - _toast_a))
 	_toast_panel.modulate.a = _toast_a
 
 	_status.text = status

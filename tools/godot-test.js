@@ -12,7 +12,11 @@ const GODOT = process.env.GODOT || 'godot';
 const args = ['--headless', '--path', path.resolve(__dirname, '..', 'game'),
               '--fixed-fps', '60', '-s', 'res://tests/run.gd'];
 
-const BAD = [/SCRIPT ERROR/, /Parse Error/, /Failed to load script/, /Cannot call method/, /Invalid (get|set|call|access)/];
+/* Any engine ERROR fails the run too. A clean run prints none — the first
+   one that slipped through was text drawn outside _draw(), which the
+   game would have survived and a test of it didn't notice. */
+const BAD = [/SCRIPT ERROR/, /Parse Error/, /Failed to load script/, /Cannot call method/, /Invalid (get|set|call|access)/,
+             /^ERROR:/];
 
 const child = spawn(GODOT, args, { stdio: ['ignore', 'pipe', 'pipe'] });
 let log = '';

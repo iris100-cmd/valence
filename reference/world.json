@@ -20,6 +20,8 @@
   "TOWN_X1": 8600,
   "TOWN_Y": 230,
   "CAM_TOP": -1920,
+  "CAM_BOT": 900,
+  "MAX_ENEMIES": 11,
   "SPD": 288,
   "ACC": 2400,
   "FRI": 2900,

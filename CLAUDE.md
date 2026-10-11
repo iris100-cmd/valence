@@ -51,7 +51,13 @@ When you change combat, geometry or balance, **write the script that would catch
 
 **Godot tests** live in `game/tests/test_*.gd`, extend `res://tests/lib/case.gd`, and report through `check` / `eq` / `near` — never `assert()`. `await frames(n)` runs n ticks. `res://tests/lib/reference.gd` reads `reference/`. A test that makes no checks fails; a test file with no tests fails.
 
-**The dev harness carries over** as a `Dev` autoload with the same verbs as `window.__VAL`. Tests drive the game through it.
+**The simulation is a plain object.** `core/sim/sim.gd` has no nodes, no drawing and no Godot input: `step(dt)` advances one tick, as the prototype's `step()` did. `main.gd` feeds it input and draws it; tests build one and step it thousands of times in a fraction of a second. Keep it that way — it's what makes the parity tests possible.
+
+**The dev harness** is `dev/dev.gd`, wrapping a Sim with `window.__VAL`'s verbs (`warp`, `set_party`, `swap`, `become`, `bond_now`, `geom`, `landmarks` …). `Dev.DT` is the tick: `(1000/60)/1000`, computed exactly as `reference/lib/proto.js` computes the prototype's, so the two agree to the last bit. Add probes there, not in tests.
+
+**Drawing is the prototype's code, through a canvas stand-in.** `render/canvas2d.gd` implements the slice of CanvasRenderingContext2D the prototype uses; `render/paint/*.gd` are line-for-line ports of its draw functions, each starting by unpacking `v.c`, `v.cam`, `v.cam_y`, `v.time` … so the body reads like the original. Same camera rule: world-layer functions subtract `cam` and never `camY`. Keep `seeded()` call order exactly as the original — every tuft and crack depends on it.
+
+**Looks are measured too.** `npm run shots` poses both games identically at 15 places and compares the frames (limits: mean ≤ 1.2/255, ≤ 0.4% of pixels off). Images land in `build/shots/` — look at the `.compare.png` files, but trust the numbers. `godot --path game -- --bench` prints per-layer drawing cost.
 
 ---
 
@@ -98,14 +104,17 @@ Anything over 84px is a gate, not scenery, and should be gated on the *cast* —
 
 ```bash
 npm install && npx playwright install chromium     # once; Godot 4.7: brew install --cask godot
-npm test                  # the Godot tests, headless (~1s)
+npm test                  # the Godot tests, headless (~6s)
 ONLY=<text> npm test      # just the tests whose file::name contains <text>
+npm run game              # play the port; npm run edit opens the Godot editor
+npm run shots             # does it look like the prototype? (opens a Godot window briefly)
+npm run data              # copy reference/ tables into game/data/
 npm run test:proto        # the prototype: town + reach + moves + levels (~3 min)
 node prototype/tests/<name>.js
 npm run reference         # re-extract reference/ — only if the prototype changes, which it shouldn't
 ```
 
-`npm test` runs `tools/godot-test.js`, which also fails the run on any script error in Godot's log — Godot prints those and carries on, so its exit code alone can't be trusted.
+`npm test` runs `tools/godot-test.js`, which also fails the run on any script error or engine `ERROR:` in Godot's log — Godot prints those and carries on, so its exit code alone can't be trusted. Run `godot --headless --path game --import` once after adding assets (fonts etc.).
 
 Prototype: `town.js` must print `REACHED END`; `reach.js` must print `TRAPS: none` and `PASS the puzzle cannot be walked around` and exit 0; `moves.js` is 17 assertions and all must pass.
 

@@ -20,14 +20,24 @@ docs/             the design docs (a snapshot; the claude.ai project is canonica
 
 Saves live in that browser's `localStorage` under `valence.saves.v1`, keyed by the name you type on the title card. The **SANDBOX** button on the title screen gives you every character at level 8, 999 electrons, four of every element and all the shutters open.
 
-**The Godot version:** `npm run game` runs it, `npm run edit` opens it in the Godot editor. Needs Godot 4.7 (`brew install --cask godot`). Until stage 1 of the plan lands it's a title card.
+**The Godot version:** `npm run game` runs it, `npm run edit` opens it in the Godot editor. Needs Godot 4.7 (`brew install --cask godot`).
+
+At stage 1 it's the world and moving through it — no enemies or story yet. It starts like the prototype's SANDBOX, on the works floor with every shutter up. The controls are the prototype's (A/D, space, 1–4, Tab), a controller works too, and there are a few dev keys:
+
+| | |
+|---|---|
+| `[` `]` | change which four of the ten are in the party |
+| `B` | become water, and back — water climbs walls |
+| `T` / `shift+T` | jump to the next / previous named place |
+| `H` | hide the key list |
 
 ## Running the tests
 
 ```bash
 npm install          # playwright, once
 npx playwright install chromium
-npm test             # the Godot tests, headless — about a second
+npm test             # the Godot tests, headless — a few seconds
+npm run shots        # photograph both games at 15 places and compare them
 npm run test:proto   # the prototype: story + world + moves + levels — about three minutes
 ```
 

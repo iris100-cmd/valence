@@ -106,12 +106,24 @@ What it turned out to involve:
 - **For stage 3:** falling out of the bottom of the world returns you to your last safe spot however far away it is, unlike the spike return, which refuses past 520px. It can't happen in the current map (no bottomless columns), but the port keeps the 520px rule for both.
 - Everything else is in `reference/README.md`.
 
-### Stage 1 — moving through the world
+### Stage 1 — moving through the world ✅ *built 2026-10-11 — waiting on your feel check*
 
 - Solids, one-ways, gratings, polarity climbing, crumbling ledges, breakable walls, camera, area names.
 - All ten characters' movement — jump, Wick's double jump, Lume's glide — and swapping.
 - **Tests:** jump, tap-jump, airtime, run and stop numbers for all ten and for water match `reference/golden.json`; `reach` BFS finds no traps and the puzzle can't be walked around.
 - **You check:** run the whole map with every character. Does it feel like the HTML game?
+
+What it turned out to involve:
+
+- **Movement matches to the pixel.** 91 checks across all ten characters and water — jump, tapped jump, airtime, top speed, frames to top speed, distance, stopping — plus Wick's best double jump on the same frame. Breaking the short-hop by 3% fails them.
+- **The reference clock had to be made exact.** Wick's landing sits on a knife-edge — at frame 39 his feet are at *exactly* y 460 — and the prototype's stepping clock carried rounding noise that tipped it a frame early. Both sides now step by the identical number, computed the identical way; the reference says 40 frames, and so does the port.
+- **The world is the same rectangles.** All 132 solids in play at beat 41, in the same order; the trap search gives exactly the prototype's verdict, and still finds a trap planted on purpose.
+- **Drawing is the prototype's own code, through a canvas stand-in** (`render/canvas2d.gd`), ported line by line in five modules. Two of them were ported by parallel helpers.
+- **It looks the same, measured:** `npm run shots` photographs both games at 15 places and compares them pixel by pixel. Every place is under 1 of 255 average difference and 0.21% of pixels — what's left is edge smoothing, which the canvas does and the stand-in doesn't. It caught one real fault: electron glows painted far too bright (the Sink was at 0.96%), fixed by modelling the canvas's blur properly.
+- **Drawing is too slow for a phone.** It started at 50ms a frame; windowing the world-wide ground bands and flatness-based curve tessellation brought it to 11.6ms at worst on this Mac (`godot --path game -- --bench`). Fine for 60fps here, not on a phone 3–5× slower. The fix is known — draw what doesn't move once and keep it — and belongs in stage 5, when there's a phone to measure on.
+- **The real keys are tested**, end to end: key events go in through Godot's input, and the player has to walk, jump, swap, bond and teleport.
+
+Stage 1 dev keys, until the story and menus arrive: `[` `]` change who's in the party · `B` become water (and back) · `T` / `shift+T` jump to the next / previous named place · `H` hide the key list.
 
 ### Stage 2 — fighting
 

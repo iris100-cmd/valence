@@ -193,12 +193,28 @@ function openFloor(geom, hazards, clearance){
   }
   for (const n of ['cutters', 'classes', 'balance', 'fight']) if (txt(n)) benches[n] = { raw: `runs/${n}.txt`, realTime: true };
 
+  /* the trap search is static — no timing in it — so it's exact, and the
+     port's version must say the same thing about the same geometry */
+  const reachOut = require('child_process').spawnSync('node',
+    [path.resolve(__dirname, '..', 'prototype', 'tests', 'reach.js')], { encoding: 'utf8' }).stdout;
+  fs.writeFileSync(path.join(runsDir, 'reach.txt'), reachOut);
+  const num = re => { const m = reachOut.match(re); return m ? +m[1] : null; };
+  const reach = {
+    surfaces: num(/surfaces: (\d+)/), reachable: num(/reachable: (\d+)/),
+    traps: /TRAPS \(you can get in, you cannot get out\): none/.test(reachOut) ? [] : 'see runs/reach.txt',
+    areas: Object.fromEntries([...reachOut.matchAll(/^  (.+?) +(\d+) surfaces, (all reachable|UNREACHABLE: .*)$/gm)]
+      .map(m => [m[1].trim(), { surfaces: +m[2], allReachable: m[3] === 'all reachable' }])),
+    puzzleHolds: reachOut.includes('PASS the puzzle cannot be walked around'),
+    unreachable: [...reachOut.matchAll(/^    (-?\d+)\.\.(-?\d+) @ (-?\d+)$/gm)].map(m => [+m[1], +m[2], +m[3]])
+  };
+
   const out = {
     source: sourceInfo(),
     measured: new Date().toISOString().slice(0, 10),
     method: { movement: 'lockstep, 1/60s per frame, seeded RNG', floor },
     tolerance: { movementPx: 0.5, movementFrames: 0 },
     movement,
+    reach,
     benches,
     pageErrors: p.errors
   };

@@ -28,7 +28,7 @@ const write = (name, obj) => {
 
 const CONSTANTS = ['W','H','WORLD_W','FLOOR_Y','CAVE_MOUTH','LEDGE_Y','WORKS_Y','WORKS_X0','WORKS_X1',
   'WORKS_MEZZ','WORKS_UP','WORKS_TOP','SUMMIT_Y','CATWALK_Y','UNDER_Y','SUMP_Y','TOWN_X0','TOWN_X1','TOWN_Y',
-  'CAM_TOP','SPD','ACC','FRI','GRAV','JUMP','MAX_LEVEL','MAX_PARTY','RESPAWN_SECS','CARRY_SECS','CUT_TOP',
+  'CAM_TOP','CAM_BOT','MAX_ENEMIES','SPD','ACC','FRI','GRAV','JUMP','MAX_LEVEL','MAX_PARTY','RESPAWN_SECS','CARRY_SECS','CUT_TOP',
   'MAP_CELL','CHAR_SHARE','EDIT_KEY','SAVE_KEY'];
 const WORLD = ['solids','HAZARDS','breakables','GATE','WORKS_GATE','deposits','cutters','taps','coils','doors',
   'terminals','AREAS','BOSS_LVL'];
@@ -165,6 +165,25 @@ function storyFromSource(src){
     elements: Object.keys(tables.ELEMENTS || {}).length, beats: fromSrc.beats.length,
     sayCalls: fromSrc.says.length, sayLines: fromSrc.says.reduce((a, s) => a + s.lines.length, 0)
   };
+
+  /* the world exactly as prototype/tests/reach.js sees it: a fresh game,
+     fast-forwarded to beat 41, with every solid in play — shut doors and
+     unbroken walls included. The port's world has to produce this same set
+     of rectangles before the trap search on it means anything. */
+  const r = await open({ lockstep: true });
+  await newGame(r, 'REACH');
+  await r.ev(() => { __VAL.god(); __VAL.unlock(); __VAL.skipTo(41); __VAL.clear(); });
+  await r.tick(36);
+  const reach = await r.ev(() => window.__REF.run(`({
+    beat, geom: window.__VAL.geom, doorRects: window.__VAL.doorRects,
+    doors: doors.map(d => ({id: d.id, open: !!d.open})),
+    breakables: breakables.map(b => ({id: b.id, broken: !!b.broken})),
+    gateClosed, worksGate,
+    crumbling: solids.filter(s => s.crumble && s.gone > 0).length
+  })`));
+  if (r.errors.length) p.errors.push(...r.errors);
+  await r.close();
+  write('reach.json', reach);
 
   console.log('extracting from', path.relative(process.cwd(), GAME));
   write('world.json', { constants, ...world });

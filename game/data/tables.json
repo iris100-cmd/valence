@@ -1,0 +1,2880 @@
+{
+ "CLASSES": {
+  "melee": {
+   "key": "melee",
+   "name": "MELEE",
+   "tint": "#ff9a52",
+   "light": "combo",
+   "blurb": "Three beats. The third one moves them."
+  },
+  "assassin": {
+   "key": "assassin",
+   "name": "ASSASSIN",
+   "tint": "#ff5c8a",
+   "light": "jab",
+   "blurb": "Twice as fast, half as hard — unless they have their back to you."
+  },
+  "mage": {
+   "key": "mage",
+   "name": "MAGE",
+   "tint": "#9f7cff",
+   "light": "bolt",
+   "blurb": "Never has to be there. Throws a piece of itself instead."
+  },
+  "tank": {
+   "key": "tank",
+   "name": "TANK",
+   "tint": "#6fd3a0",
+   "light": "shove",
+   "blurb": "Slow, wide, both sides at once, and nothing moves it mid-swing."
+  },
+  "support": {
+   "key": "support",
+   "name": "SUPPORT",
+   "tint": "#8fe7ff",
+   "light": "pulse",
+   "blurb": "Hits all the way round, barely hurts, and keeps the others standing."
+  }
+ },
+ "CHARS": {
+  "aqua": {
+   "id": "aqua",
+   "sym": "H",
+   "num": 1,
+   "name": "AQUA",
+   "elem": "HYDROGEN",
+   "mass": "1.008",
+   "color": "#8fe7ff",
+   "core": "#c9f4ff",
+   "rim": "#5fbede",
+   "eshell": "#4fd6e0",
+   "maxhp": 100,
+   "spd": 288,
+   "jump": -672,
+   "airJumps": 0,
+   "r": 13,
+   "shells": [
+    1
+   ],
+   "cls": "melee",
+   "rarity": "legendary",
+   "redox": "give",
+   "lightName": "Gas Slash",
+   "heavyName": "Fusion Flare",
+   "heavyCd": 6,
+   "heavy": "flare",
+   "light": {
+    "reach": 54,
+    "reach2": 62,
+    "dmg": 2,
+    "dur": 0.3,
+    "dur2": 0.34,
+    "lunge": 120
+   },
+   "note": "Woke up in the Silent Cave with no memory. Balanced at everything."
+  },
+  "wick": {
+   "id": "wick",
+   "sym": "H",
+   "num": 1,
+   "name": "WICK",
+   "elem": "HYDROGEN",
+   "mass": "1.008",
+   "color": "#ffc46b",
+   "core": "#fff0d2",
+   "rim": "#d97b28",
+   "eshell": "#ffb347",
+   "maxhp": 70,
+   "spd": 360,
+   "jump": -700,
+   "airJumps": 1,
+   "r": 11.5,
+   "shells": [
+    1
+   ],
+   "cls": "assassin",
+   "rarity": "epic",
+   "redox": "give",
+   "lightName": "Feint",
+   "heavyName": "Vanishing Act",
+   "heavyCd": 4.5,
+   "heavy": "dash",
+   "light": {
+    "reach": 44,
+    "reach2": 50,
+    "dmg": 1,
+    "dur": 0.19,
+    "dur2": 0.21,
+    "lunge": 150
+   },
+   "note": "Born in Firstlight. Young, fast, and a menace to everyone in it."
+  },
+  "oxa": {
+   "id": "oxa",
+   "sym": "O",
+   "num": 8,
+   "name": "OXA",
+   "elem": "OXYGEN",
+   "mass": "15.999",
+   "color": "#5fe0c8",
+   "core": "#c8fff2",
+   "rim": "#1c8b83",
+   "eshell": "#5fe0c8",
+   "maxhp": 138,
+   "spd": 238,
+   "jump": -620,
+   "airJumps": 0,
+   "r": 17,
+   "shells": [
+    2,
+    6
+   ],
+   "cls": "mage",
+   "rarity": "legendary",
+   "redox": "take",
+   "lightName": "O&#8322; Ball",
+   "heavyName": "Ozone Cloud",
+   "heavyCd": 7,
+   "heavy": "combust",
+   "light": {
+    "reach": 72,
+    "reach2": 82,
+    "dmg": 2,
+    "dur": 0.42,
+    "dur2": 0.46,
+    "lunge": 90
+   },
+   "note": "Slow, heavy, hits like weather."
+  },
+  "lume": {
+   "id": "lume",
+   "sym": "He",
+   "num": 2,
+   "name": "LUME",
+   "elem": "HELIUM",
+   "mass": "4.003",
+   "color": "#c9a9ff",
+   "core": "#f4ecff",
+   "rim": "#6f4bb8",
+   "eshell": "#d5bcff",
+   "maxhp": 70,
+   "spd": 302,
+   "jump": -662,
+   "airJumps": 0,
+   "r": 12,
+   "shells": [
+    2
+   ],
+   "cls": "support",
+   "rarity": "epic",
+   "redox": "none",
+   "lightName": "Settle",
+   "heavyName": "Stabilisation",
+   "heavyCd": 5,
+   "heavy": "updraft",
+   "light": {
+    "reach": 50,
+    "reach2": 56,
+    "dmg": 1,
+    "dur": 0.24,
+    "dur2": 0.26,
+    "lunge": 100
+   },
+   "glide": true,
+   "note": "Firstlight, same as Wick. Older, and spends a lot of time apologising for him."
+  },
+  "kohl": {
+   "id": "kohl",
+   "sym": "C",
+   "num": 6,
+   "name": "KOHL",
+   "elem": "CARBON",
+   "mass": "12.011",
+   "color": "#9fb3c8",
+   "core": "#eaf2f8",
+   "rim": "#37485a",
+   "eshell": "#c8d8e6",
+   "maxhp": 178,
+   "spd": 206,
+   "jump": -598,
+   "airJumps": 0,
+   "r": 18,
+   "shells": [
+    2,
+    4
+   ],
+   "cls": "tank",
+   "rarity": "legendary",
+   "redox": "none",
+   "lightName": "Lattice Break",
+   "heavyName": "Strong Bonds",
+   "heavyCd": 9,
+   "heavy": "slam",
+   "light": {
+    "reach": 66,
+    "reach2": 76,
+    "dmg": 2,
+    "dur": 0.38,
+    "dur2": 0.42,
+    "lunge": 80
+   },
+   "note": "Four bonds. Immovable. Comes down hard."
+  },
+  "rust": {
+   "id": "rust",
+   "sym": "Fe",
+   "num": 26,
+   "name": "RUST",
+   "elem": "IRON",
+   "mass": "55.845",
+   "color": "#d98a5c",
+   "core": "#ffd9c2",
+   "rim": "#7a3f22",
+   "eshell": "#e8a97e",
+   "cls": "assassin",
+   "rarity": "rare",
+   "redox": "give",
+   "maxhp": 62,
+   "spd": 344,
+   "jump": -606,
+   "airJumps": 0,
+   "r": 17.5,
+   "shells": [
+    2,
+    8,
+    14,
+    2
+   ],
+   "lightName": "Anvil Swing",
+   "heavyName": "Flake Off",
+   "heavyCd": 7,
+   "heavy": "slam",
+   "light": {
+    "reach": 68,
+    "reach2": 78,
+    "dmg": 2,
+    "dur": 0.4,
+    "dur2": 0.44,
+    "lunge": 85
+   },
+   "note": "Where fusion stops. Nothing burns past iron."
+  },
+  "vesper": {
+   "id": "vesper",
+   "sym": "Ne",
+   "num": 10,
+   "name": "VESPER",
+   "elem": "NEON",
+   "mass": "20.180",
+   "color": "#ff6bd6",
+   "core": "#ffd9f4",
+   "rim": "#a01f78",
+   "eshell": "#ff8fe0",
+   "cls": "mage",
+   "rarity": "epic",
+   "redox": "none",
+   "maxhp": 74,
+   "spd": 352,
+   "jump": -690,
+   "airJumps": 0,
+   "r": 12.5,
+   "shells": [
+    2,
+    8
+   ],
+   "lightName": "Sign Flash",
+   "heavyName": "Look At Me",
+   "heavyCd": 5,
+   "heavy": "flare",
+   "light": {
+    "reach": 52,
+    "reach2": 58,
+    "dmg": 1,
+    "dur": 0.21,
+    "dur2": 0.23,
+    "lunge": 140
+   },
+   "glide": true,
+   "note": "Noble, and loud about it. Glides."
+  },
+  "tallow": {
+   "id": "tallow",
+   "imm": "fire",
+   "sym": "Na",
+   "num": 11,
+   "name": "TALLOW",
+   "elem": "SODIUM",
+   "mass": "22.990",
+   "color": "#ffd08a",
+   "core": "#fff4dc",
+   "rim": "#a8701c",
+   "eshell": "#ffdca8",
+   "cls": "assassin",
+   "rarity": "epic",
+   "redox": "give",
+   "maxhp": 74,
+   "spd": 332,
+   "jump": -676,
+   "airJumps": 0,
+   "r": 13.5,
+   "shells": [
+    2,
+    8,
+    1
+   ],
+   "lightName": "Wrench Toss",
+   "heavyName": "Flashpoint",
+   "heavyCd": 6,
+   "heavy": "dash",
+   "light": {
+    "reach": 56,
+    "reach2": 64,
+    "dmg": 2,
+    "dur": 0.26,
+    "dur2": 0.29,
+    "lunge": 150
+   },
+   "note": "Out of the Alkali Kingdom. Do not put him in water. Everyone says it."
+  },
+  "corri": {
+   "id": "corri",
+   "sym": "Li",
+   "num": 3,
+   "name": "CORRI",
+   "elem": "LITHIUM",
+   "mass": "6.94",
+   "color": "#bfe6ff",
+   "core": "#eaf7ff",
+   "rim": "#4a7ea8",
+   "eshell": "#9fd9ff",
+   "maxhp": 76,
+   "spd": 306,
+   "jump": -666,
+   "airJumps": 0,
+   "r": 12.5,
+   "shells": [
+    2,
+    1
+   ],
+   "rarity": "legendary",
+   "redox": "give",
+   "cls": "support",
+   "lightName": "Charge",
+   "heavyName": "Thermal Runaway",
+   "heavyCd": 9,
+   "heavy": "none",
+   "light": {
+    "reach": 60,
+    "reach2": 66,
+    "dmg": 1,
+    "dur": 0.26,
+    "dur2": 0.28,
+    "lunge": 90
+   },
+   "note": "Wanted in the Alkali Kingdom. Takes electrons off whoever has too many."
+  },
+  "aurum": {
+   "id": "aurum",
+   "imm": "all",
+   "sym": "Au",
+   "num": 79,
+   "name": "AURUM",
+   "elem": "GOLD",
+   "mass": "196.97",
+   "color": "#ffc542",
+   "core": "#fff2c2",
+   "rim": "#8a5c00",
+   "eshell": "#ffd97a",
+   "cls": "tank",
+   "rarity": "legendary",
+   "redox": "give",
+   "maxhp": 196,
+   "spd": 232,
+   "jump": -640,
+   "airJumps": 0,
+   "r": 19,
+   "shells": [
+    2,
+    8,
+    18,
+    32,
+    18,
+    1
+   ],
+   "lightName": "Deadweight",
+   "heavyName": "The Silence",
+   "heavyCd": 10,
+   "heavy": "combust",
+   "light": {
+    "reach": 74,
+    "reach2": 86,
+    "dmg": 3,
+    "dur": 0.4,
+    "dur2": 0.44,
+    "lunge": 95
+   },
+   "note": "Does not tarnish, corrode, or hurry."
+  }
+ },
+ "MOVES": {
+  "wick": {
+   "onHit": {
+    "$fn": "onHit"
+   },
+   "heavy": {
+    "$fn": "heavy"
+   }
+  },
+  "oxa": {
+   "light": {
+    "$fn": "light"
+   },
+   "heavy": {
+    "$fn": "heavy"
+   }
+  },
+  "lume": {
+   "light": {
+    "$fn": "light"
+   },
+   "heavy": {
+    "$fn": "heavy"
+   }
+  },
+  "kohl": {
+   "lightCd": 0.55,
+   "onHit": {
+    "$fn": "onHit"
+   },
+   "heavy": {
+    "$fn": "heavy"
+   }
+  },
+  "rust": {
+   "heavy": {
+    "$fn": "heavy"
+   }
+  },
+  "vesper": {
+   "lightCd": 0.62,
+   "light": {
+    "$fn": "light"
+   },
+   "heavy": {
+    "$fn": "heavy"
+   }
+  },
+  "tallow": {
+   "light": {
+    "$fn": "light"
+   },
+   "heavy": {
+    "$fn": "heavy"
+   }
+  },
+  "aurum": {
+   "onHit": {
+    "$fn": "onHit"
+   },
+   "heavy": {
+    "$fn": "heavy"
+   }
+  },
+  "corri": {
+   "light": {
+    "$fn": "light"
+   },
+   "heavy": {
+    "$fn": "heavy"
+   }
+  }
+ },
+ "STATUS": {
+  "burn": {
+   "name": "BURN",
+   "dur": 4,
+   "tick": 1,
+   "every": 0.7,
+   "col": "#ff8a3d"
+  },
+  "bburn": {
+   "name": "BADLY BURNED",
+   "dur": 7,
+   "tick": 2,
+   "every": 0.55,
+   "col": "#ff4d2d"
+  },
+  "freeze": {
+   "name": "FROZEN",
+   "dur": 2.6,
+   "col": "#9fe8ff"
+  },
+  "confuse": {
+   "name": "CONFUSED",
+   "dur": 5,
+   "col": "#d98aff"
+  },
+  "unreact": {
+   "name": "UNREACTIVE",
+   "dur": 99,
+   "col": "#ffd27a"
+  }
+ },
+ "XP_KILL": {
+  "radical": 10,
+  "drifter": 8,
+  "boss": 150
+ },
+ "RARITY": {
+  "common": {
+   "label": "COMMON",
+   "color": "#8ea5b8",
+   "rate": 0.6
+  },
+  "rare": {
+   "label": "RARE",
+   "color": "#4fd6e0",
+   "rate": 0.28
+  },
+  "epic": {
+   "label": "EPIC",
+   "color": "#c9a9ff",
+   "rate": 0.1
+  },
+  "legendary": {
+   "label": "LEGENDARY",
+   "color": "#ffc542",
+   "rate": 0.02
+  }
+ },
+ "RARITY_ORDER": [
+  "common",
+  "rare",
+  "epic",
+  "legendary"
+ ],
+ "ELEMENTS": {
+  "H": {
+   "num": 1,
+   "name": "HYDROGEN",
+   "mass": "1.008",
+   "rarity": "common",
+   "color": "#8fe7ff"
+  },
+  "He": {
+   "num": 2,
+   "name": "HELIUM",
+   "mass": "4.003",
+   "rarity": "common",
+   "color": "#c9a9ff"
+  },
+  "C": {
+   "num": 6,
+   "name": "CARBON",
+   "mass": "12.011",
+   "rarity": "rare",
+   "color": "#9fb3c8"
+  },
+  "N": {
+   "num": 7,
+   "name": "NITROGEN",
+   "mass": "14.007",
+   "rarity": "rare",
+   "color": "#7fa6ff"
+  },
+  "O": {
+   "num": 8,
+   "name": "OXYGEN",
+   "mass": "15.999",
+   "rarity": "rare",
+   "color": "#5fe0c8"
+  },
+  "Ne": {
+   "num": 10,
+   "name": "NEON",
+   "mass": "20.180",
+   "rarity": "rare",
+   "color": "#ff6bd6"
+  },
+  "Mg": {
+   "num": 12,
+   "name": "MAGNESIUM",
+   "mass": "24.305",
+   "rarity": "rare",
+   "color": "#d8e4ec"
+  },
+  "Si": {
+   "num": 14,
+   "name": "SILICON",
+   "mass": "28.085",
+   "rarity": "rare",
+   "color": "#a8bda0"
+  },
+  "S": {
+   "num": 16,
+   "name": "SULFUR",
+   "mass": "32.06",
+   "rarity": "rare",
+   "color": "#f2d661"
+  },
+  "Fe": {
+   "num": 26,
+   "name": "IRON",
+   "mass": "55.845",
+   "rarity": "rare",
+   "color": "#d98a5c"
+  },
+  "Na": {
+   "num": 11,
+   "name": "SODIUM",
+   "mass": "22.990",
+   "rarity": "epic",
+   "color": "#ffd08a"
+  },
+  "Al": {
+   "num": 13,
+   "name": "ALUMINIUM",
+   "mass": "26.982",
+   "rarity": "epic",
+   "color": "#cfd8e0"
+  },
+  "P": {
+   "num": 15,
+   "name": "PHOSPHORUS",
+   "mass": "30.974",
+   "rarity": "epic",
+   "color": "#ff9e5c"
+  },
+  "Cl": {
+   "num": 17,
+   "name": "CHLORINE",
+   "mass": "35.45",
+   "rarity": "epic",
+   "color": "#9ff28a"
+  },
+  "Ar": {
+   "num": 18,
+   "name": "ARGON",
+   "mass": "39.948",
+   "rarity": "epic",
+   "color": "#b39dff"
+  },
+  "K": {
+   "num": 19,
+   "name": "POTASSIUM",
+   "mass": "39.098",
+   "rarity": "epic",
+   "color": "#e5b8ff"
+  },
+  "Ca": {
+   "num": 20,
+   "name": "CALCIUM",
+   "mass": "40.078",
+   "rarity": "epic",
+   "color": "#f0ead6"
+  },
+  "Cu": {
+   "num": 29,
+   "name": "COPPER",
+   "mass": "63.546",
+   "rarity": "epic",
+   "color": "#e0975c"
+  },
+  "Zn": {
+   "num": 30,
+   "name": "ZINC",
+   "mass": "65.38",
+   "rarity": "epic",
+   "color": "#b8c4cc"
+  },
+  "Ag": {
+   "num": 47,
+   "name": "SILVER",
+   "mass": "107.87",
+   "rarity": "legendary",
+   "color": "#e8f0f5"
+  },
+  "Sn": {
+   "num": 50,
+   "name": "TIN",
+   "mass": "118.71",
+   "rarity": "legendary",
+   "color": "#c3ccd4"
+  },
+  "Pt": {
+   "num": 78,
+   "name": "PLATINUM",
+   "mass": "195.08",
+   "rarity": "legendary",
+   "color": "#dfe8ee"
+  },
+  "Au": {
+   "num": 79,
+   "name": "GOLD",
+   "mass": "196.97",
+   "rarity": "legendary",
+   "color": "#ffc542"
+  },
+  "Hg": {
+   "num": 80,
+   "name": "MERCURY",
+   "mass": "200.59",
+   "rarity": "legendary",
+   "color": "#cfd6dd"
+  },
+  "Pb": {
+   "num": 82,
+   "name": "LEAD",
+   "mass": "207.2",
+   "rarity": "legendary",
+   "color": "#8e97a3"
+  },
+  "U": {
+   "num": 92,
+   "name": "URANIUM",
+   "mass": "238.03",
+   "rarity": "legendary",
+   "color": "#a8ff5c"
+  }
+ },
+ "COMPOUNDS": [
+  {
+   "key": "water",
+   "name": "WATER",
+   "sym": "H₂O",
+   "mass": "18.015",
+   "formula": [
+    [
+     "H",
+     2
+    ],
+    [
+     "O",
+     1
+    ]
+   ],
+   "need": {
+    "H": 2,
+    "O": 1
+   },
+   "cost": 10,
+   "dur": 22,
+   "blurb": "Polar. One end of it likes a wall and the other does not, and that is enough.",
+   "tint": "#6be7f5",
+   "spd": 262,
+   "jump": -650,
+   "dmg": 2,
+   "reach": 1.5,
+   "heavy": "wave",
+   "heavyName": "Surge",
+   "heavyCd": 4.5,
+   "lightName": "Water Lash",
+   "burst": "wave",
+   "traits": {
+    "climb": true
+   },
+   "shape": [
+    {
+     "s": "O",
+     "x": 0,
+     "y": 4,
+     "r": 15.5
+    },
+    {
+     "s": "H",
+     "x": -18.2,
+     "y": -10,
+     "r": 8.5
+    },
+    {
+     "s": "H",
+     "x": 18.2,
+     "y": -10,
+     "r": 8.5
+    }
+   ]
+  },
+  {
+   "key": "dioxygen",
+   "name": "OXYGEN GAS",
+   "sym": "O₂",
+   "mass": "31.998",
+   "formula": [
+    [
+     "O",
+     2
+    ]
+   ],
+   "need": {
+    "O": 2
+   },
+   "cost": 16,
+   "dur": 16,
+   "blurb": "What fire is actually made of. Everything you touch burns.",
+   "tint": "#5fe0c8",
+   "spd": 300,
+   "jump": -680,
+   "dmg": 3,
+   "reach": 1.2,
+   "heavy": "flare",
+   "heavyName": "Ignite",
+   "heavyCd": 5,
+   "lightName": "Oxidise",
+   "burst": "flare",
+   "traits": {},
+   "shape": [
+    {
+     "s": "O",
+     "x": -11,
+     "y": 0,
+     "r": 14.5
+    },
+    {
+     "s": "O",
+     "x": 11,
+     "y": 0,
+     "r": 14.5
+    }
+   ]
+  },
+  {
+   "key": "methane",
+   "name": "METHANE",
+   "sym": "CH₄",
+   "mass": "16.043",
+   "formula": [
+    [
+     "C",
+     1
+    ],
+    [
+     "H",
+     4
+    ]
+   ],
+   "need": {
+    "C": 1,
+    "H": 4
+   },
+   "cost": 10,
+   "dur": 22,
+   "blurb": "Lighter than the air around it, and one spark from being a problem.",
+   "tint": "#ffc46b",
+   "spd": 322,
+   "jump": -700,
+   "dmg": 2,
+   "reach": 1.25,
+   "heavy": "dash",
+   "heavyName": "Flashover",
+   "heavyCd": 4,
+   "lightName": "Swamp Cut",
+   "burst": "flare",
+   "traits": {
+    "glide": true
+   },
+   "shape": [
+    {
+     "s": "C",
+     "x": 0,
+     "y": 0,
+     "r": 15
+    },
+    {
+     "s": "H",
+     "x": 0,
+     "y": -22,
+     "r": 8
+    },
+    {
+     "s": "H",
+     "x": -20,
+     "y": 9,
+     "r": 8
+    },
+    {
+     "s": "H",
+     "x": 20,
+     "y": 9,
+     "r": 8
+    },
+    {
+     "s": "H",
+     "x": 0,
+     "y": 21,
+     "r": 8
+    }
+   ]
+  },
+  {
+   "key": "ammonia",
+   "name": "AMMONIA",
+   "sym": "NH₃",
+   "mass": "17.031",
+   "formula": [
+    [
+     "N",
+     1
+    ],
+    [
+     "H",
+     3
+    ]
+   ],
+   "need": {
+    "N": 1,
+    "H": 3
+   },
+   "cost": 10,
+   "dur": 20,
+   "blurb": "Caustic. Nothing standing near you stays whole for long.",
+   "tint": "#7fa6ff",
+   "spd": 288,
+   "jump": -668,
+   "dmg": 2,
+   "reach": 1.3,
+   "heavy": "combust",
+   "heavyName": "Fume",
+   "heavyCd": 5.5,
+   "lightName": "Caustic Sweep",
+   "burst": "flare",
+   "traits": {
+    "aura": true
+   },
+   "shape": [
+    {
+     "s": "N",
+     "x": 0,
+     "y": 2,
+     "r": 15
+    },
+    {
+     "s": "H",
+     "x": -19,
+     "y": 14,
+     "r": 8
+    },
+    {
+     "s": "H",
+     "x": 19,
+     "y": 14,
+     "r": 8
+    },
+    {
+     "s": "H",
+     "x": 0,
+     "y": -20,
+     "r": 8
+    }
+   ]
+  },
+  {
+   "key": "carbonDioxide",
+   "name": "CARBON DIOXIDE",
+   "sym": "CO₂",
+   "mass": "44.009",
+   "formula": [
+    [
+     "C",
+     1
+    ],
+    [
+     "O",
+     2
+    ]
+   ],
+   "need": {
+    "C": 1,
+    "O": 2
+   },
+   "cost": 22,
+   "dur": 20,
+   "blurb": "Heavier than air. It sinks, it settles, and it puts fires out.",
+   "tint": "#9fb3c8",
+   "spd": 236,
+   "jump": -612,
+   "dmg": 3,
+   "reach": 1.35,
+   "heavy": "slam",
+   "heavyName": "Smother",
+   "heavyCd": 6,
+   "lightName": "Press",
+   "burst": "slam",
+   "traits": {
+    "armor": 0.7
+   },
+   "shape": [
+    {
+     "s": "C",
+     "x": 0,
+     "y": 0,
+     "r": 14
+    },
+    {
+     "s": "O",
+     "x": -25,
+     "y": 0,
+     "r": 13
+    },
+    {
+     "s": "O",
+     "x": 25,
+     "y": 0,
+     "r": 13
+    }
+   ]
+  },
+  {
+   "key": "salt",
+   "name": "ROCK SALT",
+   "sym": "NaCl",
+   "mass": "58.44",
+   "formula": [
+    [
+     "Na",
+     1
+    ],
+    [
+     "Cl",
+     1
+    ]
+   ],
+   "need": {
+    "Na": 1,
+    "Cl": 1
+   },
+   "cost": 28,
+   "dur": 18,
+   "blurb": "A lattice, and lattices do not come apart easily. Half the damage lands.",
+   "tint": "#e8f0f5",
+   "spd": 248,
+   "jump": -624,
+   "dmg": 3,
+   "reach": 1.3,
+   "heavy": "slam",
+   "heavyName": "Crystallise",
+   "heavyCd": 6.5,
+   "lightName": "Edge",
+   "burst": "slam",
+   "traits": {
+    "armor": 0.5
+   },
+   "shape": [
+    {
+     "s": "Na",
+     "x": -13,
+     "y": 0,
+     "r": 14
+    },
+    {
+     "s": "Cl",
+     "x": 13,
+     "y": 0,
+     "r": 16
+    }
+   ]
+  },
+  {
+   "key": "caffeine",
+   "name": "CAFFEINE",
+   "sym": "C₈H₁₀N₄O₂",
+   "mass": "194.19",
+   "formula": [
+    [
+     "C",
+     8
+    ],
+    [
+     "H",
+     10
+    ],
+    [
+     "N",
+     4
+    ],
+    [
+     "O",
+     2
+    ]
+   ],
+   "need": {
+    "C": 8,
+    "H": 10,
+    "N": 4,
+    "O": 2
+   },
+   "cost": 102,
+   "dur": 30,
+   "blurb": "Twenty-four atoms holding hands. Everything at once, and faster.",
+   "tint": "#ffc542",
+   "spd": 372,
+   "jump": -724,
+   "dmg": 4,
+   "reach": 1.55,
+   "heavy": "wave",
+   "heavyName": "Overclock",
+   "heavyCd": 3,
+   "lightName": "Jitter",
+   "burst": "wave",
+   "traits": {
+    "climb": true,
+    "glide": true,
+    "armor": 0.7
+   },
+   "shape": [
+    {
+     "s": "C",
+     "x": 0,
+     "y": 0,
+     "r": 12
+    },
+    {
+     "s": "N",
+     "x": -22,
+     "y": -12,
+     "r": 11
+    },
+    {
+     "s": "C",
+     "x": -22,
+     "y": 12,
+     "r": 11
+    },
+    {
+     "s": "N",
+     "x": 0,
+     "y": 24,
+     "r": 11
+    },
+    {
+     "s": "C",
+     "x": 22,
+     "y": 12,
+     "r": 11
+    },
+    {
+     "s": "N",
+     "x": 22,
+     "y": -12,
+     "r": 11
+    },
+    {
+     "s": "C",
+     "x": 0,
+     "y": -24,
+     "r": 11
+    },
+    {
+     "s": "O",
+     "x": -40,
+     "y": 26,
+     "r": 9
+    },
+    {
+     "s": "O",
+     "x": 40,
+     "y": 26,
+     "r": 9
+    },
+    {
+     "s": "H",
+     "x": -38,
+     "y": -28,
+     "r": 7
+    },
+    {
+     "s": "H",
+     "x": 38,
+     "y": -28,
+     "r": 7
+    },
+    {
+     "s": "H",
+     "x": 0,
+     "y": 42,
+     "r": 7
+    }
+   ]
+  }
+ ],
+ "SPEAKERS": {
+  "aqua": {
+   "name": "AQUA",
+   "sym": "H",
+   "color": "#8fe7ff"
+  },
+  "narr": {
+   "name": "",
+   "sym": "",
+   "color": "#6f8399"
+  },
+  "ox": {
+   "name": "THE OXIDIZER",
+   "sym": "•",
+   "color": "#ff4d6d"
+  },
+  "wick": {
+   "name": "WICK",
+   "sym": "H",
+   "color": "#ffd08a"
+  },
+  "oxa": {
+   "name": "OXA",
+   "sym": "O",
+   "color": "#5fe0c8"
+  },
+  "lume": {
+   "name": "LUME",
+   "sym": "He",
+   "color": "#c9a9ff"
+  },
+  "kohl": {
+   "name": "KOHL",
+   "sym": "C",
+   "color": "#9fb3c8"
+  },
+  "mem": {
+   "name": "",
+   "sym": "",
+   "color": "#ff8a8a"
+  },
+  "voice": {
+   "name": "—",
+   "sym": "?",
+   "color": "#ffd9c0"
+  },
+  "log": {
+   "name": "IONWORKS",
+   "sym": "■",
+   "color": "#9fe8ff"
+  },
+  "shade": {
+   "name": "A SHADOWY FIGURE",
+   "sym": "?",
+   "color": "#8fe36b"
+  },
+  "brine": {
+   "name": "BRINE",
+   "sym": "Cl",
+   "color": "#b9e36b"
+  },
+  "kess": {
+   "name": "KESS",
+   "sym": "K",
+   "color": "#e5b8ff"
+  }
+ },
+ "CHAPTERS": [
+  [
+   0,
+   "The Silent Cave"
+  ],
+  [
+   6,
+   "Deeper in"
+  ],
+  [
+   9,
+   "The first summons"
+  ],
+  [
+   11,
+   "Three of them"
+  ],
+  [
+   15,
+   "The Oxidizer"
+  ],
+  [
+   17,
+   "Two more called"
+  ],
+  [
+   19,
+   "Out of the dark"
+  ],
+  [
+   20,
+   "Kess"
+  ],
+  [
+   22,
+   "The cliff"
+  ],
+  [
+   24,
+   "The high shelf"
+  ],
+  [
+   25,
+   "Firstlight"
+  ]
+ ],
+ "BRUSHES": [
+  {
+   "k": "solid",
+   "label": "1 ground",
+   "col": "#6b4a2a"
+  },
+  {
+   "k": "oneway",
+   "label": "2 platform",
+   "col": "#418f2b"
+  },
+  {
+   "k": "rock",
+   "label": "3 stone",
+   "col": "#5c5c66"
+  },
+  {
+   "k": "crumble",
+   "label": "4 cracked",
+   "col": "#80808d"
+  },
+  {
+   "k": "works",
+   "label": "5 metal",
+   "col": "#2b3340"
+  },
+  {
+   "k": "spike",
+   "label": "6 spikes",
+   "col": "#b9d6df"
+  },
+  {
+   "k": "deposit",
+   "label": "7 deposit",
+   "col": "#9fe8ff"
+  },
+  {
+   "k": "erase",
+   "label": "8 eraser",
+   "col": "#ff7a7a"
+  }
+ ],
+ "levels": {
+  "xpNeed": [
+   26,
+   44,
+   74,
+   116,
+   170,
+   236,
+   314,
+   404,
+   506,
+   620,
+   746,
+   884,
+   1034,
+   1196,
+   1370,
+   1556,
+   1754,
+   1964,
+   2186,
+   2420
+  ],
+  "perCharacter": {
+   "aqua": [
+    {
+     "lvl": 1,
+     "maxhp": 100,
+     "lightBonus": 0,
+     "heavyBonus": 0
+    },
+    {
+     "lvl": 2,
+     "maxhp": 108,
+     "lightBonus": 0,
+     "heavyBonus": 0
+    },
+    {
+     "lvl": 3,
+     "maxhp": 116,
+     "lightBonus": 0,
+     "heavyBonus": 0
+    },
+    {
+     "lvl": 4,
+     "maxhp": 124,
+     "lightBonus": 0,
+     "heavyBonus": 1
+    },
+    {
+     "lvl": 5,
+     "maxhp": 132,
+     "lightBonus": 1,
+     "heavyBonus": 1
+    },
+    {
+     "lvl": 6,
+     "maxhp": 140,
+     "lightBonus": 1,
+     "heavyBonus": 1
+    },
+    {
+     "lvl": 7,
+     "maxhp": 148,
+     "lightBonus": 1,
+     "heavyBonus": 1
+    },
+    {
+     "lvl": 8,
+     "maxhp": 156,
+     "lightBonus": 1,
+     "heavyBonus": 2
+    },
+    {
+     "lvl": 9,
+     "maxhp": 164,
+     "lightBonus": 1,
+     "heavyBonus": 2
+    },
+    {
+     "lvl": 10,
+     "maxhp": 172,
+     "lightBonus": 2,
+     "heavyBonus": 2
+    },
+    {
+     "lvl": 11,
+     "maxhp": 180,
+     "lightBonus": 2,
+     "heavyBonus": 2
+    },
+    {
+     "lvl": 12,
+     "maxhp": 188,
+     "lightBonus": 2,
+     "heavyBonus": 3
+    },
+    {
+     "lvl": 13,
+     "maxhp": 196,
+     "lightBonus": 2,
+     "heavyBonus": 3
+    },
+    {
+     "lvl": 14,
+     "maxhp": 204,
+     "lightBonus": 2,
+     "heavyBonus": 3
+    },
+    {
+     "lvl": 15,
+     "maxhp": 212,
+     "lightBonus": 3,
+     "heavyBonus": 3
+    },
+    {
+     "lvl": 16,
+     "maxhp": 220,
+     "lightBonus": 3,
+     "heavyBonus": 4
+    },
+    {
+     "lvl": 17,
+     "maxhp": 228,
+     "lightBonus": 3,
+     "heavyBonus": 4
+    },
+    {
+     "lvl": 18,
+     "maxhp": 236,
+     "lightBonus": 3,
+     "heavyBonus": 4
+    },
+    {
+     "lvl": 19,
+     "maxhp": 244,
+     "lightBonus": 3,
+     "heavyBonus": 4
+    },
+    {
+     "lvl": 20,
+     "maxhp": 252,
+     "lightBonus": 4,
+     "heavyBonus": 5
+    }
+   ],
+   "wick": [
+    {
+     "lvl": 1,
+     "maxhp": 70,
+     "lightBonus": 0,
+     "heavyBonus": 0
+    },
+    {
+     "lvl": 2,
+     "maxhp": 76,
+     "lightBonus": 0,
+     "heavyBonus": 0
+    },
+    {
+     "lvl": 3,
+     "maxhp": 81,
+     "lightBonus": 0,
+     "heavyBonus": 0
+    },
+    {
+     "lvl": 4,
+     "maxhp": 87,
+     "lightBonus": 0,
+     "heavyBonus": 1
+    },
+    {
+     "lvl": 5,
+     "maxhp": 92,
+     "lightBonus": 1,
+     "heavyBonus": 1
+    },
+    {
+     "lvl": 6,
+     "maxhp": 98,
+     "lightBonus": 1,
+     "heavyBonus": 1
+    },
+    {
+     "lvl": 7,
+     "maxhp": 104,
+     "lightBonus": 1,
+     "heavyBonus": 1
+    },
+    {
+     "lvl": 8,
+     "maxhp": 109,
+     "lightBonus": 1,
+     "heavyBonus": 2
+    },
+    {
+     "lvl": 9,
+     "maxhp": 115,
+     "lightBonus": 1,
+     "heavyBonus": 2
+    },
+    {
+     "lvl": 10,
+     "maxhp": 120,
+     "lightBonus": 2,
+     "heavyBonus": 2
+    },
+    {
+     "lvl": 11,
+     "maxhp": 126,
+     "lightBonus": 2,
+     "heavyBonus": 2
+    },
+    {
+     "lvl": 12,
+     "maxhp": 132,
+     "lightBonus": 2,
+     "heavyBonus": 3
+    },
+    {
+     "lvl": 13,
+     "maxhp": 137,
+     "lightBonus": 2,
+     "heavyBonus": 3
+    },
+    {
+     "lvl": 14,
+     "maxhp": 143,
+     "lightBonus": 2,
+     "heavyBonus": 3
+    },
+    {
+     "lvl": 15,
+     "maxhp": 148,
+     "lightBonus": 3,
+     "heavyBonus": 3
+    },
+    {
+     "lvl": 16,
+     "maxhp": 154,
+     "lightBonus": 3,
+     "heavyBonus": 4
+    },
+    {
+     "lvl": 17,
+     "maxhp": 160,
+     "lightBonus": 3,
+     "heavyBonus": 4
+    },
+    {
+     "lvl": 18,
+     "maxhp": 165,
+     "lightBonus": 3,
+     "heavyBonus": 4
+    },
+    {
+     "lvl": 19,
+     "maxhp": 171,
+     "lightBonus": 3,
+     "heavyBonus": 4
+    },
+    {
+     "lvl": 20,
+     "maxhp": 176,
+     "lightBonus": 4,
+     "heavyBonus": 5
+    }
+   ],
+   "oxa": [
+    {
+     "lvl": 1,
+     "maxhp": 138,
+     "lightBonus": 0,
+     "heavyBonus": 0
+    },
+    {
+     "lvl": 2,
+     "maxhp": 149,
+     "lightBonus": 0,
+     "heavyBonus": 0
+    },
+    {
+     "lvl": 3,
+     "maxhp": 160,
+     "lightBonus": 0,
+     "heavyBonus": 0
+    },
+    {
+     "lvl": 4,
+     "maxhp": 171,
+     "lightBonus": 0,
+     "heavyBonus": 1
+    },
+    {
+     "lvl": 5,
+     "maxhp": 182,
+     "lightBonus": 1,
+     "heavyBonus": 1
+    },
+    {
+     "lvl": 6,
+     "maxhp": 193,
+     "lightBonus": 1,
+     "heavyBonus": 1
+    },
+    {
+     "lvl": 7,
+     "maxhp": 204,
+     "lightBonus": 1,
+     "heavyBonus": 1
+    },
+    {
+     "lvl": 8,
+     "maxhp": 215,
+     "lightBonus": 1,
+     "heavyBonus": 2
+    },
+    {
+     "lvl": 9,
+     "maxhp": 226,
+     "lightBonus": 1,
+     "heavyBonus": 2
+    },
+    {
+     "lvl": 10,
+     "maxhp": 237,
+     "lightBonus": 2,
+     "heavyBonus": 2
+    },
+    {
+     "lvl": 11,
+     "maxhp": 248,
+     "lightBonus": 2,
+     "heavyBonus": 2
+    },
+    {
+     "lvl": 12,
+     "maxhp": 259,
+     "lightBonus": 2,
+     "heavyBonus": 3
+    },
+    {
+     "lvl": 13,
+     "maxhp": 270,
+     "lightBonus": 2,
+     "heavyBonus": 3
+    },
+    {
+     "lvl": 14,
+     "maxhp": 282,
+     "lightBonus": 2,
+     "heavyBonus": 3
+    },
+    {
+     "lvl": 15,
+     "maxhp": 293,
+     "lightBonus": 3,
+     "heavyBonus": 3
+    },
+    {
+     "lvl": 16,
+     "maxhp": 304,
+     "lightBonus": 3,
+     "heavyBonus": 4
+    },
+    {
+     "lvl": 17,
+     "maxhp": 315,
+     "lightBonus": 3,
+     "heavyBonus": 4
+    },
+    {
+     "lvl": 18,
+     "maxhp": 326,
+     "lightBonus": 3,
+     "heavyBonus": 4
+    },
+    {
+     "lvl": 19,
+     "maxhp": 337,
+     "lightBonus": 3,
+     "heavyBonus": 4
+    },
+    {
+     "lvl": 20,
+     "maxhp": 348,
+     "lightBonus": 4,
+     "heavyBonus": 5
+    }
+   ],
+   "lume": [
+    {
+     "lvl": 1,
+     "maxhp": 70,
+     "lightBonus": 0,
+     "heavyBonus": 0
+    },
+    {
+     "lvl": 2,
+     "maxhp": 76,
+     "lightBonus": 0,
+     "heavyBonus": 0
+    },
+    {
+     "lvl": 3,
+     "maxhp": 81,
+     "lightBonus": 0,
+     "heavyBonus": 0
+    },
+    {
+     "lvl": 4,
+     "maxhp": 87,
+     "lightBonus": 0,
+     "heavyBonus": 1
+    },
+    {
+     "lvl": 5,
+     "maxhp": 92,
+     "lightBonus": 1,
+     "heavyBonus": 1
+    },
+    {
+     "lvl": 6,
+     "maxhp": 98,
+     "lightBonus": 1,
+     "heavyBonus": 1
+    },
+    {
+     "lvl": 7,
+     "maxhp": 104,
+     "lightBonus": 1,
+     "heavyBonus": 1
+    },
+    {
+     "lvl": 8,
+     "maxhp": 109,
+     "lightBonus": 1,
+     "heavyBonus": 2
+    },
+    {
+     "lvl": 9,
+     "maxhp": 115,
+     "lightBonus": 1,
+     "heavyBonus": 2
+    },
+    {
+     "lvl": 10,
+     "maxhp": 120,
+     "lightBonus": 2,
+     "heavyBonus": 2
+    },
+    {
+     "lvl": 11,
+     "maxhp": 126,
+     "lightBonus": 2,
+     "heavyBonus": 2
+    },
+    {
+     "lvl": 12,
+     "maxhp": 132,
+     "lightBonus": 2,
+     "heavyBonus": 3
+    },
+    {
+     "lvl": 13,
+     "maxhp": 137,
+     "lightBonus": 2,
+     "heavyBonus": 3
+    },
+    {
+     "lvl": 14,
+     "maxhp": 143,
+     "lightBonus": 2,
+     "heavyBonus": 3
+    },
+    {
+     "lvl": 15,
+     "maxhp": 148,
+     "lightBonus": 3,
+     "heavyBonus": 3
+    },
+    {
+     "lvl": 16,
+     "maxhp": 154,
+     "lightBonus": 3,
+     "heavyBonus": 4
+    },
+    {
+     "lvl": 17,
+     "maxhp": 160,
+     "lightBonus": 3,
+     "heavyBonus": 4
+    },
+    {
+     "lvl": 18,
+     "maxhp": 165,
+     "lightBonus": 3,
+     "heavyBonus": 4
+    },
+    {
+     "lvl": 19,
+     "maxhp": 171,
+     "lightBonus": 3,
+     "heavyBonus": 4
+    },
+    {
+     "lvl": 20,
+     "maxhp": 176,
+     "lightBonus": 4,
+     "heavyBonus": 5
+    }
+   ],
+   "kohl": [
+    {
+     "lvl": 1,
+     "maxhp": 178,
+     "lightBonus": 0,
+     "heavyBonus": 0
+    },
+    {
+     "lvl": 2,
+     "maxhp": 192,
+     "lightBonus": 0,
+     "heavyBonus": 0
+    },
+    {
+     "lvl": 3,
+     "maxhp": 206,
+     "lightBonus": 0,
+     "heavyBonus": 0
+    },
+    {
+     "lvl": 4,
+     "maxhp": 221,
+     "lightBonus": 0,
+     "heavyBonus": 1
+    },
+    {
+     "lvl": 5,
+     "maxhp": 235,
+     "lightBonus": 1,
+     "heavyBonus": 1
+    },
+    {
+     "lvl": 6,
+     "maxhp": 249,
+     "lightBonus": 1,
+     "heavyBonus": 1
+    },
+    {
+     "lvl": 7,
+     "maxhp": 263,
+     "lightBonus": 1,
+     "heavyBonus": 1
+    },
+    {
+     "lvl": 8,
+     "maxhp": 278,
+     "lightBonus": 1,
+     "heavyBonus": 2
+    },
+    {
+     "lvl": 9,
+     "maxhp": 292,
+     "lightBonus": 1,
+     "heavyBonus": 2
+    },
+    {
+     "lvl": 10,
+     "maxhp": 306,
+     "lightBonus": 2,
+     "heavyBonus": 2
+    },
+    {
+     "lvl": 11,
+     "maxhp": 320,
+     "lightBonus": 2,
+     "heavyBonus": 2
+    },
+    {
+     "lvl": 12,
+     "maxhp": 335,
+     "lightBonus": 2,
+     "heavyBonus": 3
+    },
+    {
+     "lvl": 13,
+     "maxhp": 349,
+     "lightBonus": 2,
+     "heavyBonus": 3
+    },
+    {
+     "lvl": 14,
+     "maxhp": 363,
+     "lightBonus": 2,
+     "heavyBonus": 3
+    },
+    {
+     "lvl": 15,
+     "maxhp": 377,
+     "lightBonus": 3,
+     "heavyBonus": 3
+    },
+    {
+     "lvl": 16,
+     "maxhp": 392,
+     "lightBonus": 3,
+     "heavyBonus": 4
+    },
+    {
+     "lvl": 17,
+     "maxhp": 406,
+     "lightBonus": 3,
+     "heavyBonus": 4
+    },
+    {
+     "lvl": 18,
+     "maxhp": 420,
+     "lightBonus": 3,
+     "heavyBonus": 4
+    },
+    {
+     "lvl": 19,
+     "maxhp": 434,
+     "lightBonus": 3,
+     "heavyBonus": 4
+    },
+    {
+     "lvl": 20,
+     "maxhp": 449,
+     "lightBonus": 4,
+     "heavyBonus": 5
+    }
+   ],
+   "rust": [
+    {
+     "lvl": 1,
+     "maxhp": 62,
+     "lightBonus": 0,
+     "heavyBonus": 0
+    },
+    {
+     "lvl": 2,
+     "maxhp": 67,
+     "lightBonus": 0,
+     "heavyBonus": 0
+    },
+    {
+     "lvl": 3,
+     "maxhp": 72,
+     "lightBonus": 0,
+     "heavyBonus": 0
+    },
+    {
+     "lvl": 4,
+     "maxhp": 77,
+     "lightBonus": 0,
+     "heavyBonus": 1
+    },
+    {
+     "lvl": 5,
+     "maxhp": 82,
+     "lightBonus": 1,
+     "heavyBonus": 1
+    },
+    {
+     "lvl": 6,
+     "maxhp": 87,
+     "lightBonus": 1,
+     "heavyBonus": 1
+    },
+    {
+     "lvl": 7,
+     "maxhp": 92,
+     "lightBonus": 1,
+     "heavyBonus": 1
+    },
+    {
+     "lvl": 8,
+     "maxhp": 97,
+     "lightBonus": 1,
+     "heavyBonus": 2
+    },
+    {
+     "lvl": 9,
+     "maxhp": 102,
+     "lightBonus": 1,
+     "heavyBonus": 2
+    },
+    {
+     "lvl": 10,
+     "maxhp": 107,
+     "lightBonus": 2,
+     "heavyBonus": 2
+    },
+    {
+     "lvl": 11,
+     "maxhp": 112,
+     "lightBonus": 2,
+     "heavyBonus": 2
+    },
+    {
+     "lvl": 12,
+     "maxhp": 117,
+     "lightBonus": 2,
+     "heavyBonus": 3
+    },
+    {
+     "lvl": 13,
+     "maxhp": 122,
+     "lightBonus": 2,
+     "heavyBonus": 3
+    },
+    {
+     "lvl": 14,
+     "maxhp": 126,
+     "lightBonus": 2,
+     "heavyBonus": 3
+    },
+    {
+     "lvl": 15,
+     "maxhp": 131,
+     "lightBonus": 3,
+     "heavyBonus": 3
+    },
+    {
+     "lvl": 16,
+     "maxhp": 136,
+     "lightBonus": 3,
+     "heavyBonus": 4
+    },
+    {
+     "lvl": 17,
+     "maxhp": 141,
+     "lightBonus": 3,
+     "heavyBonus": 4
+    },
+    {
+     "lvl": 18,
+     "maxhp": 146,
+     "lightBonus": 3,
+     "heavyBonus": 4
+    },
+    {
+     "lvl": 19,
+     "maxhp": 151,
+     "lightBonus": 3,
+     "heavyBonus": 4
+    },
+    {
+     "lvl": 20,
+     "maxhp": 156,
+     "lightBonus": 4,
+     "heavyBonus": 5
+    }
+   ],
+   "vesper": [
+    {
+     "lvl": 1,
+     "maxhp": 74,
+     "lightBonus": 0,
+     "heavyBonus": 0
+    },
+    {
+     "lvl": 2,
+     "maxhp": 80,
+     "lightBonus": 0,
+     "heavyBonus": 0
+    },
+    {
+     "lvl": 3,
+     "maxhp": 86,
+     "lightBonus": 0,
+     "heavyBonus": 0
+    },
+    {
+     "lvl": 4,
+     "maxhp": 92,
+     "lightBonus": 0,
+     "heavyBonus": 1
+    },
+    {
+     "lvl": 5,
+     "maxhp": 98,
+     "lightBonus": 1,
+     "heavyBonus": 1
+    },
+    {
+     "lvl": 6,
+     "maxhp": 104,
+     "lightBonus": 1,
+     "heavyBonus": 1
+    },
+    {
+     "lvl": 7,
+     "maxhp": 110,
+     "lightBonus": 1,
+     "heavyBonus": 1
+    },
+    {
+     "lvl": 8,
+     "maxhp": 115,
+     "lightBonus": 1,
+     "heavyBonus": 2
+    },
+    {
+     "lvl": 9,
+     "maxhp": 121,
+     "lightBonus": 1,
+     "heavyBonus": 2
+    },
+    {
+     "lvl": 10,
+     "maxhp": 127,
+     "lightBonus": 2,
+     "heavyBonus": 2
+    },
+    {
+     "lvl": 11,
+     "maxhp": 133,
+     "lightBonus": 2,
+     "heavyBonus": 2
+    },
+    {
+     "lvl": 12,
+     "maxhp": 139,
+     "lightBonus": 2,
+     "heavyBonus": 3
+    },
+    {
+     "lvl": 13,
+     "maxhp": 145,
+     "lightBonus": 2,
+     "heavyBonus": 3
+    },
+    {
+     "lvl": 14,
+     "maxhp": 151,
+     "lightBonus": 2,
+     "heavyBonus": 3
+    },
+    {
+     "lvl": 15,
+     "maxhp": 157,
+     "lightBonus": 3,
+     "heavyBonus": 3
+    },
+    {
+     "lvl": 16,
+     "maxhp": 163,
+     "lightBonus": 3,
+     "heavyBonus": 4
+    },
+    {
+     "lvl": 17,
+     "maxhp": 169,
+     "lightBonus": 3,
+     "heavyBonus": 4
+    },
+    {
+     "lvl": 18,
+     "maxhp": 175,
+     "lightBonus": 3,
+     "heavyBonus": 4
+    },
+    {
+     "lvl": 19,
+     "maxhp": 181,
+     "lightBonus": 3,
+     "heavyBonus": 4
+    },
+    {
+     "lvl": 20,
+     "maxhp": 186,
+     "lightBonus": 4,
+     "heavyBonus": 5
+    }
+   ],
+   "tallow": [
+    {
+     "lvl": 1,
+     "maxhp": 74,
+     "lightBonus": 0,
+     "heavyBonus": 0
+    },
+    {
+     "lvl": 2,
+     "maxhp": 80,
+     "lightBonus": 0,
+     "heavyBonus": 0
+    },
+    {
+     "lvl": 3,
+     "maxhp": 86,
+     "lightBonus": 0,
+     "heavyBonus": 0
+    },
+    {
+     "lvl": 4,
+     "maxhp": 92,
+     "lightBonus": 0,
+     "heavyBonus": 1
+    },
+    {
+     "lvl": 5,
+     "maxhp": 98,
+     "lightBonus": 1,
+     "heavyBonus": 1
+    },
+    {
+     "lvl": 6,
+     "maxhp": 104,
+     "lightBonus": 1,
+     "heavyBonus": 1
+    },
+    {
+     "lvl": 7,
+     "maxhp": 110,
+     "lightBonus": 1,
+     "heavyBonus": 1
+    },
+    {
+     "lvl": 8,
+     "maxhp": 115,
+     "lightBonus": 1,
+     "heavyBonus": 2
+    },
+    {
+     "lvl": 9,
+     "maxhp": 121,
+     "lightBonus": 1,
+     "heavyBonus": 2
+    },
+    {
+     "lvl": 10,
+     "maxhp": 127,
+     "lightBonus": 2,
+     "heavyBonus": 2
+    },
+    {
+     "lvl": 11,
+     "maxhp": 133,
+     "lightBonus": 2,
+     "heavyBonus": 2
+    },
+    {
+     "lvl": 12,
+     "maxhp": 139,
+     "lightBonus": 2,
+     "heavyBonus": 3
+    },
+    {
+     "lvl": 13,
+     "maxhp": 145,
+     "lightBonus": 2,
+     "heavyBonus": 3
+    },
+    {
+     "lvl": 14,
+     "maxhp": 151,
+     "lightBonus": 2,
+     "heavyBonus": 3
+    },
+    {
+     "lvl": 15,
+     "maxhp": 157,
+     "lightBonus": 3,
+     "heavyBonus": 3
+    },
+    {
+     "lvl": 16,
+     "maxhp": 163,
+     "lightBonus": 3,
+     "heavyBonus": 4
+    },
+    {
+     "lvl": 17,
+     "maxhp": 169,
+     "lightBonus": 3,
+     "heavyBonus": 4
+    },
+    {
+     "lvl": 18,
+     "maxhp": 175,
+     "lightBonus": 3,
+     "heavyBonus": 4
+    },
+    {
+     "lvl": 19,
+     "maxhp": 181,
+     "lightBonus": 3,
+     "heavyBonus": 4
+    },
+    {
+     "lvl": 20,
+     "maxhp": 186,
+     "lightBonus": 4,
+     "heavyBonus": 5
+    }
+   ],
+   "corri": [
+    {
+     "lvl": 1,
+     "maxhp": 76,
+     "lightBonus": 0,
+     "heavyBonus": 0
+    },
+    {
+     "lvl": 2,
+     "maxhp": 82,
+     "lightBonus": 0,
+     "heavyBonus": 0
+    },
+    {
+     "lvl": 3,
+     "maxhp": 88,
+     "lightBonus": 0,
+     "heavyBonus": 0
+    },
+    {
+     "lvl": 4,
+     "maxhp": 94,
+     "lightBonus": 0,
+     "heavyBonus": 1
+    },
+    {
+     "lvl": 5,
+     "maxhp": 100,
+     "lightBonus": 1,
+     "heavyBonus": 1
+    },
+    {
+     "lvl": 6,
+     "maxhp": 106,
+     "lightBonus": 1,
+     "heavyBonus": 1
+    },
+    {
+     "lvl": 7,
+     "maxhp": 112,
+     "lightBonus": 1,
+     "heavyBonus": 1
+    },
+    {
+     "lvl": 8,
+     "maxhp": 119,
+     "lightBonus": 1,
+     "heavyBonus": 2
+    },
+    {
+     "lvl": 9,
+     "maxhp": 125,
+     "lightBonus": 1,
+     "heavyBonus": 2
+    },
+    {
+     "lvl": 10,
+     "maxhp": 131,
+     "lightBonus": 2,
+     "heavyBonus": 2
+    },
+    {
+     "lvl": 11,
+     "maxhp": 137,
+     "lightBonus": 2,
+     "heavyBonus": 2
+    },
+    {
+     "lvl": 12,
+     "maxhp": 143,
+     "lightBonus": 2,
+     "heavyBonus": 3
+    },
+    {
+     "lvl": 13,
+     "maxhp": 149,
+     "lightBonus": 2,
+     "heavyBonus": 3
+    },
+    {
+     "lvl": 14,
+     "maxhp": 155,
+     "lightBonus": 2,
+     "heavyBonus": 3
+    },
+    {
+     "lvl": 15,
+     "maxhp": 161,
+     "lightBonus": 3,
+     "heavyBonus": 3
+    },
+    {
+     "lvl": 16,
+     "maxhp": 167,
+     "lightBonus": 3,
+     "heavyBonus": 4
+    },
+    {
+     "lvl": 17,
+     "maxhp": 173,
+     "lightBonus": 3,
+     "heavyBonus": 4
+    },
+    {
+     "lvl": 18,
+     "maxhp": 179,
+     "lightBonus": 3,
+     "heavyBonus": 4
+    },
+    {
+     "lvl": 19,
+     "maxhp": 185,
+     "lightBonus": 3,
+     "heavyBonus": 4
+    },
+    {
+     "lvl": 20,
+     "maxhp": 192,
+     "lightBonus": 4,
+     "heavyBonus": 5
+    }
+   ],
+   "aurum": [
+    {
+     "lvl": 1,
+     "maxhp": 196,
+     "lightBonus": 0,
+     "heavyBonus": 0
+    },
+    {
+     "lvl": 2,
+     "maxhp": 212,
+     "lightBonus": 0,
+     "heavyBonus": 0
+    },
+    {
+     "lvl": 3,
+     "maxhp": 227,
+     "lightBonus": 0,
+     "heavyBonus": 0
+    },
+    {
+     "lvl": 4,
+     "maxhp": 243,
+     "lightBonus": 0,
+     "heavyBonus": 1
+    },
+    {
+     "lvl": 5,
+     "maxhp": 259,
+     "lightBonus": 1,
+     "heavyBonus": 1
+    },
+    {
+     "lvl": 6,
+     "maxhp": 274,
+     "lightBonus": 1,
+     "heavyBonus": 1
+    },
+    {
+     "lvl": 7,
+     "maxhp": 290,
+     "lightBonus": 1,
+     "heavyBonus": 1
+    },
+    {
+     "lvl": 8,
+     "maxhp": 306,
+     "lightBonus": 1,
+     "heavyBonus": 2
+    },
+    {
+     "lvl": 9,
+     "maxhp": 321,
+     "lightBonus": 1,
+     "heavyBonus": 2
+    },
+    {
+     "lvl": 10,
+     "maxhp": 337,
+     "lightBonus": 2,
+     "heavyBonus": 2
+    },
+    {
+     "lvl": 11,
+     "maxhp": 353,
+     "lightBonus": 2,
+     "heavyBonus": 2
+    },
+    {
+     "lvl": 12,
+     "maxhp": 368,
+     "lightBonus": 2,
+     "heavyBonus": 3
+    },
+    {
+     "lvl": 13,
+     "maxhp": 384,
+     "lightBonus": 2,
+     "heavyBonus": 3
+    },
+    {
+     "lvl": 14,
+     "maxhp": 400,
+     "lightBonus": 2,
+     "heavyBonus": 3
+    },
+    {
+     "lvl": 15,
+     "maxhp": 416,
+     "lightBonus": 3,
+     "heavyBonus": 3
+    },
+    {
+     "lvl": 16,
+     "maxhp": 431,
+     "lightBonus": 3,
+     "heavyBonus": 4
+    },
+    {
+     "lvl": 17,
+     "maxhp": 447,
+     "lightBonus": 3,
+     "heavyBonus": 4
+    },
+    {
+     "lvl": 18,
+     "maxhp": 463,
+     "lightBonus": 3,
+     "heavyBonus": 4
+    },
+    {
+     "lvl": 19,
+     "maxhp": 478,
+     "lightBonus": 3,
+     "heavyBonus": 4
+    },
+    {
+     "lvl": 20,
+     "maxhp": 494,
+     "lightBonus": 4,
+     "heavyBonus": 5
+    }
+   ]
+  },
+  "atHp": {
+   "3": [
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7,
+    8,
+    8,
+    9,
+    9,
+    10,
+    11,
+    11,
+    12,
+    12,
+    13,
+    13
+   ],
+   "4": [
+    4,
+    5,
+    5,
+    6,
+    7,
+    8,
+    8,
+    9,
+    10,
+    10,
+    11,
+    12,
+    13,
+    13,
+    14,
+    15,
+    16,
+    16,
+    17,
+    18
+   ],
+   "38": [
+    38,
+    45,
+    52,
+    59,
+    65,
+    72,
+    79,
+    86,
+    93,
+    100,
+    106,
+    113,
+    120,
+    127,
+    134,
+    141,
+    147,
+    154,
+    161,
+    168
+   ],
+   "50": [
+    50,
+    59,
+    68,
+    77,
+    86,
+    95,
+    104,
+    113,
+    122,
+    131,
+    140,
+    149,
+    158,
+    167,
+    176,
+    185,
+    194,
+    203,
+    212,
+    221
+   ]
+  },
+  "atDmg": {
+   "14": [
+    14,
+    15,
+    17,
+    18,
+    19,
+    21,
+    22,
+    23,
+    25,
+    26,
+    27,
+    29,
+    30,
+    31,
+    33,
+    34,
+    35,
+    37,
+    38,
+    39
+   ],
+   "36": [
+    36,
+    39,
+    43,
+    46,
+    50,
+    53,
+    57,
+    60,
+    63,
+    67,
+    70,
+    74,
+    77,
+    80,
+    84,
+    87,
+    91,
+    94,
+    98,
+    101
+   ]
+  },
+  "bosses": {
+   "oxidizer": {
+    "maxhp": 77,
+    "lvl": 4
+   },
+   "brine": {
+    "maxhp": 72,
+    "lvl": 6
+   }
+  },
+  "foeStats": {
+   "ox": 77,
+   "oxLvl": 4,
+   "brine": 72,
+   "brineLvl": 6,
+   "areas": [
+    {
+     "name": "THE SUMP",
+     "lvl": 6,
+     "radical": 8,
+     "drifter": 6,
+     "touch": 21
+    },
+    {
+     "name": "THE UNDERSIDE",
+     "lvl": 6,
+     "radical": 8,
+     "drifter": 6,
+     "touch": 21
+    },
+    {
+     "name": "THE VENT",
+     "lvl": 3,
+     "radical": 5,
+     "drifter": 4,
+     "touch": 17
+    },
+    {
+     "name": "THE FLUE",
+     "lvl": 4,
+     "radical": 6,
+     "drifter": 5,
+     "touch": 18
+    },
+    {
+     "name": "THE TOP GALLERY",
+     "lvl": 7,
+     "radical": 8,
+     "drifter": 6,
+     "touch": 22
+    },
+    {
+     "name": "THE IONWORKS",
+     "lvl": 6,
+     "radical": 8,
+     "drifter": 6,
+     "touch": 21
+    },
+    {
+     "name": "THE SINK",
+     "lvl": 6,
+     "radical": 8,
+     "drifter": 6,
+     "touch": 21
+    },
+    {
+     "name": "THE RECORD FLOOR",
+     "lvl": 6,
+     "radical": 8,
+     "drifter": 6,
+     "touch": 21
+    },
+    {
+     "name": "THE HIGH ROAD",
+     "lvl": 7,
+     "radical": 8,
+     "drifter": 6,
+     "touch": 22
+    },
+    {
+     "name": "THE SILENT CAVE",
+     "lvl": 1,
+     "radical": 4,
+     "drifter": 3,
+     "touch": 14
+    },
+    {
+     "name": "THE SILENT CAVE",
+     "lvl": 2,
+     "radical": 5,
+     "drifter": 4,
+     "touch": 15
+    },
+    {
+     "name": "THE SILENT CAVE",
+     "lvl": 3,
+     "radical": 5,
+     "drifter": 4,
+     "touch": 17
+    },
+    {
+     "name": "THE SILENT CAVE",
+     "lvl": 4,
+     "radical": 6,
+     "drifter": 5,
+     "touch": 18
+    },
+    {
+     "name": "THE OPEN ROAD",
+     "lvl": 4,
+     "radical": 6,
+     "drifter": 5,
+     "touch": 18
+    },
+    {
+     "name": "THE HIGH SHELF",
+     "lvl": 5,
+     "radical": 7,
+     "drifter": 5,
+     "touch": 19
+    },
+    {
+     "name": "FIRSTLIGHT",
+     "lvl": 5,
+     "radical": 7,
+     "drifter": 5,
+     "touch": 19
+    },
+    {
+     "name": "THE ROAD ON",
+     "lvl": 5,
+     "radical": 7,
+     "drifter": 5,
+     "touch": 19
+    },
+    {
+     "name": "THE SPINE",
+     "lvl": 5,
+     "radical": 7,
+     "drifter": 5,
+     "touch": 19
+    }
+   ]
+  }
+ }
+}

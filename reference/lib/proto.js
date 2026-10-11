@@ -25,7 +25,6 @@ const LOOP = 'requestAnimationFrame(frame);\n})();';
 const INJECT = `
 /* ── injected by reference/lib/proto.js — not in the file on disk ── */
 window.__REF = (() => {
-  let simT = null;
   function safe(v, seen){
     seen = seen || new WeakSet();
     if (v === undefined || v === null) return null;
@@ -54,12 +53,16 @@ window.__REF = (() => {
     },
     run(src){ return safe(eval(src)); },
     keys, pressed, released,
-    /* the clock starts at zero rather than at the page's load time: dt is
-       (now - last), and the same 1/60s rounds differently at different
-       magnitudes, which made two extractions disagree in the 16th digit */
+    /* Every frame gets the identical dt: the game computes dt as
+       (now - last) / 1000, so pinning last to 0 and now to 1000/60 gives
+       exactly (1000/60)/1000 every time. A running clock doesn't — the same
+       16.67ms rounds differently at different magnitudes, which first made
+       two extractions disagree in the 16th digit, then put Wick's landing a
+       frame early: at frame 39 his feet are at exactly y 460, and whether
+       that counts as touching the floor came down to that last digit.
+       game/dev/dev.gd steps the port with the same expression. */
     tick(n){
-      if (simT === null) simT = last = 0;
-      for (let i = 0; i < (n || 1); i++){ simT += 1000 / 60; step(simT); }
+      for (let i = 0; i < (n || 1); i++){ last = 0; step(1000 / 60); }
       return n;
     }
   };

@@ -7,6 +7,8 @@
     "test": "node tools/godot-test.js",
     "game": "godot --path game",
     "edit": "godot --path game -e",
+    "shots": "node tools/shots.js",
+    "data": "node tools/build-data.js",
     "reference": "node reference/extract.js && node reference/golden.js",
     "play:proto": "open prototype/valence.html",
     "test:proto": "node prototype/tests/town.js && node prototype/tests/reach.js && node prototype/tests/moves.js && node prototype/tests/levels.js",

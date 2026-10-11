@@ -1,0 +1,150 @@
+/* SHOTS — does the port LOOK like the prototype? Measured, not eyeballed.
+
+     node tools/shots.js              (npm run shots)
+     ONLY=town node tools/shots.js
+
+   Poses both games identically at a list of places — same character, same
+   spot, same camera, same animation clock, nothing in flight — draws one
+   frame of each, and compares them pixel by pixel. Layers the port hasn't
+   reached yet (enemies, NPCs, nodes, deposits, cutters ...) are switched off
+   on the prototype's side, so the comparison is of what exists.
+
+   Writes build/shots/: each frame from both games, a side-by-side with a
+   difference map under it, and report.json. A Godot window opens briefly:
+   the port has to really render to be photographed. */
+const fs = require('fs');
+const path = require('path');
+const { spawnSync } = require('child_process');
+const { chromium } = require('playwright');
+const { open, sandbox } = require('../reference/lib/proto');
+
+const OUT = path.resolve(__dirname, '..', 'build', 'shots');
+const GODOT = process.env.GODOT || 'godot';
+const DT = (1000 / 60) / 1000;
+
+/* the places: from game/dev/dev.gd's landmarks, one character each */
+const SPOTS = [
+  { name: 'cave-start',  x: 180,  y: 434,   who: 'aqua',   camY: 0 },
+  { name: 'cave-mid',    x: 2250, y: 432,   who: 'wick',   camY: 0 },
+  { name: 'vent',        x: 3300, y: -118,  who: 'lume',   camY: -300 },
+  { name: 'boss-cave',   x: 4925, y: 432,   who: 'kohl',   camY: 0 },
+  { name: 'road',        x: 6475, y: 432,   who: 'oxa',    camY: 0 },
+  { name: 'seam-water',  x: 7020, y: 434,   who: 'aqua',   camY: 0, form: 'water' },
+  { name: 'shelf',       x: 7350, y: 202,   who: 'rust',   camY: -100 },
+  { name: 'town',        x: 8110, y: 202,   who: 'vesper', camY: -100 },
+  { name: 'spine',       x: 9260, y: 202,   who: 'tallow', camY: -200 },
+  { name: 'works',       x: 6900, y: -1108, who: 'corri',  camY: -1300 },
+  { name: 'sink',        x: 8180, y: -1108, who: 'aurum',  camY: -1300 },
+  { name: 'top-gallery', x: 7950, y: -1668, who: 'aqua',   camY: -1880 },
+  { name: 'high-road',   x: 7630, y: -898,  who: 'wick',   camY: -1100 },
+  { name: 'underside',   x: 4464, y: 872,   who: 'lume',   camY: 600 },
+  { name: 'sump',        x: 6000, y: 872,   who: 'kohl',   camY: 600 },
+].map(s => ({ face: 1, form: 'H', time: 3.2, phase: 1.1, ...s }))
+ .filter(s => !process.env.ONLY || s.name.includes(process.env.ONLY));
+
+const POSE = s => `(() => {
+  const s = ${JSON.stringify(s)};
+  state = 'title';
+  party = [s.who]; active = 0; syncActive();
+  player.form = s.form; player.formT = s.form !== 'H' ? 22 : 0;
+  player.x = s.x; player.y = s.y; player.vx = 0; player.vy = 0; player.face = s.face;
+  player.phase = s.phase; player.wobble = 0; player.sq = 1; player.trail = [];
+  player.iframe = 0; player.swapFx = 0; player.climbing = 0; player.grounded = true;
+  player.dead = 0; player.flare = null; player.charge = 0; player.dash = null; player.carry = 0;
+  parts = []; cam = 0; camY = s.camY; time = s.time - ${DT}; shake = 0; shakeT = 0;
+  /* not ported yet: off the canvas, so the comparison is of what exists */
+  enemies = []; boss = null; drops = []; ions = []; nodes = []; npcs = []; waves = [];
+  deposits.length = 0; cutters.length = 0; warns.length = 0; terminals.length = 0;
+  zones.length = 0; beams.length = 0; bolts.length = 0;
+  hold = null; memory = null; gacha = null; nearThing = null;
+  return true;
+})()`;
+
+async function prototypeShots(){
+  const p = await open({ lockstep: true });
+  await sandbox(p);
+  for (const s of SPOTS){
+    await p.ev(src => window.__REF.run(src), POSE(s));
+    await p.tick(1);
+    const url = await p.ev(() => document.getElementById('game').toDataURL('image/png'));
+    fs.writeFileSync(path.join(OUT, s.name + '.proto.png'), Buffer.from(url.split(',')[1], 'base64'));
+  }
+  if (p.errors.length) console.log('prototype page errors:', p.errors.join('\n'));
+  await p.close();
+}
+
+function godotShots(){
+  const spec = path.join(OUT, 'spec.json');
+  fs.writeFileSync(spec, JSON.stringify({ out: OUT, spots: SPOTS }, null, 1));
+  const r = spawnSync(GODOT, ['--path', path.resolve(__dirname, '..', 'game'), '--', '--shots=' + spec],
+                      { encoding: 'utf8', timeout: 120000 });
+  const errs = (r.stdout + r.stderr).split('\n').filter(l => /ERROR|SCRIPT ERROR/.test(l));
+  if (errs.length) console.log('godot errors:\n' + errs.join('\n'));
+  return r.status;
+}
+
+/* compare in a browser page: it already decodes PNGs and has canvases */
+async function compare(){
+  const b = await chromium.launch();
+  const page = await b.newPage();
+  const report = [];
+  for (const s of SPOTS){
+    const a = fs.readFileSync(path.join(OUT, s.name + '.proto.png')).toString('base64');
+    const gp = path.join(OUT, s.name + '.godot.png');
+    if (!fs.existsSync(gp)){ report.push({ name: s.name, missing: true }); continue; }
+    const g = fs.readFileSync(gp).toString('base64');
+    const r = await page.evaluate(async ([a, g]) => {
+      const load = src => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.src = 'data:image/png;base64,' + src; });
+      const [ia, ig] = await Promise.all([load(a), load(g)]);
+      const W = 960, H = 540;
+      const px = img => { const c = document.createElement('canvas'); c.width = W; c.height = H;
+        const x = c.getContext('2d'); x.drawImage(img, 0, 0, W, H); return x.getImageData(0, 0, W, H); };
+      const da = px(ia), dg = px(ig);
+      const out = document.createElement('canvas'); out.width = W * 2; out.height = H * 2;
+      const ox = out.getContext('2d');
+      ox.fillStyle = '#000'; ox.fillRect(0, 0, W * 2, H * 2);
+      ox.drawImage(ia, 0, 0, W, H); ox.drawImage(ig, W, 0, W, H);
+      const diff = ox.createImageData(W, H);
+      let sum = 0, off = 0;
+      for (let i = 0; i < da.data.length; i += 4){
+        const d = Math.max(Math.abs(da.data[i] - dg.data[i]), Math.abs(da.data[i+1] - dg.data[i+1]),
+                           Math.abs(da.data[i+2] - dg.data[i+2]));
+        sum += d; if (d > 48) off++;
+        const k = Math.min(255, d * 3);
+        diff.data[i] = k; diff.data[i+1] = k * .35; diff.data[i+2] = 255 - k; diff.data[i+3] = 255;
+      }
+      ox.putImageData(diff, 0, H);
+      ox.fillStyle = '#fff'; ox.font = '20px monospace';
+      ox.fillText('prototype', 12, 26); ox.fillText('godot', W + 12, 26); ox.fillText('difference', 12, H + 26);
+      return { mean: sum / (W * H), off: off / (W * H), png: out.toDataURL('image/png') };
+    }, [a, g]);
+    fs.writeFileSync(path.join(OUT, s.name + '.compare.png'), Buffer.from(r.png.split(',')[1], 'base64'));
+    report.push({ name: s.name, meanDiff: +r.mean.toFixed(2), pixelsOff: +(r.off * 100).toFixed(2) });
+  }
+  await b.close();
+  return report;
+}
+
+(async () => {
+  fs.mkdirSync(OUT, { recursive: true });
+  await prototypeShots();
+  const status = godotShots();
+  const report = await compare();
+  fs.writeFileSync(path.join(OUT, 'report.json'), JSON.stringify(report, null, 1));
+  /* What's left after a faithful port is edge antialiasing — the canvas
+     smooths edges and this port's polygons don't — which shows as faint
+     outlines: well under 1 of 255 on average, a fraction of a percent of
+     pixels. A layer drawn in the wrong place or colour blows straight past
+     these; the first glow model (too bright) put the Sink at 0.96%. */
+  const MAX_MEAN = 1.2, MAX_OFF = 0.4;
+  let bad = status !== 0;
+  console.log('place          mean diff (0-255)   pixels >48 off');
+  for (const r of report){
+    const ok = !r.missing && r.meanDiff <= MAX_MEAN && r.pixelsOff <= MAX_OFF;
+    if (!ok) bad = true;
+    console.log(r.missing ? `${r.name.padEnd(15)}MISSING  FAIL` :
+      `${r.name.padEnd(15)}${String(r.meanDiff).padStart(10)}       ${String(r.pixelsOff).padStart(8)}%   ${ok ? 'PASS' : 'FAIL'}`);
+  }
+  console.log(`limits: mean ≤ ${MAX_MEAN}, pixels off ≤ ${MAX_OFF}% | godot exit ${status} | images in ${path.relative(process.cwd(), OUT)}`);
+  process.exit(bad ? 1 : 0);
+})();

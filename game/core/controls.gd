@@ -1,0 +1,76 @@
+extends RefCounted
+## Every control is a named action, never a raw key — so touch, later, is just
+## one more way to press the same actions, and a controller already is.
+##
+## The prototype's K table, plus a controller layout:
+##   left / right   A D, arrows                 d-pad, left stick
+##   jump           Space W, up arrow           A (south)
+##   down           S, down arrow               d-pad down, left stick down
+##   light          left click, J Z             X (west)        — stage 2
+##   heavy          right click, K X            Y (north)       — stage 2
+##   swap_1..4      1-4
+##   swap_next      Tab Q E                     right shoulder
+##   party P · summon G · bond B · talk E · map N · mute M · editor ` F2   — later stages
+##
+## Stage 1's dev keys sit alongside: [ ] lineup, B water, T / shift-T places, H help.
+
+const ACTIONS := {
+	"left": [KEY_A, KEY_LEFT, ["pad", JOY_BUTTON_DPAD_LEFT], ["axis", JOY_AXIS_LEFT_X, -1.0]],
+	"right": [KEY_D, KEY_RIGHT, ["pad", JOY_BUTTON_DPAD_RIGHT], ["axis", JOY_AXIS_LEFT_X, 1.0]],
+	"jump": [KEY_SPACE, KEY_W, KEY_UP, ["pad", JOY_BUTTON_A]],
+	"down": [KEY_S, KEY_DOWN, ["pad", JOY_BUTTON_DPAD_DOWN], ["axis", JOY_AXIS_LEFT_Y, 1.0]],
+	"light": [KEY_J, KEY_Z, ["mouse", MOUSE_BUTTON_LEFT], ["pad", JOY_BUTTON_X]],
+	"heavy": [KEY_K, KEY_X, ["mouse", MOUSE_BUTTON_RIGHT], ["pad", JOY_BUTTON_Y]],
+	"swap_1": [KEY_1],
+	"swap_2": [KEY_2],
+	"swap_3": [KEY_3],
+	"swap_4": [KEY_4],
+	"swap_next": [KEY_TAB, KEY_Q, KEY_E, ["pad", JOY_BUTTON_RIGHT_SHOULDER]],
+	"party": [KEY_P],
+	"summon": [KEY_G],
+	"talk": [KEY_E],
+	"map": [KEY_N],
+	"mute": [KEY_M],
+	"editor": [KEY_QUOTELEFT, KEY_F2],
+	"confirm": [KEY_ENTER, KEY_SPACE],
+	"cancel": [KEY_ESCAPE],
+	# stage 1 dev keys
+	"dev_lineup_prev": [KEY_BRACKETLEFT, ["pad", JOY_BUTTON_LEFT_SHOULDER]],
+	"dev_lineup_next": [KEY_BRACKETRIGHT],
+	"dev_water": [KEY_B, ["pad", JOY_BUTTON_B]],
+	"dev_place": [KEY_T, ["pad", JOY_BUTTON_START]],
+	"dev_help": [KEY_H, ["pad", JOY_BUTTON_BACK]],
+}
+
+## the actions the simulation reads each tick
+const SIM_ACTIONS := ["left", "right", "jump", "down", "swap_1", "swap_2", "swap_3", "swap_4", "swap_next"]
+
+
+static func install() -> void:
+	for action in ACTIONS:
+		if InputMap.has_action(action):
+			continue
+		InputMap.add_action(action, 0.35)
+		for b in ACTIONS[action]:
+			InputMap.action_add_event(action, _event(b))
+
+
+static func _event(b: Variant) -> InputEvent:
+	if b is int:
+		var k := InputEventKey.new()
+		k.physical_keycode = b
+		return k
+	match b[0]:
+		"pad":
+			var j := InputEventJoypadButton.new()
+			j.button_index = b[1]
+			return j
+		"axis":
+			var m := InputEventJoypadMotion.new()
+			m.axis = b[1]
+			m.axis_value = b[2]
+			return m
+		_:
+			var mb := InputEventMouseButton.new()
+			mb.button_index = b[1]
+			return mb

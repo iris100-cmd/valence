@@ -31,8 +31,8 @@
   },
   "wick": {
    "fullJump": 110.83,
-   "fullAirFrames": 39,
-   "tapJump": 63.87,
+   "fullAirFrames": 40,
+   "tapJump": 63.88,
    "topSpeed": 360,
    "framesToTop": 9,
    "distance1s": 336,
@@ -132,6 +132,160 @@
    "stopFrames": 6,
    "stopDistance": 9.75
   }
+ },
+ "reach": {
+  "surfaces": 132,
+  "reachable": 112,
+  "traps": [],
+  "areas": {
+   "THE VENT": {
+    "surfaces": 6,
+    "allReachable": true
+   },
+   "THE FLUE": {
+    "surfaces": 6,
+    "allReachable": true
+   },
+   "the sink hole": {
+    "surfaces": 6,
+    "allReachable": true
+   },
+   "THE SUMP": {
+    "surfaces": 1,
+    "allReachable": true
+   },
+   "the deep gallery": {
+    "surfaces": 6,
+    "allReachable": true
+   },
+   "the false stair": {
+    "surfaces": 5,
+    "allReachable": true
+   },
+   "the pocket": {
+    "surfaces": 6,
+    "allReachable": true
+   },
+   "the west shaft": {
+    "surfaces": 9,
+    "allReachable": true
+   },
+   "the high road": {
+    "surfaces": 6,
+    "allReachable": true
+   },
+   "works: the hall": {
+    "surfaces": 4,
+    "allReachable": true
+   },
+   "works: the top": {
+    "surfaces": 14,
+    "allReachable": true
+   }
+  },
+  "puzzleHolds": true,
+  "unreachable": [
+   [
+    -60,
+    0,
+    -400
+   ],
+   [
+    13800,
+    13860,
+    -400
+   ],
+   [
+    1960,
+    2110,
+    365
+   ],
+   [
+    2170,
+    2310,
+    295
+   ],
+   [
+    2380,
+    2530,
+    360
+   ],
+   [
+    2120,
+    2240,
+    215
+   ],
+   [
+    1900,
+    2030,
+    135
+   ],
+   [
+    2140,
+    2290,
+    55
+   ],
+   [
+    1720,
+    2100,
+    -25
+   ],
+   [
+    1700,
+    1740,
+    -265
+   ],
+   [
+    3740,
+    3800,
+    82
+   ],
+   [
+    3460,
+    3500,
+    -270
+   ],
+   [
+    4460,
+    4610,
+    370
+   ],
+   [
+    5380,
+    5420,
+    -300
+   ],
+   [
+    6200,
+    6260,
+    -2060
+   ],
+   [
+    6260,
+    9720,
+    -2060
+   ],
+   [
+    9720,
+    9780,
+    -2060
+   ],
+   [
+    6720,
+    6760,
+    -1840
+   ],
+   [
+    7640,
+    7674,
+    -1840
+   ],
+   [
+    8440,
+    8474,
+    -1840
+   ]
+  ]
  },
  "benches": {
   "dps": {

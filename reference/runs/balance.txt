@@ -1,0 +1,33 @@
+=== light-attack damage per second, held ===
+  char          Lv1     Lv8    Lv20     growth
+  aqua            2     3.4     6.9      x3.5
+  wick          1.5     2.9     7.5      x5.0
+  oxa           3.3       5      10      x3.0
+  lume          1.3     1.3       4      x3.1
+  kohl          2.6     3.3     5.3      x2.0
+  rust          1.6     2.5     4.9      x3.1
+  vesper          0       0       0      x0.0
+  tallow        2.7       4     7.8      x2.9
+  corri         2.7       4     7.9      x2.9
+  aurum         4.1     4.9     7.4      x1.8
+
+=== what the world is worth at each level ===
+  Lv1   radical undefined | drifter undefined | OXIDIZER   77 | BRINE   72   (your hp 196)
+  Lv8   radical undefined | drifter undefined | OXIDIZER   77 | BRINE   72   (your hp 306)
+  Lv20  radical undefined | drifter undefined | OXIDIZER   77 | BRINE   72   (your hp 494)
+
+=== how long a boss lives, in seconds, per character ===
+  Lv1   oxidizer: aqua 39s  wick 51s  oxa 23s  lume 59s  kohl 30s  rust 48s  vesp 770s  tall 29s  corr 29s  auru 19s
+  Lv8   oxidizer: aqua 23s  wick 27s  oxa 15s  lume 59s  kohl 23s  rust 31s  vesp 770s  tall 19s  corr 19s  auru 16s
+  Lv20  oxidizer: aqua 11s  wick 10s  oxa 8s  lume 19s  kohl 15s  rust 16s  vesp 770s  tall 10s  corr 10s  auru 10s
+
+=== and how many blows you can take ===
+/Users/iris/Workspace/valence/prototype/tests/balance.js:99
+    console.log('  Lv' + String(L).padEnd(3) + ' a radical touch ' + f.touch + ' | a boss charge ' + f.charge +
+                                                                       ^
+
+TypeError: Cannot read properties of undefined (reading 'touch')
+    at /Users/iris/Workspace/valence/prototype/tests/balance.js:99:72
+
+Node.js v23.11.0
+node prototype/tests/$t.js  3.96s user 1.00s system 2% cpu 4:01.00 total

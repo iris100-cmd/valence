@@ -1,4 +1,8 @@
 node_modules/
 *.out
-tests/*.png
 .DS_Store
+prototype/tests/*.png
+# Godot's import cache and export output
+game/.godot/
+game/export/
+build/

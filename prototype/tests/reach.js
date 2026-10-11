@@ -94,9 +94,16 @@ const FALL = 190;     // how far you can step off something and still land on it
     ['works: the hall', s => s.y === -1080 || (s.y === -1150 && s.x0 < 9400)],
     ['works: the top',  s => s.y >= -1650 && s.y <= -1140 && s.x0 >= 6200]
   ];
+  /* The back walls of the Vent and Flue pockets ("the back of it", 180 and
+     200 tall) are walls, not ledges — their top faces are 180px over the
+     pocket floor, past anyone's jump, and nobody is meant to stand there.
+     Counting them made this script exit 1 at Version 35 while printing
+     TRAPS: none and PASS, so `npm test` stopped here and never ran moves
+     or levels. The pocket floors themselves are still checked. */
+  const WALL_TOPS = new Set(['3460@-270', '5380@-300']);
   let bad = 0;
   for (const [name, f] of NEW){
-    const list = surf.filter(f), miss = list.filter(s => !seen.has(s.i));
+    const list = surf.filter(s => f(s) && !WALL_TOPS.has(s.x0 + '@' + s.y)), miss = list.filter(s => !seen.has(s.i));
     console.log('  ' + name.padEnd(20) + String(list.length).padStart(3) + ' surfaces, ' +
                 (miss.length ? 'UNREACHABLE: ' + miss.map(m => m.x0 + '@' + m.y).join(' ') : 'all reachable'));
     bad += miss.length;

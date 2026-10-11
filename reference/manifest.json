@@ -1,0 +1,28 @@
+{
+ "source": {
+  "file": "prototype/valence.html",
+  "sha256": "a326b6accbd4ca5c7db9ca9416fc2cbeb61aef4b41812fefd8b0722979d33a71",
+  "bytes": 386565,
+  "lines": 8651
+ },
+ "extracted": "2026-10-11",
+ "counts": {
+  "solids": 128,
+  "hazards": 14,
+  "areas": 18,
+  "cutters": 37,
+  "doors": 3,
+  "terminals": 21,
+  "deposits": 31,
+  "npcs": 5,
+  "nodes": 2,
+  "characters": 10,
+  "compounds": 7,
+  "elements": 26,
+  "beats": 44,
+  "sayCalls": 36,
+  "sayLines": 252
+ },
+ "missing": {},
+ "pageErrors": []
+}

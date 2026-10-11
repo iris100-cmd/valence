@@ -1,0 +1,33 @@
+; Engine configuration file.
+; The settings here that matter are decisions from PLAN.md, and
+; tests/test_project.gd checks them, so changing one is a conscious act.
+
+config_version=5
+
+[application]
+
+config/name="Valence"
+config/description="A gacha action game where every character is a chemical element."
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+
+[display]
+
+; the prototype's canvas, so every coordinate ports unchanged
+window/size/viewport_width=960
+window/size/viewport_height=540
+window/stretch/mode="canvas_items"
+; provisional: whether a wider phone screen sees more world is a stage 1 decision
+window/stretch/aspect="keep"
+
+[physics]
+
+; the game runs on a fixed 60 ticks a second — the rate every reference
+; number in reference/golden.json was measured at
+common/physics_ticks_per_second=60
+
+[rendering]
+
+; provisional: reaches the most Android phones; stage 5 chooses on measured numbers
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

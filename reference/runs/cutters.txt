@@ -1,0 +1,37 @@
+=== the cutters cycle, they are not always on ===
+  beams: 37
+  live at once: average 4.2, worst 10 of 37
+  distinct periods: 37 | phases all different: 36 / 37 PASS each runs on its own clock
+  samples -> on 320 | charging 355 | dark 1915 PASS all three states happen
+  were they ever all live at once right now: false PASS there is always a gap
+
+=== one bites for exactly what a spike bites for ===
+  beam 0 midpoint {"x":6000,"y":-835} | hp 108 -> 54 | took 54, a spike takes 54  PASS
+
+=== and the road is walkable if you read them ===
+  careful walk west -> x 5992, y -896 in 55.2s | held 269, backed off 54 | hp 108 -> 38
+  PASS crossable with care
+
+=== the west end has a stop on it ===
+  walked at the west end -> x 5900, y -896  PASS still on the walkway
+
+=== and it costs you if you just barge through ===
+  barging west -> hp fell to 38 of 76  PASS it hurts
+
+=== the mezzanine is gone ===
+  surfaces at the old mezzanine height: 0 PASS
+  standing where it used to be -> y -1176 (fell through — nothing there)
+
+=== the top gallery: one stair, at the far east end ===
+  the records -> the walkway #1     walked it — ends at 9373,-1694  PASS
+  the records -> the walkway #2     walked it — ends at 9359,-1694  PASS
+  the records -> the walkway #3     walked it — ends at 9356,-1695  PASS
+  walked west along it to 6794,-1666  PASS reaches the shutter
+
+=== the three plates up there still read ===
+    m10  reads
+    m11  reads
+    m12  reads
+    h1   the gantry rail reads
+
+errors: none

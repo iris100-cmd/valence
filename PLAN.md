@@ -31,16 +31,16 @@ Not "looks about the same". **Numbers are pulled out of the HTML build by script
 
 | Reference | Value at Version 35 | Measured by |
 |---|---|---|
-| Jump heights | Aqua 102px · Wick double 167px · Kohl 80px — and the other seven, recorded | a new probe |
-| Damage per second | every character, every level, vs the inert boss-sized target | `tests/dps.js` |
-| XP over a playthrough | 884 XP, 64 kills, ends on level 6 | `tests/xpwalk.js` |
-| Area levels | every spawn point; Oxidizer Lv4, Brine Lv6; same at party level 1 and 20 | `tests/levels.js` |
-| Geometry | no traps; the redox puzzle can't be walked around | `tests/reach.js` |
-| Moves | 17 assertions, all twenty named moves | `tests/moves.js` |
-| Classes | five classes, five different verbs | `tests/classes.js` |
-| The High Road | crossable if you read the beams, costly if you don't; ~12% duty | `tests/cutters.js` |
-| Story | all 44 beats, start to finish, no soft-lock | `tests/town.js` |
-| Bites | spike / laser = 50% of max health | `tests/cutters.js` |
+| Movement | jump, tap-jump, airtime, run, stop — all ten characters and water; Aqua 101.97px, Kohl 80.18, Wick double 170.92 | `reference/golden.js`, in lockstep |
+| Damage per second | every character, every level, vs the inert boss-sized target | `prototype/tests/dps.js` → a lockstep bench in stage 2 |
+| XP over a playthrough | 884 XP, 64 kills, ends on level 6 | `prototype/tests/xpwalk.js` |
+| Area levels | every spawn point; Oxidizer Lv4, Brine Lv6; same at party level 1 and 20 | `prototype/tests/levels.js` |
+| Geometry | no traps; the redox puzzle can't be walked around | `prototype/tests/reach.js` |
+| Moves | 17 assertions, all twenty named moves | `prototype/tests/moves.js` |
+| Classes | five classes, five different verbs | `prototype/tests/classes.js` |
+| The High Road | crossable if you read the beams, costly if you don't; ~12% duty | `prototype/tests/cutters.js` |
+| Story | all 44 beats, start to finish, no soft-lock | `prototype/tests/town.js` |
+| Bites | spike / laser = 50% of max health | `prototype/tests/cutters.js` |
 
 These get written to `reference/golden.json` once, from the frozen build, with a tolerance on each. The Godot tests compare against that file.
 
@@ -87,7 +87,7 @@ These get written to `reference/golden.json` once, from the frozen build, with a
 
 Each stage ends with its tests passing and something you can play and judge. A stage isn't done because it was reasoned about; it's done because a test says so.
 
-### Stage 0 — setup
+### Stage 0 — setup ✅ *done 2026-10-11*
 
 - Install Godot 4.7; create the project.
 - Repo layout: `prototype/` (the frozen HTML game and its Playwright tests), `game/` (the Godot project), `reference/` (data and golden numbers extracted from the prototype).
@@ -95,11 +95,22 @@ Each stage ends with its tests passing and something you can play and judge. A s
 - A headless test runner that runs one trivial test.
 - **You check:** nothing to play yet.
 
+What it turned out to involve:
+
+- **Lockstep measurement.** The extractor can stop the prototype's own frame loop and step it at exactly 1/60s, so movement reference numbers are measured at the rate the port runs at — exact to the pixel instead of "about 102". Aqua 101.97px, Kohl 80.18, Wick's best double jump 170.92 (second press on frame 19).
+- **The Godot tests run at fixed 60fps as fast as the machine allows**, so a minute of play tests in about a second. The runner was proved to fail on a wrong value, a script crash, a parse error and a tampered reference hash.
+- **`reach.js` had been exiting 1 since before the move** — it counted two pocket back-walls' tops as ledges. Fixed in the test, not the game; `npm test` used to stop there and skip `moves` and `levels`.
+- **The design doc's HP numbers are stale** (Wick 70 not 82, Kohl 178 not 162). The extracted numbers win.
+- **The prototype's DPS and XP benches are real-time and noisy** (Oxa at level 8 read 7.9 this run, 8.1 in the handoff; the XP walk 880, handoff 884). Stage 2 gets lockstep benches run against *both* builds, rather than comparing against a noisy number.
+- **For stage 2:** in the fight bench, Oxa did no damage at all to Brine in 100 seconds, and Aqua beat Brine without taking a hit. Find out which is the bot and which is the game before porting Brine.
+- **For stage 3:** falling out of the bottom of the world returns you to your last safe spot however far away it is, unlike the spike return, which refuses past 520px. It can't happen in the current map (no bottomless columns), but the port keeps the 520px rule for both.
+- Everything else is in `reference/README.md`.
+
 ### Stage 1 — moving through the world
 
 - Solids, one-ways, gratings, polarity climbing, crumbling ledges, breakable walls, camera, area names.
 - All ten characters' movement — jump, Wick's double jump, Lume's glide — and swapping.
-- **Tests:** jump heights for all ten match; `reach` BFS finds no traps and the puzzle can't be walked around.
+- **Tests:** jump, tap-jump, airtime, run and stop numbers for all ten and for water match `reference/golden.json`; `reach` BFS finds no traps and the puzzle can't be walked around.
 - **You check:** run the whole map with every character. Does it feel like the HTML game?
 
 ### Stage 2 — fighting

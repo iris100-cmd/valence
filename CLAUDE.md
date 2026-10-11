@@ -1,10 +1,18 @@
 # VALENCE — working notes for Claude
 
-A gacha action game where every playable character is a chemical element. **One HTML file**, `valence.html`, ~386KB, ~8,650 lines. No build step, no bundler, no runtime dependencies. Open it in a browser and it runs.
+A gacha action game where every playable character is a chemical element. It was proved as **one HTML file**, `prototype/valence.html` (~386KB, ~8,650 lines, no build step), and is now being **ported to Godot 4** in `game/`.
 
 Read `README.md` for the human-facing version. This file is the working agreement.
 
-> **The game is being ported to Godot 4. Read `PLAN.md` before doing anything.** The HTML file is **frozen at Version 35** — it is the spec the port is measured against, so don't add features to it. The user directs and playtests; Claude writes all the code.
+> **Read `PLAN.md` before doing anything.** The HTML file is **frozen at Version 35** — it is the spec the port is measured against, so don't add features to it. The user directs and playtests; Claude writes all the code.
+
+```
+prototype/   the frozen HTML game and its Playwright tests
+game/        the Godot 4 project — all new work
+reference/   data and golden numbers extracted from the prototype by script
+tools/       the headless Godot test wrapper
+docs/        read-only mirror of the design docs
+```
 
 ---
 
@@ -12,9 +20,9 @@ Read `README.md` for the human-facing version. This file is the working agreemen
 
 **Measure, don't eyeball.** This is the single most important thing about this project. Nearly every real bug here was found by a script that searched a parameter space or analysed a data structure — not by one hand-tuned assertion, and never by looking at a screenshot and deciding it seemed fine.
 
-- `tests/reach.js` BFSes the solids *backwards* to find places you can get into and not out of. That caught two separate traps a human would have had to fall into to notice.
-- `tests/dps.js` found that four characters had no rate limit on their basic attack by measuring all ten and seeing the shape of the table, not by reading the code.
-- `tests/xpwalk.js` decided the area levels. Guesses had the Oxidizer at level 5 and Brine at 11; measurement said 4 and 6.
+- `prototype/tests/reach.js` BFSes the solids *backwards* to find places you can get into and not out of. That caught two separate traps a human would have had to fall into to notice.
+- `prototype/tests/dps.js` found that four characters had no rate limit on their basic attack by measuring all ten and seeing the shape of the table, not by reading the code.
+- `prototype/tests/xpwalk.js` decided the area levels. Guesses had the Oxidizer at level 5 and Brine at 11; measurement said 4 and 6.
 
 When you change combat, geometry or balance, **write the script that would catch you being wrong**, and prefer one that sweeps a range over one that asserts a value you picked.
 
@@ -25,17 +33,33 @@ When you change combat, geometry or balance, **write the script that would catch
 3. **Corpses** — `clear()` doesn't empty the enemy array synchronously. Spawn-and-read in one `evaluate` reads the *previous* enemy. Let it settle; read the last entry, not the first.
 4. **Arithmetic on the dead** — a backstab or a Kohl hit can simply kill a 3HP dummy, and a dead enemy leaves the list. Naive before/after subtraction reads that as NaN or "no damage". Fix the assertion, not the game.
 
-**Control runs beat opinions.** When changing balance, reconstruct the old numbers in a throwaway `base.html` and run the *same* bot against both. `tests/fight.js` takes a `BUILD=` env var for exactly this.
+**A test that only ever passes hasn't been tested.** When you add a check, break the thing once and watch it fail. The Godot runner was proved this way against a wrong value, a script crash, a parse error and a tampered reference hash.
+
+**Control runs beat opinions.** When changing balance, reconstruct the old numbers and run the *same* bot against both. `prototype/tests/fight.js` takes a `BUILD=` env var for exactly this.
 
 **Don't narrate a fix as verified unless a test says so.** The user has reported the same bug three times before, each time because the previous fix was reasoned about rather than measured.
 
 ---
 
-## Architecture
+## The port
 
-Everything is in `valence.html`, in this order: styles → DOM → constants → world geometry → characters/moves → systems → beats (the story script) → the frame loop → the dev harness.
+**Faithful means measured.** `reference/` holds data and numbers pulled out of the prototype by script (`npm run reference`). Port tests compare against them. Never retype a table from the HTML — read it from `reference/`. See `reference/README.md`.
 
-**The dev harness** is `window.__VAL`, at the bottom of the file. It is the seam every test drives the game through: `warp`, `skipTo`, `setLvl`, `god`, `clear`, `spawnAt`, `bossDummy`, `levelAt`, `cutterFreeze`, `calmCamera`, plus a long list of getters. **Add a probe there** rather than reaching into game internals from a test.
+**Movement and collision are the prototype's own, ported — not Godot's physics.** Every invariant below was measured on `moveBody` and friends; `CharacterBody2D` would quietly move them all.
+
+**Fixed 60 ticks a second.** `reference/golden.json` was measured in lockstep at exactly 1/60s a frame, so movement should match to the pixel (tolerance 0.5px).
+
+**Godot tests** live in `game/tests/test_*.gd`, extend `res://tests/lib/case.gd`, and report through `check` / `eq` / `near` — never `assert()`. `await frames(n)` runs n ticks. `res://tests/lib/reference.gd` reads `reference/`. A test that makes no checks fails; a test file with no tests fails.
+
+**The dev harness carries over** as a `Dev` autoload with the same verbs as `window.__VAL`. Tests drive the game through it.
+
+---
+
+## The prototype's architecture
+
+Everything is in `prototype/valence.html`, in this order: styles → DOM → constants → world geometry → characters/moves → systems → beats (the story script) → the frame loop → the dev harness.
+
+**The dev harness** is `window.__VAL`, at the bottom of the file. It is the seam every test drives the game through: `warp`, `skipTo`, `setLvl`, `god`, `clear`, `spawnAt`, `bossDummy`, `levelAt`, `cutterFreeze`, `calmCamera`, plus a long list of getters. **Add a probe there** rather than reaching into game internals from a test. (`reference/lib/proto.js` is the one exception: it reads the closure, in memory only, to extract data.)
 
 **The story** is a `beats[]` array of `{enter(), check(dt)}` driven by `runBeats(dt)`. `skipTo(n)` fast-forwards the way a save load does. Anything an *earlier* beat spawned is restored by `ensureWorld()`.
 
@@ -50,7 +74,7 @@ Everything is in `valence.html`, in this order: styles → DOM → constants →
 | | |
 |---|---|
 | Aqua's jump | 102px |
-| Wick's double jump | 167px |
+| Wick's double jump | 167px (170.9 at the best timing — `reference/golden.json`) |
 | Kohl's jump | 80px |
 | **Every new rise in the world** | **70px** |
 | A deliberate cast-gate | 130px (Wick only) |
@@ -58,7 +82,7 @@ Everything is in `valence.html`, in this order: styles → DOM → constants →
 
 Anything over 84px is a gate, not scenery, and should be gated on the *cast* — a jump only Wick clears, a wall only water climbs, a door only a taker or giver can charge. Never on twitch.
 
-**Area levels.** Enemies are born at the level of the ground they stand on and keep it; the world does not scale to the party. The level lives on the `AREAS` table — the same one that names places on screen. `tests/levels.js` proves a spot gives the same enemy at party level 1 and 20.
+**Area levels.** Enemies are born at the level of the ground they stand on and keep it; the world does not scale to the party. The level lives on the `AREAS` table — the same one that names places on screen. `prototype/tests/levels.js` proves a spot gives the same enemy at party level 1 and 20.
 
 **A custom `light()` must cost a swing.** Returning `true` sets `player.atk = 0`, which is also the only thing stopping you swinging again. Four characters were click-speed-limited because of this. `player.lcd` defaults to the character's own `light.dur` now — don't undo that.
 
@@ -66,45 +90,50 @@ Anything over 84px is a gate, not scenery, and should be gated on the *cast* —
 
 **Lesson holds**: never put a hold's back edge east of somebody who still has something to say. Two bug reports came out of one number.
 
-**The frame loop schedules the next frame before running it**, so one bad frame can't freeze the game. Keep it that way.
+**The frame loop schedules the next frame before running it**, so one bad frame can't freeze the game. Keep that property in the port: one entity's error must not stop the game.
 
 ---
 
 ## Testing
 
 ```bash
-npm install && npx playwright install chromium
-npm test                  # town + reach + moves + levels
-node tests/<name>.js      # anything individually
+npm install && npx playwright install chromium     # once; Godot 4.7: brew install --cask godot
+npm test                  # the Godot tests, headless (~1s)
+ONLY=<text> npm test      # just the tests whose file::name contains <text>
+npm run test:proto        # the prototype: town + reach + moves + levels (~3 min)
+node prototype/tests/<name>.js
+npm run reference         # re-extract reference/ — only if the prototype changes, which it shouldn't
 ```
 
-`tests/town.js` must print `REACHED END`. `tests/reach.js` must print `TRAPS: none` and `PASS the puzzle cannot be walked around`. `tests/moves.js` is 17 assertions and all must pass.
+`npm test` runs `tools/godot-test.js`, which also fails the run on any script error in Godot's log — Godot prints those and carries on, so its exit code alone can't be trusted.
 
-Runs are slow (a full playthrough is ~3 minutes). Launch long ones in the background and poll, rather than blocking.
+Prototype: `town.js` must print `REACHED END`; `reach.js` must print `TRAPS: none` and `PASS the puzzle cannot be walked around` and exit 0; `moves.js` is 17 assertions and all must pass.
+
+Prototype runs are slow (a full playthrough is ~2 minutes). Launch long ones in the background and poll, rather than blocking.
 
 ---
 
 ## Publishing
 
-The playable build is an **artifact on claude.ai** — currently **Version 35** at
-`https://claude.ai/artifact/8PJoaS8hzwqL8sTXuSQ7Gh`
+The prototype's playable build is an **artifact on claude.ai** — **Version 35** at
+`https://claude.ai/artifact/8PJoaS8hzwqL8sTXuSQ7Gh`. It's frozen; there should be no Version 36.
 
-Publishing happens from the Claude desktop/web surface, not from Claude Code. If you're in Claude Code you can edit and test freely, but say so rather than claiming a build was published.
+Publishing happens from the Claude desktop/web surface, not from Claude Code. Say so rather than claiming a build was published.
 
-**The source file must not contain `<!doctype>`, `<html>`, `<head>` or `<body>`** — the artifact tool wraps it. It starts at `<title>`.
+**The HTML file must not contain `<!doctype>`, `<html>`, `<head>` or `<body>`** — the artifact tool wraps it. It starts at `<title>`.
 
 ---
 
 ## Design docs
 
-`docs/` holds a mirror of the nine design docs. **The claude.ai project "game" is canonical for prose**; treat `docs/` as a read-only snapshot and re-sync rather than editing both. Start with `docs/valence-design.md` (the bible) and `docs/valence-world.md` (geography and what's planned).
+`docs/` holds a mirror of the nine design docs. **The claude.ai project "game" is canonical for prose**; treat `docs/` as a read-only snapshot and re-sync rather than editing both. Start with `docs/valence-design.md` (the bible) and `docs/valence-world.md` (geography and what's planned). Where a doc and `reference/` disagree on a number, `reference/` is what the game actually does.
 
-`docs/handoff.md` is the current state of play: what's done, what's owed, what's undecided.
+`docs/handoff.md` is the state of play at Version 35: what's done, what's owed, what's undecided. `PLAN.md` is the state of the port.
 
 ---
 
 ## Tone
 
-The user is building this for love, iterates fast, and reports bugs in short informal messages — often several at once, sometimes with typos. Take every one seriously; several "small" reports turned out to be real soft-locks.
+The user is building this for love, iterates fast, and reports bugs in short informal messages — often several at once, sometimes with typos. Take every one seriously; several "small" reports turned out to be real soft-locks. They direct rather than code: explain outcomes in terms of the game, not the implementation.
 
-Comments in `valence.html` explain *why*, in plain prose, including what went wrong before. Keep writing them that way — they are most of this project's memory.
+Comments explain *why*, in plain prose, including what went wrong before — in `valence.html` and now in the GDScript. Keep writing them that way; they are most of this project's memory.

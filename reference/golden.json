@@ -1,0 +1,273 @@
+{
+ "source": {
+  "file": "prototype/valence.html",
+  "sha256": "a326b6accbd4ca5c7db9ca9416fc2cbeb61aef4b41812fefd8b0722979d33a71",
+  "bytes": 386565,
+  "lines": 8651
+ },
+ "measured": "2026-10-11",
+ "method": {
+  "movement": "lockstep, 1/60s per frame, seeded RNG",
+  "floor": {
+   "x0": 10020,
+   "x1": 13800,
+   "y": 460
+  }
+ },
+ "tolerance": {
+  "movementPx": 0.5,
+  "movementFrames": 0
+ },
+ "movement": {
+  "aqua": {
+   "fullJump": 101.97,
+   "fullAirFrames": 38,
+   "tapJump": 59.73,
+   "topSpeed": 288,
+   "framesToTop": 8,
+   "distance1s": 273.07,
+   "stopFrames": 6,
+   "stopDistance": 11.92
+  },
+  "wick": {
+   "fullJump": 110.83,
+   "fullAirFrames": 39,
+   "tapJump": 63.87,
+   "topSpeed": 360,
+   "framesToTop": 9,
+   "distance1s": 336,
+   "stopFrames": 8,
+   "stopDistance": 19.44,
+   "doubleJump": 170.92,
+   "doubleJumpBestFrame": 19
+  },
+  "oxa": {
+   "fullJump": 86.42,
+   "fullAirFrames": 35,
+   "tapJump": 51.35,
+   "topSpeed": 238,
+   "framesToTop": 6,
+   "distance1s": 228.17,
+   "stopFrames": 5,
+   "stopDistance": 7.81
+  },
+  "lume": {
+   "fullJump": 98.85,
+   "fullAirFrames": 61,
+   "tapJump": 57.73,
+   "topSpeed": 302,
+   "framesToTop": 8,
+   "distance1s": 285.43,
+   "stopFrames": 7,
+   "stopDistance": 13.28
+  },
+  "kohl": {
+   "fullJump": 80.18,
+   "fullAirFrames": 34,
+   "tapJump": 47.31,
+   "topSpeed": 206,
+   "framesToTop": 6,
+   "distance1s": 198.83,
+   "stopFrames": 5,
+   "stopDistance": 5.68
+  },
+  "rust": {
+   "fullJump": 82.45,
+   "fullAirFrames": 34,
+   "tapJump": 48.78,
+   "topSpeed": 344,
+   "framesToTop": 9,
+   "distance1s": 322.13,
+   "stopFrames": 8,
+   "stopDistance": 17.58
+  },
+  "vesper": {
+   "fullJump": 107.67,
+   "fullAirFrames": 65,
+   "tapJump": 63.36,
+   "topSpeed": 352,
+   "framesToTop": 9,
+   "distance1s": 329.07,
+   "stopFrames": 8,
+   "stopDistance": 18.51
+  },
+  "tallow": {
+   "fullJump": 103.23,
+   "fullAirFrames": 38,
+   "tapJump": 60.53,
+   "topSpeed": 332,
+   "framesToTop": 9,
+   "distance1s": 311.73,
+   "stopFrames": 7,
+   "stopDistance": 16.28
+  },
+  "corri": {
+   "fullJump": 100.07,
+   "fullAirFrames": 38,
+   "tapJump": 58.53,
+   "topSpeed": 306,
+   "framesToTop": 8,
+   "distance1s": 288.97,
+   "stopFrames": 7,
+   "stopDistance": 13.68
+  },
+  "aurum": {
+   "fullJump": 92.25,
+   "fullAirFrames": 36,
+   "tapJump": 53.56,
+   "topSpeed": 232,
+   "framesToTop": 6,
+   "distance1s": 222.67,
+   "stopFrames": 5,
+   "stopDistance": 7.41
+  },
+  "water": {
+   "form": "water",
+   "fullJump": 95.25,
+   "fullAirFrames": 37,
+   "tapJump": 55.39,
+   "topSpeed": 262,
+   "framesToTop": 7,
+   "distance1s": 249.8,
+   "stopFrames": 6,
+   "stopDistance": 9.75
+  }
+ },
+ "benches": {
+  "dps": {
+   "raw": "runs/dps.txt",
+   "realTime": true,
+   "byCharacter": [
+    {
+     "who": "aqua",
+     "L1": 4.5,
+     "h1": 2,
+     "L8": 6.7,
+     "h8": 1,
+     "L20": 13.1,
+     "h20": 1
+    },
+    {
+     "who": "wick",
+     "L1": 3.9,
+     "h1": 2,
+     "L8": 7.2,
+     "h8": 2,
+     "L20": 16,
+     "h20": 1
+    },
+    {
+     "who": "oxa",
+     "L1": 6.5,
+     "h1": 1,
+     "L8": 7.9,
+     "h8": 1,
+     "L20": 12.3,
+     "h20": 1
+    },
+    {
+     "who": "lume",
+     "L1": 5.2,
+     "h1": 2,
+     "L8": 4.7,
+     "h8": 1,
+     "L20": 13.4,
+     "h20": 2
+    },
+    {
+     "who": "kohl",
+     "L1": 5.8,
+     "h1": 1,
+     "L8": 7.3,
+     "h8": 1,
+     "L20": 11.7,
+     "h20": 1
+    },
+    {
+     "who": "rust",
+     "L1": 9,
+     "h1": 1,
+     "L8": 14.4,
+     "h8": 1,
+     "L20": 26.9,
+     "h20": 1
+    },
+    {
+     "who": "vesper",
+     "L1": 9.6,
+     "h1": 2,
+     "L8": 11.7,
+     "h8": 2,
+     "L20": 14.9,
+     "h20": 1
+    },
+    {
+     "who": "tallow",
+     "L1": 6.7,
+     "h1": 2,
+     "L8": 9,
+     "h8": 1,
+     "L20": 16.6,
+     "h20": 1
+    },
+    {
+     "who": "corri",
+     "L1": 6.5,
+     "h1": 1,
+     "L8": 8.6,
+     "h8": 1,
+     "L20": 16.2,
+     "h20": 1
+    },
+    {
+     "who": "aurum",
+     "L1": 9,
+     "h1": 1,
+     "L8": 10.7,
+     "h8": 1,
+     "L20": 16.1,
+     "h20": 1
+    }
+   ]
+  },
+  "xpwalk": {
+   "raw": "runs/xpwalk.txt",
+   "realTime": true,
+   "reachedEnd": true,
+   "atLastBeat": {
+    "beat": 43,
+    "kills": 64,
+    "xp": 880,
+    "levels": {
+     "aqua": "6:187",
+     "wick": "5:143",
+     "oxa": "7:0",
+     "lume": "4:114",
+     "kohl": "1:0"
+    }
+   },
+   "handoffSaid": {
+    "xp": 884,
+    "kills": 64,
+    "endsOnLevel": 6
+   }
+  },
+  "cutters": {
+   "raw": "runs/cutters.txt",
+   "realTime": true
+  },
+  "classes": {
+   "raw": "runs/classes.txt",
+   "realTime": true
+  },
+  "balance": {
+   "raw": "runs/balance.txt",
+   "realTime": true
+  },
+  "fight": {
+   "raw": "runs/fight.txt",
+   "realTime": true
+  }
+ },
+ "pageErrors": []
+}

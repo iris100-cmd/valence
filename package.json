@@ -1,21 +1,21 @@
 {
   "name": "valence",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "private": true,
-  "description": "A gacha action game where every character is a chemical element. One HTML file, no build step.",
+  "description": "A gacha action game where every character is a chemical element. Being ported from a one-file HTML prototype to Godot 4.",
   "scripts": {
-    "play": "open valence.html",
-    "test": "node tests/town.js && node tests/reach.js && node tests/moves.js && node tests/levels.js",
-    "test:story": "node tests/town.js",
-    "test:world": "node tests/reach.js",
-    "test:moves": "node tests/moves.js",
-    "test:classes": "node tests/classes.js",
-    "test:levels": "node tests/levels.js",
-    "test:cutters": "node tests/cutters.js",
-    "test:sandbox": "node tests/sbx2.js",
-    "bench:dps": "node tests/dps.js",
-    "bench:fight": "node tests/fight.js",
-    "bench:xp": "node tests/xpwalk.js"
+    "test": "node tools/godot-test.js",
+    "game": "godot --path game",
+    "edit": "godot --path game -e",
+    "reference": "node reference/extract.js && node reference/golden.js",
+    "play:proto": "open prototype/valence.html",
+    "test:proto": "node prototype/tests/town.js && node prototype/tests/reach.js && node prototype/tests/moves.js && node prototype/tests/levels.js",
+    "test:proto:classes": "node prototype/tests/classes.js",
+    "test:proto:cutters": "node prototype/tests/cutters.js",
+    "test:proto:sandbox": "node prototype/tests/sbx2.js",
+    "bench:proto:dps": "node prototype/tests/dps.js",
+    "bench:proto:fight": "node prototype/tests/fight.js",
+    "bench:proto:xp": "node prototype/tests/xpwalk.js"
   },
   "devDependencies": {
     "playwright": "^1.49.0"

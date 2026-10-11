@@ -1,0 +1,9 @@
+  aqua Lv5   OXIDIZER  DIED      23s  took  4 blows, dropped to 3% (boss on 69%)
+  kohl Lv5   OXIDIZER  DIED      32s  took 16 blows, dropped to 6% (boss on 34%)
+  wick Lv5   OXIDIZER  TIMED OUT 100s  took  3 blows, dropped to 39% (boss on 92%)
+  aqua Lv12  OXIDIZER  DIED      28s  took 11 blows, dropped to 1% (boss on 35%)
+  oxa Lv12   BRINE     TIMED OUT 100s  took  0 blows, dropped to 100% (boss on 100%)
+  aqua Lv12  BRINE     WON       45s  took  0 blows, dropped to 100% (finished on 100%)
+
+errors: none
+node prototype/tests/$t.js  357.87s user 9.20s system 107% cpu 5:39.89 total

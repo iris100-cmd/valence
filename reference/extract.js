@@ -1,0 +1,183 @@
+/* EXTRACT — everything the port needs as data, pulled out of the frozen
+   prototype by script rather than retyped. Retyping ~250 solids by hand is
+   how a 70px rise becomes 75.
+
+     node reference/extract.js
+
+   Writes, next to this file:
+     manifest.json  which file this came from (hash), when, and what was missing
+     world.json     constants, solids, hazards, areas, doors, cutters ...
+     scenery.json   palettes and the decoration the backgrounds are drawn from
+     tables.json    characters, classes, moves, statuses, elements, compounds,
+                    plus every level-dependent number evaluated at levels 1-20
+     story.json     the 44 beats, every line of dialogue, and the world as it
+                    stands at the start of a new game and after the last beat
+
+   Functions inside the tables (a character's custom light(), say) come out as
+   {"$fn": name}: the data says *that* a behaviour exists; the behaviour itself
+   is ported from the source by hand and proved by the tests. */
+const fs = require('fs');
+const path = require('path');
+const { open, newGame, sourceInfo, GAME } = require('./lib/proto');
+
+const OUT = __dirname;
+const write = (name, obj) => {
+  fs.writeFileSync(path.join(OUT, name), JSON.stringify(obj, null, 1) + '\n');
+  console.log('  wrote', name.padEnd(14), (fs.statSync(path.join(OUT, name)).size / 1024).toFixed(1) + 'KB');
+};
+
+const CONSTANTS = ['W','H','WORLD_W','FLOOR_Y','CAVE_MOUTH','LEDGE_Y','WORKS_Y','WORKS_X0','WORKS_X1',
+  'WORKS_MEZZ','WORKS_UP','WORKS_TOP','SUMMIT_Y','CATWALK_Y','UNDER_Y','SUMP_Y','TOWN_X0','TOWN_X1','TOWN_Y',
+  'CAM_TOP','SPD','ACC','FRI','GRAV','JUMP','MAX_LEVEL','MAX_PARTY','RESPAWN_SECS','CARRY_SECS','CUT_TOP',
+  'MAP_CELL','CHAR_SHARE','EDIT_KEY','SAVE_KEY'];
+const WORLD = ['solids','HAZARDS','breakables','GATE','WORKS_GATE','deposits','cutters','taps','coils','doors',
+  'terminals','AREAS','BOSS_LVL'];
+const SCENERY = ['PAL','WPAL','ceilBands','stals','stalags','mounds','houses','pools','caps','pods','shafts',
+  'crystals','motes'];
+const TABLES = ['CLASSES','CHARS','MOVES','STATUS','XP_KILL','RARITY','RARITY_ORDER','ELEMENTS','COMPOUNDS',
+  'SPEAKERS','CHAPTERS','BRUSHES'];
+const RUNTIME = ['beat','nodes','npcs','enemies','terminals','deposits','HAZARDS','breakables','ions','respawnQueue','roster','party','hplus','electrons',
+  'stock','checkpoint','talkedNpcs','discovered'];
+
+/* ── source-side: things that only exist as code ─────────────────────── */
+
+/* a scanner that finds the bracket matching the one at `i`, stepping over
+   strings and comments so a ']' inside a line of dialogue doesn't end it */
+function matchBracket(src, i){
+  const open = src[i], close = {'[':']','(':')','{':'}'}[open];
+  let depth = 0;
+  for (let j = i; j < src.length; j++){
+    const c = src[j];
+    if (c === '/' && src[j+1] === '/'){ j = src.indexOf('\n', j); if (j < 0) return -1; continue; }
+    if (c === '/' && src[j+1] === '*'){ j = src.indexOf('*/', j + 2) + 1; continue; }
+    if (c === "'" || c === '"' || c === '`'){
+      for (j++; j < src.length && src[j] !== c; j++) if (src[j] === '\\') j++;
+      continue;
+    }
+    if (c === open) depth++;
+    else if (c === close && --depth === 0) return j;
+  }
+  return -1;
+}
+const lineOf = (src, i) => src.slice(0, i).split('\n').length;
+
+function storyFromSource(src){
+  const start = src.indexOf('const beats = [');
+  const end = matchBracket(src, src.indexOf('[', start));
+  const beats = [];
+  const re = /\{ *\/\/ *(\d+) *— *(.*)$/gm;
+  re.lastIndex = start;
+  for (let m; (m = re.exec(src)) && m.index < end;)
+    beats.push({ n: +m[1], label: m[2].trim(), line: lineOf(src, m.index), at: m.index });
+
+  /* every say([...]) written out in the source. Lines are ['speaker','text']
+     pairs, single-quoted throughout the file. */
+  const pair = /\[\s*'([a-z]+)'\s*,\s*'((?:[^'\\]|\\.)*)'\s*\]/g;
+  const unq = s => s.replace(/\\(.)/g, '$1');
+  const says = [];
+  for (let i = src.indexOf('say(['); i >= 0; i = src.indexOf('say([', i + 1)){
+    const a = i + 4, b = matchBracket(src, a);
+    const body = src.slice(a, b + 1);
+    const lines = [...body.matchAll(pair)].map(m => [m[1], unq(m[2])]);
+    /* count the array's own elements, so a line built in code (one that
+       depends on who is speaking, say) can't silently go missing: when the
+       count and the plain pairs disagree, the raw source comes along too */
+    let elements = 0;
+    for (let j = a + 1; j < b; j++){
+      if (src[j] === '[') { elements++; j = matchBracket(src, j); }
+    }
+    const inBeat = i > start && i < end ? beats.filter(x => x.at < i).pop() : null;
+    const say = { line: lineOf(src, i), beat: inBeat ? inBeat.n : null, lines };
+    if (elements !== lines.length) say.raw = body;
+    says.push(say);
+  }
+
+  /* the bases atHp/atDmg are called with, so the level tables cover them all */
+  const bases = k => [...new Set([...src.matchAll(new RegExp(k + '\\((\\d+(?:\\.\\d+)?)', 'g'))].map(m => +m[1]))]
+    .sort((x, y) => x - y);
+
+  return { beats: beats.map(({ at, ...b }) => b), says, hpBases: bases('atHp'), dmgBases: bases('atDmg') };
+}
+
+/* ── page-side ───────────────────────────────────────────────────────── */
+(async () => {
+  const src = fs.readFileSync(GAME, 'utf8');
+  const fromSrc = storyFromSource(src);
+  const p = await open({ lockstep: true });
+  const read = names => p.ev(n => window.__REF.read(n), names);
+  const missing = {};
+  const grab = async (group, names) => {
+    const r = await read(names);
+    if (r.missing.length) missing[group] = r.missing;
+    return r.values;
+  };
+
+  const constants = await grab('constants', CONSTANTS);
+  const world = await grab('world', WORLD);
+  const scenery = await grab('scenery', SCENERY);
+  const tables = await grab('tables', TABLES);
+
+  /* every level-dependent number, evaluated by the game's own functions */
+  const levels = await p.ev(({ hpBases, dmgBases }) => window.__REF.run(`(() => {
+    const L = []; for (let l = 1; l <= MAX_LEVEL; l++) L.push(l);
+    const ids = Object.keys(CHARS), saved = {...lvlPool};
+    const per = {};
+    for (const id of ids){
+      per[id] = L.map(l => { lvlPool[id] = l;
+        return {lvl: l, maxhp: maxHpOf(id), lightBonus: lightBonus(id), heavyBonus: heavyBonus(id)}; });
+    }
+    for (const k of Object.keys(lvlPool)) delete lvlPool[k];
+    Object.assign(lvlPool, saved);
+    const hp = {}, dmg = {};
+    for (const b of ${JSON.stringify(hpBases)})  hp[b]  = L.map(l => atHp(b, l));
+    for (const b of ${JSON.stringify(dmgBases)}) dmg[b] = L.map(l => atDmg(b, l));
+    const ox = makeBoss(0, 0), br = makeBrine(0, 0);
+    return {
+      xpNeed: L.map(l => xpNeed(l)),
+      perCharacter: per,
+      atHp: hp, atDmg: dmg,
+      bosses: {oxidizer: {maxhp: ox.maxhp, lvl: ox.lvl}, brine: {maxhp: br.maxhp, lvl: br.lvl}},
+      foeStats: window.__VAL.foeStats
+    };
+  })()`), fromSrc);
+
+  /* the world at the start of a new game, and after the last beat with
+     everything ensureWorld() puts back */
+  await newGame(p, 'REF');
+  const atStart = await grab('runtime', RUNTIME);
+  const last = fromSrc.beats.length - 1;
+  await p.ev(n => window.__VAL.skipTo(n), last);
+  await p.tick(60);
+  const atEnd = await grab('runtime', RUNTIME);
+
+  /* dialogue that lives in data rather than in say([...]) */
+  const terminalsText = (atEnd.terminals || []).map(t => ({ id: t.id, kind: t.kind || null, lines: t.lines || null }));
+  const npcTalk = (atEnd.npcs || []).map(n => ({ id: n.id, talk: n.talk || null }));
+
+  const counts = {
+    solids: (world.solids || []).length, hazards: (world.HAZARDS || []).length,
+    areas: (world.AREAS || []).length, cutters: (world.cutters || []).length,
+    doors: (world.doors || []).length,
+    /* these are built as the game runs, so they're counted after the last beat */
+    terminals: (atEnd.terminals || []).length, deposits: (atEnd.deposits || []).length,
+    npcs: (atEnd.npcs || []).length, nodes: (atEnd.nodes || []).length,
+    characters: Object.keys(tables.CHARS || {}).length, compounds: (tables.COMPOUNDS || []).length,
+    elements: Object.keys(tables.ELEMENTS || {}).length, beats: fromSrc.beats.length,
+    sayCalls: fromSrc.says.length, sayLines: fromSrc.says.reduce((a, s) => a + s.lines.length, 0)
+  };
+
+  console.log('extracting from', path.relative(process.cwd(), GAME));
+  write('world.json', { constants, ...world });
+  write('scenery.json', scenery);
+  write('tables.json', { ...tables, levels });
+  write('story.json', { beats: fromSrc.beats, says: fromSrc.says, terminals: terminalsText, npcTalk,
+                        world: { atStart, atEnd } });
+  write('manifest.json', { source: sourceInfo(), extracted: new Date().toISOString().slice(0, 10),
+                           counts, missing, pageErrors: p.errors });
+
+  console.log('counts', JSON.stringify(counts));
+  console.log('missing', Object.keys(missing).length ? JSON.stringify(missing) : 'none');
+  console.log('page errors', p.errors.length ? p.errors.join('\n') : 'none');
+  await p.close();
+  process.exit(p.errors.length ? 1 : 0);
+})();

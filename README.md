@@ -2,28 +2,36 @@
 
 *Working title.* A gacha action game where every playable character is a chemical element. Named characters drive the plot; everything else you pull is a loose atom — unnamed, but every bit as bondable.
 
-One HTML file. No build step, no bundler, no dependencies at runtime.
+It was proved as one HTML file, and is being rebuilt in **Godot 4** for PC and phones. The plan is in [`PLAN.md`](PLAN.md).
 
 ```
-valence.html      the entire game — open it in a browser
-tests/            Playwright scripts that drive it through a dev harness
+prototype/        the HTML game, frozen at Version 35 — the spec the port is measured against
+  valence.html      the entire prototype — open it in a browser
+  tests/            Playwright scripts that drive it through a dev harness
+game/             the Godot project
+reference/        data and numbers pulled out of the prototype by script
+tools/            test plumbing
+docs/             the design docs (a snapshot; the claude.ai project is canonical)
 ```
 
 ## Running it
 
-Double-click `valence.html`, or `npm run play`. That is the whole story.
+**The prototype:** double-click `prototype/valence.html`, or `npm run play:proto`. It's also playable at the claude.ai artifact (Version 35).
 
 Saves live in that browser's `localStorage` under `valence.saves.v1`, keyed by the name you type on the title card. The **SANDBOX** button on the title screen gives you every character at level 8, 999 electrons, four of every element and all the shutters open.
+
+**The Godot version:** `npm run game` runs it, `npm run edit` opens it in the Godot editor. Needs Godot 4.7 (`brew install --cask godot`). Until stage 1 of the plan lands it's a title card.
 
 ## Running the tests
 
 ```bash
 npm install          # playwright, once
 npx playwright install chromium
-npm test             # story + world + moves + levels
+npm test             # the Godot tests, headless — about a second
+npm run test:proto   # the prototype: story + world + moves + levels — about three minutes
 ```
 
-Each script is standalone — `node tests/<name>.js`. They resolve `valence.html` relative to their own directory, so the checkout can live anywhere.
+The rest of this section is about the prototype's tests. Each script is standalone — `node prototype/tests/<name>.js`. They resolve `valence.html` relative to their own directory, so the checkout can live anywhere.
 
 | | what it proves |
 |---|---|

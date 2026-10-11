@@ -1,0 +1,41 @@
+beat 0   x 180    kills   0  xp     0  {"aqua":"1:0"}
+beat 1   x 180    kills   0  xp     0  {"aqua":"1:0"}
+beat 2   x 180    kills   0  xp     0  {"aqua":"1:0"}
+beat 3   x 1200   kills   0  xp     0  {"aqua":"1:0"}
+beat 5   x 1200   kills   2  xp    20  {"aqua":"1:20"}
+beat 6   x 2530   kills   2  xp    20  {"aqua":"1:20"}
+beat 8   x 2530   kills   8  xp    74  {"aqua":"3:4"}
+beat 9   x 2530   kills   8  xp    74  {"aqua":"3:4"}
+beat 11  x 2530   kills   8  xp    74  {"aqua":"3:4","wick":"1:0","oxa":"1:0"}
+beat 12  x 2530   kills  12  xp   112  {"aqua":"3:23","wick":"1:19","oxa":"2:12"}
+beat 13  x 4110   kills  12  xp   112  {"aqua":"3:23","wick":"1:19","oxa":"2:12"}
+beat 14  x 4110   kills  12  xp   112  {"aqua":"3:23","wick":"1:19","oxa":"2:12"}
+beat 15  x 4110   kills  12  xp   112  {"aqua":"3:23","wick":"1:19","oxa":"2:12"}
+beat 16  x 4770   kills  12  xp   112  {"aqua":"3:23","wick":"1:19","oxa":"2:12"}
+beat 17  x 4770   kills  24  xp   364  {"aqua":"4:75","wick":"4:1","oxa":"5:30"}
+beat 18  x 4770   kills  24  xp   364  {"aqua":"4:75","wick":"4:1","oxa":"5:30","lume":"1:0","kohl":"1:0"}
+beat 19  x 4770   kills  24  xp   364  {"aqua":"4:75","wick":"4:1","oxa":"5:30","lume":"1:0","kohl":"1:0"}
+beat 20  x 5800   kills  24  xp   364  {"aqua":"4:75","wick":"4:1","oxa":"5:30","lume":"1:0","kohl":"1:0"}
+beat 21  x 6270   kills  24  xp   364  {"aqua":"4:75","wick":"4:1","oxa":"5:30","lume":"1:0","kohl":"1:0"}
+beat 23  x 7040   kills  38  xp   496  {"aqua":"5:25","wick":"4:67","oxa":"5:162","lume":"2:40","kohl":"1:0"}
+beat 24  x 7262   kills  38  xp   496  {"aqua":"5:25","wick":"4:67","oxa":"5:162","lume":"2:40","kohl":"1:0"}
+beat 25  x 7580   kills  49  xp   600  {"aqua":"5:77","wick":"5:3","oxa":"6:96","lume":"3:48","kohl":"1:0"}
+beat 27  x 8500   kills  49  xp   600  {"aqua":"5:77","wick":"5:3","oxa":"6:96","lume":"3:48","kohl":"1:0"}
+beat 28  x 8500   kills  49  xp   600  {"aqua":"5:77","wick":"5:3","oxa":"6:96","lume":"3:48","kohl":"1:0"}
+beat 29  x 8800   kills  49  xp   600  {"aqua":"5:77","wick":"5:3","oxa":"6:96","lume":"3:48","kohl":"1:0"}
+beat 31  x 9600   kills  49  xp   600  {"aqua":"5:77","wick":"5:3","oxa":"6:96","lume":"3:48","kohl":"1:0"}
+beat 32  x 6300   kills  49  xp   600  {"aqua":"5:77","wick":"5:3","oxa":"6:96","lume":"3:48","kohl":"1:0"}
+beat 33  x 6300   kills  49  xp   600  {"aqua":"5:77","wick":"5:3","oxa":"6:96","lume":"3:48","kohl":"1:0"}
+beat 34  x 6300   kills  49  xp   600  {"aqua":"5:77","wick":"5:3","oxa":"6:96","lume":"3:48","kohl":"1:0"}
+beat 35  x 6400   kills  49  xp   600  {"aqua":"5:77","wick":"5:3","oxa":"6:96","lume":"3:48","kohl":"1:0"}
+beat 36  x 6400   kills  49  xp   600  {"aqua":"5:77","wick":"5:3","oxa":"6:96","lume":"3:48","kohl":"1:0"}
+beat 37  x 6400   kills  49  xp   600  {"aqua":"5:77","wick":"5:3","oxa":"6:96","lume":"3:48","kohl":"1:0"}
+beat 38  x 7920   kills  49  xp   600  {"aqua":"5:77","wick":"5:3","oxa":"6:96","lume":"3:48","kohl":"1:0"}
+beat 40  x 7920   kills  64  xp   880  {"aqua":"6:187","wick":"5:143","oxa":"7:0","lume":"4:114","kohl":"1:0"}
+beat 41  x 7920   kills  64  xp   880  {"aqua":"6:187","wick":"5:143","oxa":"7:0","lume":"4:114","kohl":"1:0"}
+beat 42  x 8840   kills  64  xp   880  {"aqua":"6:187","wick":"5:143","oxa":"7:0","lume":"4:114","kohl":"1:0"}
+beat 43  x 8840   kills  64  xp   880  {"aqua":"6:187","wick":"5:143","oxa":"7:0","lume":"4:114","kohl":"1:0"}
+REACHED END
+final -> {"beat":44,"st":"end","x":9680,"en":0,"dlg":false,"roster":["aqua","wick","oxa","lume","kohl"],"hplus":11,"gacha":null,"form":"H"}
+errors: none
+node prototype/tests/$t.js  114.14s user 3.05s system 108% cpu 1:48.03 total

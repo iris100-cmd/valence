@@ -1,0 +1,19 @@
+  aqua          4.5     6.7    13.1      x2.9
+  wick          3.9     7.2      16      x4.1
+  oxa           6.5     7.9    12.3      x1.9
+  lume          5.2     4.7    13.4      x2.6
+  kohl          5.8     7.3    11.7      x2.0
+  rust            9    14.4    26.9      x3.0
+  vesper        9.6    11.7    14.9      x1.6
+  tallow        6.7       9    16.6      x2.5
+  corri         6.5     8.6    16.2      x2.5
+  aurum           9    10.7    16.1      x1.8
+
+  spread at Lv8: 4.7 to 14.4  (x3.1)
+  Lv1   oxidizer   77 hp -> 8s best, 20s worst, 13s typical
+  Lv8   oxidizer   77 hp -> 5s best, 16s worst, 10s typical
+  Lv20  oxidizer   77 hp -> 3s best, 7s worst, 5s typical
+
+errors: none
+[{"who":"aqua","L1":4.5,"h1":2,"L8":6.7,"h8":1,"L20":13.1,"h20":1},{"who":"wick","L1":3.9,"h1":2,"L8":7.2,"h8":2,"L20":16,"h20":1},{"who":"oxa","L1":6.5,"h1":1,"L8":7.9,"h8":1,"L20":12.3,"h20":1},{"who":"lume","L1":5.2,"h1":2,"L8":4.7,"h8":1,"L20":13.4,"h20":2},{"who":"kohl","L1":5.8,"h1":1,"L8":7.3,"h8":1,"L20":11.7,"h20":1},{"who":"rust","L1":9,"h1":1,"L8":14.4,"h8":1,"L20":26.9,"h20":1},{"who":"vesper","L1":9.6,"h1":2,"L8":11.7,"h8":2,"L20":14.9,"h20":1},{"who":"tallow","L1":6.7,"h1":2,"L8":9,"h8":1,"L20":16.6,"h20":1},{"who":"corri","L1":6.5,"h1":1,"L8":8.6,"h8":1,"L20":16.2,"h20":1},{"who":"aurum","L1":9,"h1":1,"L8":10.7,"h8":1,"L20":16.1,"h20":1}]
+node prototype/tests/$t.js  391.94s user 12.92s system 131% cpu 5:08.49 total

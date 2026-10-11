@@ -1,0 +1,40 @@
+=== every character has a class, and the starting five are one of each ===
+  aqua    H   HYDROGEN  melee
+  wick    H   HYDROGEN  assassin
+  oxa     O   OXYGEN    mage
+  lume    He  HELIUM    support
+  kohl    C   CARBON    tank
+  rust    Fe  IRON      assassin
+  vesper  Ne  NEON      mage
+  tallow  Na  SODIUM    assassin
+  corri   Li  LITHIUM   support
+  aurum   Au  GOLD      tank
+  the slice hands you: melee, assassin, mage, support, tank PASS one of every class
+
+=== MAGE: hits something it is nowhere near ===
+  dummy 300 away, clear ground | hp [6] -> [2] | motes in flight at the swing: 0
+  PASS the mote travelled and connected
+
+  and a melee at the same distance reaches nothing:
+    hp [6] -> [6]  PASS out of reach
+
+=== TANK: the swing goes both ways ===
+  one in front, one behind | hp [6,6] -> [2,2]
+  PASS both of them
+
+  and a melee swing only reaches the one in front:
+    hp [6,6] -> [4,6]  PASS one side only
+
+=== TANK: armoured while the swing lasts ===
+  the same 40 at rest 40, mid-swing 18  PASS it soaks
+
+=== ASSASSIN: three times the damage from behind ===
+  facing you 1 | back turned 3  PASS a backstab is worth having
+
+=== SUPPORT: the swing puts health back ===
+  party hp {"aqua":40,"wick":10,"oxa":78,"lume":10,"kohl":118}
+           -> {"aqua":64,"wick":10,"oxa":78,"lume":26,"kohl":118}  PASS somebody came back up
+
+=== and nothing throws ===
+errors: none
+node prototype/tests/$t.js  22.96s user 0.92s system 103% cpu 23.184 total

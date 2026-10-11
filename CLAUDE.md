@@ -1,8 +1,10 @@
 # VALENCE — working notes for Claude
 
-A gacha action game where every playable character is a chemical element. **One HTML file**, `valence.html`, ~386KB, ~7,500 lines. No build step, no bundler, no runtime dependencies. Open it in a browser and it runs.
+A gacha action game where every playable character is a chemical element. **One HTML file**, `valence.html`, ~386KB, ~8,650 lines. No build step, no bundler, no runtime dependencies. Open it in a browser and it runs.
 
 Read `README.md` for the human-facing version. This file is the working agreement.
+
+> **The game is being ported to Godot 4. Read `PLAN.md` before doing anything.** The HTML file is **frozen at Version 35** — it is the spec the port is measured against, so don't add features to it. The user directs and playtests; Claude writes all the code.
 
 ---
 

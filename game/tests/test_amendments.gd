@@ -1,0 +1,194 @@
+extends "res://tests/lib/case.gd"
+## The deliberate differences from the prototype — bugs found while porting
+## and fixed on purpose (PLAN.md, "Deliberate differences"). Each one is
+## checked both ways: the bug is there in faithful mode, which is the
+## prototype exactly, and gone in the game as shipped. A fix that can't show
+## the bug it fixed hasn't been shown to fix anything.
+
+const Dev := preload("res://dev/dev.gd")
+const Falls := preload("res://tests/lib/falls.gd")
+const FoesPaint := preload("res://render/paint/foes.gd")
+
+
+func world(faithful: bool) -> Dev:
+	var dev := Dev.new(null, faithful)
+	dev.sandbox()
+	return dev
+
+
+# ── the summit's east end ─────────────────────────────────────────────────
+
+## the trap search that reach.js couldn't be: it finds the ground east of
+## the Spine in the prototype's world, and nothing in ours
+func test_no_traps_in_the_world_as_shipped() -> void:
+	for faithful in [true, false]:
+		var dev := Dev.new(null, faithful)
+		for d in dev.sim.doors:
+			d.open = false                 # the world at beat 41, as reach.js sees it
+		var traps: Array = Falls.new(dev.geom()).traps().map(func(s): return "%d..%d @ %d" % [s.x0, s.x1, s.y])
+		if faithful:
+			eq(traps, ["9800..13800 @ 460"], "the prototype's world: one trap, the ground east of the Spine")
+		else:
+			eq(traps, [], "the world as shipped: none")
+
+
+## what the playtester did: stand on the summit and keep walking right
+func test_walking_off_the_summit() -> void:
+	for faithful in [true, false]:
+		var dev := world(faithful)
+		dev.become("aqua")
+		dev.warp(9900, -640)
+		dev.tick(30)
+		dev.sim.input.set_action("right", true, true)
+		dev.tick(240)
+		dev.sim.input.set_action("right", false, false)
+		dev.tick(120)
+		var me := dev.me()
+		if faithful:
+			check(me.y > 400 and me.x > 10020, "prototype: you fall to the ground east of the Spine (%d,%d)" % [me.x, me.y])
+			# and no jump there gets you back up
+			dev.reset_peak()
+			var best: float = me.y
+			for id in ["wick", "lume", "aqua"]:
+				dev.become(id)
+				for k in 6:
+					dev.warp(9805 + k * 40, 430)
+					dev.tick(20)
+					dev.sim.input.set_action("jump", true, true)
+					dev.tick(12)
+					dev.sim.input.set_action("jump", true, true)        # Wick's second
+					dev.tick(50)
+					dev.sim.input.set_action("jump", false, false)
+					dev.tick(30)
+					best = minf(best, dev.peak_y())
+			check(best > 230 - 26, "and nobody jumps back up to the shelf (highest %d, the shelf is at 230)" % best)
+		else:
+			check(me.y < -600 and me.x < 10000, "shipped: the crag stops you on the summit (%d,%d)" % [me.x, me.y])
+
+
+## The crag is tall enough for anything the party can do — swept, not
+## assumed: every character, a jump, a second press on every frame that
+## matters (Wick's air jump), and their heavy on every frame after that, all
+## from right beside it. (A first version swept a swap into Lume's updraft —
+## but her named move, Stabilisation, replaces the updraft, so nobody has one;
+## and it started the jumps on TOP of the crag, which is how it found a jump
+## that cleared it.)
+func test_nothing_clears_the_crag() -> void:
+	var dev := world(false)
+	var crag: Dictionary = dev.sim.AMENDED_SOLIDS[0]
+	var highest := INF
+	var who := ""
+	for id in dev.sim.CHARS:
+		dev.become(id)
+		for second in range(4, 31, 3):
+			for heavy_at in range(second, second + 31, 5):
+				dev.god()
+				dev.sim.player.form = "H"
+				dev.warp(crag.x - 40, -640)
+				dev.sim.player.face = 1
+				dev.tick(30)
+				dev.ready_heavy()
+				dev.reset_peak()
+				for f in 120:
+					if f == 0 or f == second:
+						dev.sim.input.set_action("jump", true, true)
+					if f == heavy_at:
+						dev.sim.input.set_action("heavy", true, true)
+					dev.sim.input.set_action("right", true, false)
+					dev.tick()
+					dev.sim.input.set_action("heavy", false, false)
+				dev.sim.input.set_action("jump", false, false)
+				dev.sim.input.set_action("right", false, false)
+				dev.sim.player.flask = null
+				if dev.peak_y() < highest:
+					highest = dev.peak_y()
+					who = id
+	# to get over, the player's feet (y + 26) would have to clear the crag's top
+	check(highest + 26 > crag.y + 40, "the best anyone reaches is y %d (%s); the crag's top is %d" % [highest, who, crag.y])
+	check(highest < -640 - 150, "and the sweep really did jump (best rise %d, by %s)" % [-640 - highest, who])
+	check(dev.me().x < crag.x, "and nobody ended up past it")
+
+
+# ── drops land on the ground ──────────────────────────────────────────────
+
+func test_electrons_land_where_they_were_dropped() -> void:
+	# a kill on each floor, the player well clear on the same floor
+	var floors := [["the Underside", 4700, 1040], ["the Ionworks", 7000, -1120], ["the road", 3000, 420]]
+	for faithful in [true, false]:
+		for f in floors:
+			var dev := world(faithful)
+			dev.sim.enemies = []
+			dev.warp(f[1] - 300, f[2] - 40)
+			dev.tick(60)
+			var e: Dictionary = dev.sim.Foes.make_radical(dev.sim, f[1], f[2] - 24)
+			dev.sim.enemies.append(e)
+			dev.sim.Combat.damage_enemy(dev.sim, e, 999, 1)
+			dev.tick(150)
+			var ys: Array = dev.sim.drops.map(func(d): return int(round(d.y)))
+			if faithful:
+				# what the prototype does (measured on it): the road's height, everywhere
+				if f[0] == "the Ionworks":
+					check(ys.all(func(y): return y > -1000), "prototype, %s: its electrons fall through the floor — %s" % [f[0], ys])
+				else:
+					check(ys.all(func(y): return y == 454), "prototype, %s: its electrons end at y 454 — %s" % [f[0], ys])
+				continue
+			# every one is resting on the top of whatever solid is under it
+			var resting := dev.sim.drops.filter(func(d):
+				return absf(d.vy) < 40 and dev.sim.all_solids().any(func(t):
+					return d.x >= t.x and d.x <= t.x + t.w and absf(d.y + 6 - t.y) < 1))
+			check(ys.size() == 3 and resting.size() == 3, "%s: its 3 electrons rest on what's under them — %s" % [f[0], ys])
+			# and walking over them picks them all up
+			var before: int = dev.sim.electrons
+			var xs: Array = dev.sim.drops.map(func(d): return d.x)
+			dev.warp(xs.min() - 120, dev.me().y)
+			dev.tick(30)
+			dev.sim.input.set_action("right", true, true)
+			var t := 0
+			while dev.me().x < xs.max() + 120 and t < 600:
+				dev.tick()
+				t += 1
+			dev.sim.input.set_action("right", false, false)
+			dev.tick(60)
+			eq(dev.sim.electrons - before, 3, "%s: walking over them picks all three up" % f[0])
+
+
+## the one the bug cost most: Brine's 24, in the Ionworks
+func test_brines_electrons_can_be_had() -> void:
+	var dev := world(false)
+	dev.warp(7940, -1140)
+	dev.tick(20)
+	dev.summon_boss("brine")
+	dev.tick(10)
+	dev.sim.Combat.damage_enemy(dev.sim, dev.sim.boss, 999, 1)
+	dev.tick(120)
+	var on_floor: Array = dev.sim.drops.filter(func(d): return absf(d.y - (dev.sim.WORKS_Y - 6)) < 1)
+	eq(on_floor.size(), 24, "all 24 rest on the Ionworks floor")
+
+
+# ── Brine's gap faces you ─────────────────────────────────────────────────
+
+## the world direction of the middle of the gap, for a gap parameter
+static func gap_direction(face: float, rot: float) -> float:
+	var x := cos(face)
+	var y := 0.82 * sin(face)
+	return atan2(x * sin(rot) + y * cos(rot), x * cos(rot) - y * sin(rot))
+
+
+func test_brines_gap_faces_you() -> void:
+	var bx := 8228.0
+	var by := -1108.0
+	var worst_fixed := 0.0
+	var worst_proto := 0.0
+	for k in 16:
+		var a := TAU * k / 16
+		var px := bx + cos(a) * 200
+		var py := by + sin(a) * 120
+		for rot in [0.0, 0.9, 2.4, 4.1]:
+			for cam in [7800.0, 7900.0]:
+				var want := atan2(py - by, px - bx)
+				var fixed := gap_direction(FoesPaint.gap_face(false, px, py, bx, by, rot, cam), rot)
+				var proto := gap_direction(FoesPaint.gap_face(true, px, py, bx, by, rot, cam), rot)
+				worst_fixed = maxf(worst_fixed, absf(angle_difference(fixed, want)))
+				worst_proto = maxf(worst_proto, absf(angle_difference(proto, want)))
+	check(rad_to_deg(worst_fixed) < 0.01, "shipped: the gap points at you from every side (worst %.4f°)" % rad_to_deg(worst_fixed))
+	check(rad_to_deg(worst_proto) > 90, "prototype: it points somewhere else (as far off as %.0f°)" % rad_to_deg(worst_proto))

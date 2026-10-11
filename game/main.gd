@@ -102,6 +102,12 @@ func _shots(spec_path: String) -> void:
 	set_physics_process(false)
 	hud.visible = false
 	var spec: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(spec_path))
+	# faithful: photographed against the prototype, so its bugs are drawn too —
+	# unless the spec asks for the game as shipped
+	sim = Sim.new(spec.get("faithful", true))
+	sim.setup_sandbox()
+	dev = Dev.new(sim)
+	view = View.new(canvas, sim)
 	var width := int(spec.get("width", 960))
 	if width != 960:
 		# anything the drawing doesn't cover shows up magenta

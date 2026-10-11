@@ -127,7 +127,7 @@ What it turned out to involve:
 
 Stage 1 dev keys, until the story and menus arrive: `[` `]` change who's in the party · `B` become water (and back) · `T` / `shift+T` jump to the next / previous named place · `H` hide the key list.
 
-### Stage 2 — fighting ✅ *built 2026-10-11 — waiting on your fight check*
+### Stage 2 — fighting ✅ *done 2026-10-11 — you played it: "it felt similar"*
 
 - Light and heavy, the five classes, the twenty named moves, the four statuses, bolts, beams, zones and waves.
 - Radicals, drifters, the Oxidizer, Brine. XP, levels, area levels, respawns, drops, hitstop and shake.
@@ -145,9 +145,7 @@ What it turned out to involve:
   - a gameplay line hiding in the HUD code — the active character's health was copied into the party's pool by the display, every frame. It's in the simulation now;
   - a once-a-second safety net that puts every node and deposit back, which had a bench healing on a node mid-fight;
   - the story still running under the sandbox: a bot that dodged onto the Record Floor walked into a conversation that froze the fight for 32 seconds.
-- **Two prototype bugs, kept for now because the port is faithful — your call:**
-  - **Electron drops ignore the ground.** They fall until they reach the road's height, wherever they were dropped: a kill in the Underside sends its electrons *up* to the road, and in the Ionworks they fall straight through the floor — including the 24 Brine drops when she dies.
-  - **Brine's outer shell is meant to open towards you** and doesn't: the code counts the camera twice.
+- **Two prototype bugs found while measuring, and a soft-lock you found playing — all three fixed.** See "Deliberate differences" below.
 - Drawing now costs up to 14.7ms a frame on this Mac with enemies on screen; the simulation 0.8ms.
 
 Stage 2 dev keys: `R` a radical, `F` a drifter, `O` fight the Oxidizer, `I` fight Brine, `C` clear, `=` / `-` the party's level, `V` invincible. The bottom-left panel is an interim HUD; the prototype's real one is stage 4.
@@ -179,6 +177,18 @@ Stage 2 dev keys: `R` a radical, `F` a drifter, `O` fight the Oxidizer, `I` figh
 4. it holds frame rate on both phones.
 
 ---
+
+## Deliberate differences from the prototype
+
+Milestone 1 is a faithful port, so every difference is on purpose, listed here, and tested both ways: `Sim.faithful` switches all of them off, and the parity tests and the screenshot comparison run that way — so the port is still held to the prototype exactly. `game/tests/test_amendments.gd` shows each bug in faithful mode and its absence in the game as shipped.
+
+| | What the prototype did | Found by | Now |
+|---|---|---|---|
+| **Electron drops** | fall until they reach the road's height, wherever they were dropped: an Underside kill's electrons jump *up* to the road; an Ionworks kill's fall through the floor — Brine's 24 included | reading the port of the drop code, then a script on the prototype | land on whatever is under them, and can be picked up there |
+| **Brine's shell** | the gap meant to face you points elsewhere — the camera counted twice, and the shell's spin never taken off | the helper porting her drawing | faces you from every side, to the hundredth of a degree |
+| **The summit's east end** | walk off it and you fall 1,060px to the ground east of the Spine, walled in by faces nobody can climb — a soft-lock | **you**, playing stage 2 | a rock crag at the end of the summit, 360 tall, too smooth to climb. The land below is King Mercury's (planned); when it's built, this comes out and a way down goes in |
+
+The summit trap was invisible to the prototype's own trap search (`reach.js`): it treats the road as one surface even where the shelf sits on it, and ignores any drop over 900px. A new, more physical search (`game/tests/lib/falls.gd`) finds exactly that one trap in the prototype's world and none in ours.
 
 ## After milestone 1
 

@@ -9,7 +9,7 @@ const Reach := preload("res://tests/lib/reach.gd")
 ## the port's world, put into the state the prototype's was in at beat 41
 func world_at_beat_41() -> Dev:
 	var r: Dictionary = Ref.json("reach.json")
-	var dev := Dev.new()
+	var dev := Dev.new(null, true)      # faithful: the prototype's own geometry
 	for d in dev.sim.doors:
 		for want in r.doors:
 			if want.id == d.id:

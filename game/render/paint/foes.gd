@@ -140,9 +140,7 @@ static func draw_brine(v: View) -> void:
 		var rot := phase * (0.3 + i * 0.2) + i * 1.7
 		var rr := r + 14 + i * 10
 		if i == 2:
-			# the prototype's own arithmetic, kept as written: the x term
-			# comes out as player.x + 11 - 2·cx, not the boss-to-player gap
-			var face := atan2(player.y + 13 - cy, player.x + 11 - (cx + cam) + cam - cx)
+			var face := gap_face(v.sim.faithful, player.x + 11, player.y + 13, cx + cam, cy, rot, cam)
 			c.stroke_style = "rgba(207,255,122,.6)"
 			c.begin_path()
 			c.ellipse(cx, cy, rr, rr * 0.82, rot, face + 0.55, face - 0.55 + 6.283)
@@ -341,3 +339,19 @@ static func draw_ions(v: View) -> void:
 		c.font = "700 11px \"Chakra Petch\", sans-serif"
 		c.fill_text("+", sx, yy + 4)
 		c.restore()
+
+
+## Where the gap in Brine's outer shell goes, as a parameter on that shell (an
+## ellipse squashed to .82 and spun by `rot`), for a boss centred at world
+## (bx, by), a player at world (px, py), and the camera at cam.
+static func gap_face(faithful: bool, px: float, py: float, bx: float, by: float, rot: float, cam: float) -> float:
+	if faithful:
+		# the prototype's expression, literally — cx was already on screen, so
+		# the x term works out to px - 2·bx + 2·cam; and the spin never came off
+		var cx := bx - cam
+		return atan2(py - by, px - (cx + cam) + cam - cx)
+	# AMENDMENT — "the gap faces you", as the comment always said. This is the
+	# exact parameter whose point on the spun, squashed shell lies towards the
+	# player.
+	var a := atan2(py - by, px - bx) - rot
+	return atan2(sin(a) / 0.82, cos(a))

@@ -73,7 +73,7 @@ func become(id: String) -> void:
 
 
 func run(sc: Dictionary) -> Array:
-	dev = Dev.new()
+	dev = Dev.new(null, true)      # faithful: the prototype exactly
 	dev.sandbox()
 	dev.sim.const_random = sc.get("random", 0.5)
 	ticks = 0

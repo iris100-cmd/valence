@@ -63,6 +63,12 @@ When you change combat, geometry or balance, **write the script that would catch
 
 **Entities are Dictionaries with the prototype's keys** (`e.hp`, `e.st`, `b.vx`). A key the prototype might read before setting is read with `.get(key, default)`, the default matching JavaScript's `undefined` at that spot. A JS `Set` of entities is an Array checked by identity (`Combat.set_has`) — Dictionaries compare by content. Never let a callback stored on an entity capture the Sim: hand it in when calling (a zone holding a lambda holding the Sim leaked).
 
+**Deliberate differences from the prototype live behind `Sim.faithful`.** A bug fixed on purpose checks `if not s.faithful:` (or the faithful branch reproduces the prototype exactly), is listed in PLAN.md's "Deliberate differences", and gets a test in `test_amendments.gd` showing the bug in faithful mode and its absence otherwise. Parity tests build `Dev.new(null, true)`; the screenshot comparison runs faithful. Never fix a prototype bug silently — the parity tests would stop meaning anything.
+
+**Two trap searches.** `tests/lib/reach.gd` is the prototype's reach.js, kept exact for parity. `tests/lib/falls.gd` is stricter (floors split where something stands on them; falls land on the first thing below, at any height) — run it on any geometry change.
+
+**Scratch Godot scripts: always pass `--quit-after`.** A script that fails to compile leaves Godot idling forever; two runs hung for minutes that way.
+
 **Wider screens see more world to the sides**, at the same 540 height, up to 20:9 (1200 wide) — `main.gd` `view_size_for`. Draw with `v.W` / `v.H`, never 960 / 540, except where the prototype itself wrote 540.
 
 **Looks are measured too.** `npm run shots` poses both games identically at 15 places and compares the frames (limits: mean ≤ 1.2/255, ≤ 0.4% of pixels off). Images land in `build/shots/` — look at the `.compare.png` files, but trust the numbers. `godot --path game -- --bench` prints per-layer drawing cost.

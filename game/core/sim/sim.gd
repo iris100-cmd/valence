@@ -129,6 +129,12 @@ var rng := RandomNumberGenerator.new()
 var fx := RandomNumberGenerator.new()
 var const_random := -1.0
 
+## Deliberate differences from the prototype — bugs found while porting and
+## fixed on purpose, each with its own test (PLAN.md lists them). `faithful`
+## switches every one of them off, so the parity tests and the screenshot
+## comparison can still hold the port to the prototype exactly.
+var faithful := false
+
 
 ## a gameplay roll in [0, 1) — the prototype's Math.random() where it decided something
 func rand() -> float:
@@ -150,7 +156,8 @@ func fxr() -> float:
 	return const_random if const_random >= 0 else fx.randf()
 
 
-func _init() -> void:
+func _init(faithful_ := false) -> void:
+	faithful = faithful_
 	var w: Dictionary = Data.world()
 	var c: Dictionary = w.constants
 	WORLD_W = c.WORLD_W
@@ -190,6 +197,9 @@ func _init() -> void:
 		hazards.append(hz.duplicate(true))
 	GATE = _solid(w.GATE)
 	WORKS_GATE = _solid(w.WORKS_GATE)
+	if not faithful:
+		for a in AMENDED_SOLIDS:
+			solids.append(_solid(a))
 	for id in CHARS:
 		hp_pool[id] = float(CHARS[id].maxhp)
 		xp_pool[id] = 0
@@ -197,6 +207,24 @@ func _init() -> void:
 	rng.seed = 1
 	fx.seed = 2
 	sync_active()
+
+
+## AMENDMENT — the summit's east end. The pillar the Spine tops out on runs
+## to x 10020; walk off it and you fall 1,060px to the ground east of the
+## Spine, which is walled in by the shelf's face and the summit's own
+## too-smooth-to-climb face. Nothing gets out, water included: a soft-lock a
+## playtester found at stage 2. The land below is meant to be King Mercury's
+## (docs/valence-world.md — "what the party is looking down at from the top
+## of the Spine"), so the view stays and the fall goes: a crag at the end of
+## the summit, flush with its east edge. 360 tall — the best the party can do
+## is Wick's double jump into a swap and Lume's updraft, about 260, and
+## tests/test_amendments.gd sweeps every timing of that to prove it — and too
+## smooth to climb, like the face below it. (A first version was 20 wide and
+## read as a pole.) When Mercury's land is built, this comes out and a way
+## down goes in.
+const AMENDED_SOLIDS := [
+	{"x": 9960.0, "y": -960.0, "w": 60.0, "h": 360.0, "rock": true, "noclimb": true, "amended": true},
+]
 
 
 const FLAGS := ["oneway", "grate", "crumble", "noclimb", "gate", "rock", "works", "breakable",
@@ -800,6 +828,25 @@ func update_player(dt: float) -> void:
 	Combat.player_attacks(self, dt, ch, cf, locked, mv)
 
 
+## AMENDMENT — a drop lands on whatever is under it. The prototype bounced
+## every electron off the road's height (y 454) wherever it fell: an
+## Underside kill's electrons jumped UP to the road, an Ionworks kill's fell
+## straight through the floor — Brine's 24 included, in the fight that is all
+## about electrons. Here it falls until it meets the top of a solid (a
+## one-way too, from above), and bounces there as it used to off the road.
+func _land_drop(d: Dictionary, prev_y: float) -> void:
+	if d.vy <= 0:
+		return
+	for s in all_solids():
+		if d.x < s.x or d.x > s.x + s.w:
+			continue
+		if prev_y + 6 <= s.y and d.y + 6 > s.y:
+			d.y = s.y - 6
+			d.vy *= -0.42
+			d.vx *= 0.7
+			return
+
+
 # ═══ the tick ═════════════════════════════════════════════════════════════
 
 func step(dt: float) -> void:
@@ -831,14 +878,18 @@ func step(dt: float) -> void:
 					continue
 				d.age += dt
 				d.vy = minf(d.vy + 1500 * dt, 700)
+				var prev_y: float = d.y
 				d.x += d.vx * dt
 				d.y += d.vy * dt
-				# (the prototype bounces every drop off the road's floor, wherever
-				# it was dropped — kept, for now, as the prototype has it)
-				if d.y > FLOOR_Y - 6:
-					d.y = FLOOR_Y - 6
-					d.vy *= -0.42
-					d.vx *= 0.7
+				if faithful:
+					# the prototype: every drop bounces off the ROAD's floor, wherever
+					# it was dropped
+					if d.y > FLOOR_Y - 6:
+						d.y = FLOOR_Y - 6
+						d.vy *= -0.42
+						d.vx *= 0.7
+				else:
+					_land_drop(d, prev_y)
 			drops = drops.filter(func(d): return not d.got)
 			Combat.update_waves(self, dt)
 			Combat.update_bolts(self, dt)

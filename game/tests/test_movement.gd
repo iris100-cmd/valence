@@ -20,7 +20,7 @@ func _setup() -> bool:
 	g = Ref.json("golden.json")
 	if not check(g != null, "reference/golden.json reads"):
 		return false
-	dev = Dev.new()
+	dev = Dev.new(null, true)      # faithful: the prototype exactly
 	dev.sandbox()
 	floor_ = g.method.floor
 	mid = floorf((floor_.x0 + floor_.x1) / 2 + 0.5)

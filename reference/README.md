@@ -44,7 +44,8 @@ npm run reference        # extract.js (2s), golden.js (~1 min), combat.js (~4 mi
 
 - **A gameplay write hides in the HUD code.** `syncHud()` copies the active character's health into the party's pool every frame, after drawing. The port does it in the simulation tick.
 - **`ensureWorld()` runs once a second** as a safety net, and puts every node and deposit back. In a bench that means a fighter healing on a node mid-fight; `combat.js` switches it off, along with the story's beats (the sandbox sits at beat 41, and a bot dodging onto the Record Floor started a conversation that froze the fight for 32 seconds).
-- **Electron drops ignore the ground.** They fall until they reach the road's height (y 454) wherever they were dropped: an Underside kill's electrons jump up to the road; an Ionworks kill's fall through the floor — Brine's 24 included. Verified by script, not just read. Kept in the port for parity, pending a decision.
-- **Brine's outer shell gap** is aimed with the camera counted twice, so it doesn't face the player. Kept, pending a decision.
+- **Electron drops ignore the ground.** They fall until they reach the road's height (y 454) wherever they were dropped: an Underside kill's electrons jump up to the road; an Ionworks kill's fall through the floor — Brine's 24 included. Verified by script, not just read. Fixed in the port as a deliberate difference (PLAN.md).
+- **Brine's outer shell gap** is aimed with the camera counted twice, and the shell's spin is never taken off, so it doesn't face the player. Fixed in the port as a deliberate difference.
+- **The summit's east end is a soft-lock** (found by the user playing): the drop lands on the ground east of the Spine, which nothing can climb out of. `reach.js` can't see it — the road is one surface to it even where the shelf stands on it, and it ignores drops over 900px. Fixed in the port with a crag; `game/tests/lib/falls.gd` finds the trap here and not there.
 - **`fight.js` didn't wait out a death between fights**, so the next fighter respawned 1,900px from the arena. That was the whole of "Oxa does no damage to Brine". Fixed in the test.
 

@@ -13,8 +13,10 @@ const Foes := preload("res://core/sim/foes.gd")
 var sim: Sim
 
 
-func _init(s: Sim = null) -> void:
-	sim = s if s != null else Sim.new()
+## faithful: the prototype exactly, deliberate fixes switched off — what the
+## parity tests compare against reference/
+func _init(s: Sim = null, faithful := false) -> void:
+	sim = s if s != null else Sim.new(faithful)
 
 
 ## The dt every tick uses — computed the way the reference stepper computes

@@ -137,19 +137,21 @@ func test_electrons_land_where_they_were_dropped() -> void:
 				return absf(d.vy) < 40 and dev.sim.all_solids().any(func(t):
 					return d.x >= t.x and d.x <= t.x + t.w and absf(d.y + 6 - t.y) < 1))
 			check(ys.size() == 3 and resting.size() == 3, "%s: its 3 electrons rest on what's under them — %s" % [f[0], ys])
-			# and walking over them picks them all up
+			# and each can be had where it lies: stand on what it rests on, a
+			# little way off, and walk over it. (Walking the floor below isn't
+			# the claim — the first version did that, and when the scatter
+			# changed, two landed on the one-way ledge over the Ionworks floor.)
 			var before: int = dev.sim.electrons
-			var xs: Array = dev.sim.drops.map(func(d): return d.x)
-			dev.warp(xs.min() - 120, dev.me().y)
-			dev.tick(30)
-			dev.sim.input.set_action("right", true, true)
-			var t := 0
-			while dev.me().x < xs.max() + 120 and t < 600:
-				dev.tick()
-				t += 1
-			dev.sim.input.set_action("right", false, false)
-			dev.tick(60)
-			eq(dev.sim.electrons - before, 3, "%s: walking over them picks all three up" % f[0])
+			for d in dev.sim.drops.duplicate():
+				if d.got:
+					continue
+				dev.warp(d.x - 70, d.y + 6 - 26 - 2)
+				dev.tick(20)
+				dev.sim.input.set_action("right", true, true)
+				dev.tick(40)
+				dev.sim.input.set_action("right", false, false)
+				dev.tick(20)
+			eq(dev.sim.electrons - before, 3, "%s: all three can be picked up where they lie" % f[0])
 
 
 ## the one the bug cost most: Brine's 24, in the Ionworks
@@ -245,3 +247,28 @@ func test_e_at_a_tap_is_oxa_taking() -> void:
 		else:
 			eq([dev.active(), dev.sim.player.carry], ["oxa", -1], "shipped: Oxa takes one (-1)")
 
+
+
+# ── H⁺ reads as H⁺ ────────────────────────────────────────────────────────
+
+## beat 8's second line, as it comes up in play
+func test_the_ions_are_called_h_plus() -> void:
+	for faithful in [true, false]:
+		var dev := Dev.new(null, faithful)
+		dev.new_game("ENT")
+		dev.skip_to(7)
+		dev.tick(60)
+		dev.close_dlg()
+		dev.tick(3)
+		var s = dev.sim
+		eq(s.beat, 8, "beat 8 is talking")
+		for k in 2:
+			s.input.set_action("confirm", true, true)
+			dev.tick(1)
+			s.input.set_action("confirm", false, false)
+			dev.tick(1)
+		var text: String = s.d_line[1] if s.d_line != null else ""
+		if faithful:
+			check(text.contains("H&#8314; ions"), "prototype: the box says the code — %s" % text)
+		else:
+			check(text.contains("H⁺ ions") and not text.contains("&#"), "shipped: it says H⁺ — %s" % text)

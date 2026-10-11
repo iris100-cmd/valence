@@ -4,7 +4,8 @@ extends RefCounted
 ## world, restore, the vignette. The game, the screenshot tool and the tests
 ## all draw through here, so there is one order and it is the prototype's.
 ##
-## Layers the port hasn't reached yet are listed where they go.
+## The map editor's grid and pieces are drawn by drawEditor, between the
+## warnings and the player (render/paint/editor.gd).
 
 const View := preload("res://render/view.gd")
 const Backdrop := preload("res://render/paint/backdrop.gd")
@@ -16,6 +17,8 @@ const Foes := preload("res://render/paint/foes.gd")
 const Effects := preload("res://render/paint/effects.gd")
 const Machinery := preload("res://render/paint/machinery.gd")
 const Overlays := preload("res://render/paint/overlays.gd")
+const Story := preload("res://render/paint/story.gd")
+const Gacha := preload("res://render/paint/gacha.gd")
 
 
 ## layer_timer, if given, is called as layer_timer.call(name, fn) and must call
@@ -41,7 +44,7 @@ static func paint(v: View, shake: Vector2, layer_timer: Variant = null) -> void:
 	run.call("deposits", Machinery.draw_deposits)
 	run.call("town", Town.draw_town)
 	run.call("nodes", Machinery.draw_nodes)
-	# drawNpcs — stage 4
+	run.call("npcs", Story.draw_npcs)
 	run.call("ions", Foes.draw_ions)
 	run.call("drops", Foes.draw_drops)
 	run.call("enemies", Foes.draw_enemies)
@@ -52,7 +55,7 @@ static func paint(v: View, shake: Vector2, layer_timer: Variant = null) -> void:
 	run.call("player", Actors.draw_player)
 	run.call("carry", Machinery.draw_carry)
 	run.call("interact", Machinery.draw_interact_hint)
-	# drawHold — stage 4
+	run.call("hold", Story.draw_hold)
 	run.call("zones", Effects.draw_zones)
 	run.call("beams", Effects.draw_beams)
 	run.call("statuses", Effects.draw_statuses)
@@ -64,4 +67,4 @@ static func paint(v: View, shake: Vector2, layer_timer: Variant = null) -> void:
 		run.call("map", Overlays.draw_map)
 	run.call("memory", Overlays.draw_memory)
 	run.call("vignette", Backdrop.draw_vignette)
-	# drawGacha — stage 4
+	run.call("gacha", Gacha.draw_gacha)

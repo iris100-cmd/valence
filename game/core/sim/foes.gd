@@ -333,6 +333,7 @@ static func update_brine(s, dt: float, px: float, py: float, cx: float, cy: floa
 					b.drainT = 0.0
 					if s.electrons > 0:
 						s.electrons -= 1
+						s.hud_fx("loss")
 						# (the HUD flashed the electron count here; it reads s.electrons itself)
 						s.sfx("electron_loss")
 					elif player.iframe <= 0:

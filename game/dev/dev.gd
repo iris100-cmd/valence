@@ -32,8 +32,14 @@ func tick(n := 1) -> void:
 
 # ── the verbs __VAL had ──────────────────────────────────────────────────
 
-func sandbox() -> void:
+## The SANDBOX, as a test wants it: the prototype's own sandbox state, with the
+## story switched off unless asked for — as every parity runner switches off
+## the prototype's runBeats. (The sandbox sits at beat 41, whose conversation
+## starts the moment you are east of x 8820, anywhere in the world; golden.js
+## had to close it whenever it opened.)
+func sandbox(story := false) -> void:
 	sim.setup_sandbox()
+	sim.story_on = story
 
 
 func warp(x: float, y: Variant = null) -> void:
@@ -258,6 +264,58 @@ func die() -> void:
 func close_dlg() -> void:
 	sim.dq.clear()
 	sim.Machinery.next_line(sim)
+
+
+# ── the story's verbs (stage 4) ─────────────────────────────────────────
+
+## the title card's NEW FILE, as reference/lib/proto.js's newGame does it
+func new_game(name := "REF") -> void:
+	sim.new_game(name)
+
+
+func skip_to(n: int) -> int:
+	return sim.Story.skip_to(sim, n)
+
+
+func take_ions() -> void:
+	for io in sim.ions:
+		if not io.got:
+			io.got = true
+			sim.hplus += 1
+
+
+func give_e(n: int) -> void:
+	sim.electrons += n
+
+
+func moved(n: float) -> void:
+	sim.moved_dist = n
+
+
+func read_all() -> void:
+	for t in sim.terminals:
+		t.read = true
+		sim.read_logs[t.id] = true
+
+
+func tap() -> void:
+	sim.Machinery.use_tap(sim)
+
+
+func coil(id: String) -> void:
+	for c in sim.coils:
+		if c.id == id:
+			sim.Machinery.use_coil(sim, c)
+			return
+
+
+## a click on PULL ×n
+func pull(n: int) -> void:
+	sim.Gacha.summon_pull(sim, n)
+
+
+func unhold() -> void:
+	sim.Story.clear_hold(sim)
 
 
 # ── getters ──────────────────────────────────────────────────────────────

@@ -23,6 +23,12 @@ static func face(name: String, size: float, spacing_em := 0.0, weight := 400) ->
 	var base: Font = ResourceLoader.load(FILES[name]) if ResourceLoader.exists(FILES[name]) else null
 	if base == null:
 		base = ThemeDB.fallback_font
+	elif base is FontFile:
+		# drawn the way the prototype's browser draws them: no hinting to snap
+		# stems to the pixel grid, and glyphs placed to a quarter pixel
+		var ff: FontFile = base
+		ff.hinting = TextServer.HINTING_NONE
+		ff.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_ONE_QUARTER
 	var v := FontVariation.new()
 	v.base_font = base
 	v.spacing_glyph = int(round(spacing_em * size))

@@ -154,6 +154,12 @@ static func crack_deposit(s, d: Dictionary, dmg: float, dir: float) -> void:
 
 
 ## every attack in the game funnels through one of these two
+static func add_deposit(s, o: Dictionary) -> void:
+	var d := {"w": 34.0, "h": 34.0, "hp": 3, "maxhp": 3, "yield": 6, "gone": 0.0, "flash": 0.0, "ph": s.rnd(0, 6.3)}
+	d.merge(o.duplicate(true), true)
+	s.deposits.append(d)
+
+
 static func box_deposits(s, box: Dictionary, dmg: float, dir: float) -> bool:
 	var any := false
 	for d in s.deposits:
@@ -222,7 +228,7 @@ static func touch_node(s, n: Dictionary) -> void:
 			s.Foes.reform_enemy(s, q)
 			s.respawn_queue.remove_at(i)
 			reformed += 1
-	var saved := false            # saving arrives in stage 4
+	var saved: bool = s.save_game()
 	s.toast(("STABLE NODE — party restored" if first else "party restored")
 		+ (" · saved" if saved else "") + (" · the dark refills" if reformed else ""))
 
@@ -432,10 +438,12 @@ static func mark_explored(s, dt: float) -> void:
 static func start_memory(s) -> void:
 	s.memory = {"t": 0.0, "alarm": 0.0}
 	s.shake_it(9, 0.5)
+	s.flash_screen(0.55)
 
 
 static func end_memory(s) -> void:
 	s.memory = null
+	s.flash_screen(0.9)
 	s.sfx("memory_end")
 	s.shake_it(14, 0.5)
 
@@ -458,12 +466,32 @@ static func update_memory(s, dt: float) -> void:
 static func say(s, lines: Array, after: Variant = null) -> void:
 	if s.loading:
 		if after is Callable:
-			after.call()
+			after.call(s)
 		return                        # restoring a file: skip the talking
-	s.dq = lines.duplicate()
+	s.dq = lines.duplicate() if s.faithful else lines.map(func(l): return [l[0], decode(l[1])])
 	s.dq_after = after
 	s.dlg_active = true
 	next_line(s)
+
+
+## AMENDMENT — H⁺ on screen as H⁺. Six of the prototype's lines say
+## "H&#8314;" — the HTML way of writing a superscript plus — and its dialogue
+## box set them as plain text, so the player read the code itself: "They are
+## called H&#8314; ions." (Prompts and toasts were HTML or the real character,
+## and read fine.) Here a line's character codes are turned into characters
+## when it is queued.
+static var _entity: RegEx
+
+
+static func decode(text: String) -> String:
+	if not text.contains("&#"):
+		return text
+	if _entity == null:
+		_entity = RegEx.create_from_string("&#(\\d+);")
+	var out := text
+	for m in _entity.search_all(text):
+		out = out.replace(m.get_string(0), String.chr(int(m.get_string(1))))
+	return out
 
 
 static func next_line(s) -> void:
@@ -473,7 +501,7 @@ static func next_line(s) -> void:
 		var a: Variant = s.dq_after
 		s.dq_after = null
 		if a is Callable:
-			a.call()
+			a.call(s)
 		return
 	s.d_line = s.dq.pop_front()
 	s.d_chars = 0

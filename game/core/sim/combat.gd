@@ -529,9 +529,11 @@ static func hurt_player(s, dmg: float, from_x: float, steal := 0) -> void:
 	s.hitstop = 0.07
 	s.sfx("hurt")
 	s.burst(p.x + 11, p.y + 13, 10, "#ff4d6d", 220, 4)
+	s.hud_fx("hurt")
 	if steal and s.electrons > 0:
 		var n := mini(s.electrons, steal)
 		s.electrons -= n
+		s.hud_fx("loss")
 		for i in n:
 			s.P(p.x + 11, p.y + 13, s.rnd(-90, 90), s.rnd(-190, -60), 0.7, 3, "#b45cff", 300)
 	if p.hp <= 0:
@@ -1109,6 +1111,7 @@ static func player_attacks(s, dt: float, ch: Dictionary, cf: Variant, locked: bo
 			d.got = true
 			s.electrons += 1
 			s.sfx("pick")
+			s.hud_fx("gain")
 			s.burst(d.x, d.y, 5, "#4fd6e0", 120, 2.2)
 
 	# ammonia eats whatever stands next to it

@@ -30,15 +30,16 @@ const ACTIONS := {
 	# a tap with Wick in the party became Wick and put a PLUS in. The parity
 	# tests still press both, as the prototype's key did (tests/lib/scenarios.gd).
 	"swap_next": [KEY_TAB, KEY_Q, ["pad", JOY_BUTTON_RIGHT_SHOULDER]],
-	"party": [KEY_P],
-	"summon": [KEY_G],
+	"bond": [KEY_B, ["pad", JOY_BUTTON_B]],
+	"party": [KEY_P, ["pad", JOY_BUTTON_LEFT_SHOULDER]],
+	"summon": [KEY_G, ["pad", JOY_BUTTON_START]],
 	# the prototype had no controller; these are the usual places for "use" and "map"
 	"talk": [KEY_E, ["pad", JOY_BUTTON_DPAD_UP]],
 	"map": [KEY_N, ["pad", JOY_BUTTON_BACK]],
 	"mute": [KEY_M],
 	"editor": [KEY_QUOTELEFT, KEY_F2],
 	"confirm": [KEY_ENTER, KEY_SPACE, ["pad", JOY_BUTTON_A]],
-	"cancel": [KEY_ESCAPE],
+	"cancel": [KEY_ESCAPE, ["pad", JOY_BUTTON_B]],
 	# dev keys, until the story, menus and HUD arrive
 	"dev_radical": [KEY_R],
 	"dev_drifter": [KEY_F],
@@ -49,17 +50,16 @@ const ACTIONS := {
 	"dev_lvl_down": [KEY_MINUS],
 	"dev_god": [KEY_V],
 	"dev_memory": [KEY_Y],
-	"dev_lineup_prev": [KEY_BRACKETLEFT, ["pad", JOY_BUTTON_LEFT_SHOULDER]],
+	"dev_lineup_prev": [KEY_BRACKETLEFT],
 	"dev_lineup_next": [KEY_BRACKETRIGHT],
-	"dev_water": [KEY_B, ["pad", JOY_BUTTON_B]],
-	"dev_place": [KEY_T, ["pad", JOY_BUTTON_START]],
+	"dev_place": [KEY_T],
 	"dev_help": [KEY_H],
 }
 
 ## the actions the simulation reads each tick (light and heavy are read
 ## separately in main.gd, for the trackpad's ctrl+click)
 const SIM_ACTIONS := ["left", "right", "jump", "down", "swap_1", "swap_2", "swap_3", "swap_4", "swap_next",
-	"talk", "map", "confirm"]
+	"talk", "map", "confirm", "bond", "party", "summon", "cancel", "mute", "editor"]
 
 
 static func install() -> void:

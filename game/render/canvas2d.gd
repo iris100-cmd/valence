@@ -29,6 +29,7 @@ extends RefCounted
 ## her. begin_frame() empties the children; the node's own item Godot empties.
 
 const Gradient2D := preload("res://render/gradient2d.gd")
+const Fonts := preload("res://render/fonts.gd")
 
 var _item: CanvasItem
 var _rid: RID                   # where drawing goes now
@@ -46,6 +47,8 @@ var font := "10px sans-serif"
 var text_align := "left"
 var shadow_color: Variant = Color(0, 0, 0, 0)
 var shadow_blur := 0.0
+var shadow_offset_x := 0.0         # (device pixels, as the canvas has them: the transform doesn't move a shadow)
+var shadow_offset_y := 0.0
 var global_composite_operation: String:
 	get:
 		return _op
@@ -145,7 +148,8 @@ void fragment() {
 
 func save() -> void:
 	_stack.append([fill_style, stroke_style, line_width, line_cap, global_alpha, font, text_align,
-		shadow_color, shadow_blur, _xf, _clip, _clip_box, _clip_is_box, global_composite_operation])
+		shadow_color, shadow_blur, _xf, _clip, _clip_box, _clip_is_box, global_composite_operation,
+		shadow_offset_x, shadow_offset_y])
 
 
 func restore() -> void:
@@ -156,6 +160,8 @@ func restore() -> void:
 	global_alpha = s[4]; font = s[5]; text_align = s[6]; shadow_color = s[7]
 	shadow_blur = s[8]; _xf = s[9]; _clip = s[10]; _clip_box = s[11]; _clip_is_box = s[12]
 	global_composite_operation = s[13]
+	shadow_offset_x = s[14]
+	shadow_offset_y = s[15]
 
 
 func translate(x: float, y: float) -> void:
@@ -319,9 +325,61 @@ func fill_rect(x: float, y: float, w: float, h: float) -> void:
 
 
 func stroke_rect(x: float, y: float, w: float, h: float) -> void:
+	# axis-aligned and unclipped, the way every card and panel is: four bands,
+	# each drawn with the canvas's exact pixel coverage (a 2.2px line on a
+	# half-pixel is one solid pixel and two faint ones, not three solid)
+	if _clip.is_empty() and _xf.x.y == 0 and _xf.y.x == 0 and not (stroke_style is Gradient2D):
+		var col := _style_color(stroke_style)
+		if col.a <= 0.0:
+			return
+		var a := _xf * Vector2(x, y)
+		var b := _xf * Vector2(x + w, y + h)
+		var lo := a.min(b)
+		var hi := a.max(b)
+		var hw := line_width * absf(_xf.x.x) / 2
+		_cover_rect(lo.x - hw, lo.y - hw, hi.x + hw, lo.y + hw, col)          # top
+		_cover_rect(lo.x - hw, hi.y - hw, hi.x + hw, hi.y + hw, col)          # bottom
+		_cover_rect(lo.x - hw, lo.y + hw, lo.x + hw, hi.y - hw, col)          # left
+		_cover_rect(hi.x - hw, lo.y + hw, hi.x + hw, hi.y - hw, col)          # right
+		return
 	var pts := PackedVector2Array([_xf * Vector2(x, y), _xf * Vector2(x + w, y),
 		_xf * Vector2(x + w, y + h), _xf * Vector2(x, y + h), _xf * Vector2(x, y)])
 	_stroke_pts(pts, true)
+
+
+## a device-space rectangle with fractional edges, filled the way the canvas
+## rasterises it: whole pixels solid, the pixels an edge passes through at the
+## fraction it covers (corners at the product)
+func _cover_rect(x0: float, y0: float, x1: float, y1: float, col: Color) -> void:
+	if x1 <= x0 or y1 <= y0:
+		return
+	var xs := _cover_spans(x0, x1)
+	var ys := _cover_spans(y0, y1)
+	for sx in xs:
+		for sy in ys:
+			var k: float = sx[2] * sy[2]
+			if k <= 0.002:
+				continue
+			RenderingServer.canvas_item_add_rect(_rid, Rect2(sx[0], sy[0], sx[1] - sx[0], sy[1] - sy[0]),
+				Color(col, col.a * k))
+
+
+## [from, to, coverage] runs along one axis: a partial pixel, the whole ones, a partial pixel
+static func _cover_spans(a: float, b: float) -> Array:
+	var fa := floorf(a)
+	var cb := ceilf(b)
+	if cb - fa <= 1.0:
+		return [[fa, fa + 1.0, b - a]]
+	var out: Array = []
+	var ia := ceilf(a)
+	var ib := floorf(b)
+	if ia > a:
+		out.append([fa, ia, ia - a])
+	if ib > ia:
+		out.append([ia, ib, 1.0])
+	if b > ib:
+		out.append([ib, ib + 1.0, b - ib])
+	return out
 
 
 func stroke() -> void:
@@ -372,11 +430,9 @@ static func _is_axis_rect(q: PackedVector2Array) -> bool:
 
 
 func fill_text(text: String, x: float, y: float) -> void:
-	var size := 10
-	var m := RegEx.create_from_string("(\\d+(?:\\.\\d+)?)px").search(font)
-	if m:
-		size = int(float(m.get_string(1)))
-	var f: Font = ThemeDB.fallback_font
+	var fs: Array = _font_of(font)
+	var f: Font = fs[0]
+	var size: int = fs[1]
 	var p := _xf * Vector2(x, y)
 	var width := f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
 	if text_align == "center":
@@ -384,8 +440,85 @@ func fill_text(text: String, x: float, y: float) -> void:
 	elif text_align == "right" or text_align == "end":
 		p.x -= width
 	var col := _style_color(fill_style)
+	if shadow_blur > 0 and color(shadow_color).a > 0:
+		_text_shadow(f, p, text, size)
 	# straight to the canvas item, so it works outside a node's _draw() too
 	f.draw_string(_rid, p, text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, col)
+
+
+## A blurred copy of the letters under them, as the canvas's shadowBlur draws
+## one: the text convolved with a Gaussian (sigma = blur / 2), done by
+## sampling the kernel — faint copies of the text on a grid a third of sigma
+## apart, out to 2.2 sigma, each weighted by the kernel there. Neighbouring
+## strokes add up under it into a cloud, as they do in the browser. (Rings of
+## outlines made a thin halo; a few offset copies came out blotchy; the polygon
+## shadow's round halo would put a disc behind a word.) Only the pull card's
+## big symbol has one, so the hundred-odd draws cost nothing that matters.
+func _text_shadow(f: Font, p: Vector2, text: String, size: int) -> void:
+	var sc := color(shadow_color)
+	var sigma := shadow_blur * sqrt(absf(_xf.determinant())) / 2
+	var key := [sigma, sc.a]
+	var taps: Array = _blur_taps.get(key, [])
+	if taps.is_empty():
+		var step := sigma / 3.0
+		var reach := 2.2 * sigma
+		var n := int(ceilf(reach / step))
+		var total := 0.0
+		for i in range(-n, n + 1):
+			for j in range(-n, n + 1):
+				var o := Vector2(i, j) * step
+				if o.length() > reach:
+					continue
+				var w := exp(-o.length_squared() / (2 * sigma * sigma))
+				taps.append([o, w])
+				total += w
+		for t in taps:
+			t[1] /= total
+		_blur_taps[key] = taps
+	var a := sc.a * global_alpha
+	var off := Vector2(shadow_offset_x, shadow_offset_y)
+	for t in taps:
+		f.draw_string(_rid, p + off + t[0], text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, Color(sc, a * t[1]))
+
+
+static var _blur_taps := {}
+
+
+static func _erf(x: float) -> float:
+	return 1.0 - _erfc(x)
+
+
+static func _erfc(x: float) -> float:
+	# Abramowitz & Stegun 7.1.26, good to 1e-7 — plenty for a glow
+	var t := 1.0 / (1.0 + 0.3275911 * absf(x))
+	var y := t * (0.254829592 + t * (-0.284496736 + t * (1.421413741 + t * (-1.453152027 + t * 1.061405429)))) * exp(-x * x)
+	return y if x >= 0 else 2.0 - y
+
+
+## A CSS font string — '600 20px "Chakra Petch", sans-serif' — as the face
+## and size the prototype's browser drew it with. (Until the pull card, every
+## canvas word was a tiny map label and the stand-in used Godot's own font for
+## all of them; the card's line of prose came out 9% wider than the
+## prototype's and the screenshot comparison failed it.)
+static func _font_of(css: String) -> Array:
+	if _font_cache.has(css):
+		return _font_cache[css]
+	var size := 10
+	var m := RegEx.create_from_string("(\\d+(?:\\.\\d+)?)px").search(css)
+	if m:
+		size = int(float(m.get_string(1)))
+	var weight := 400
+	var w := RegEx.create_from_string("^\\s*(\\d{3}|bold)\\b").search(css)
+	if w:
+		weight = 700 if w.get_string(1) == "bold" else int(w.get_string(1))
+	var name := "plex-sans"
+	if css.contains("Chakra Petch"):
+		name = "chakra-%d" % (700 if weight >= 700 else 600 if weight >= 600 else 400)
+	elif css.contains("IBM Plex Mono") or css.contains("monospace"):
+		name = "plex-mono-%d" % (600 if weight >= 600 else 400)
+	var out := [Fonts.face(name, size, 0.0, weight), size]
+	_font_cache[css] = out
+	return out
 
 
 # ═══ the work ═════════════════════════════════════════════════════════════
@@ -464,7 +597,7 @@ func _shadow(pts: PackedVector2Array) -> void:
 	for p in pts:
 		lo = lo.min(p)
 		hi = hi.max(p)
-	var centre := (lo + hi) / 2
+	var centre := (lo + hi) / 2 + Vector2(shadow_offset_x, shadow_offset_y)
 	var r := maxf(hi.x - lo.x, hi.y - lo.y) / 2
 	var sigma := shadow_blur * sqrt(absf(_xf.determinant())) / 2
 	var s2 := sigma * sigma + r * r / 4

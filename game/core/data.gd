@@ -40,3 +40,9 @@ static func constant(name: String) -> float:
 static func sandbox() -> Dictionary:
 	return load_json("sandbox")
 
+
+
+## the story: the beats' labels, every say() as extracted, and `content` —
+## the terminals, deposits and people the world is furnished with
+static func story() -> Dictionary:
+	return load_json("story")

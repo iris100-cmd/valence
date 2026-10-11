@@ -7,9 +7,9 @@ extends RefCounted
 ## actions on `input`, and steps it a few thousand times in a fraction of a
 ## second, exactly as reference/golden.js stepped the prototype in lockstep.
 ##
-## Ported from prototype/valence.html. Stage 1 is the world and moving
-## through it: solids, one-ways, gratings, polarity climbing, crumbling
-## ledges, breakable walls, gates, the camera, area names, swapping.
+## Ported from prototype/valence.html: the world and moving through it
+## (stage 1), fighting (stage 2), the world's machinery (stage 3), and the
+## story, the menus, pulling and saving (stage 4) — story.gd, gacha.gd.
 
 const Data := preload("res://core/data.gd")
 const Player := preload("res://core/sim/player.gd")
@@ -18,6 +18,10 @@ const Combat := preload("res://core/sim/combat.gd")
 const Foes := preload("res://core/sim/foes.gd")
 const Moves := preload("res://core/sim/moves.gd")
 const Machinery := preload("res://core/sim/machinery.gd")
+const Story := preload("res://core/sim/story.gd")
+const Gacha := preload("res://core/sim/gacha.gd")
+const Saves := preload("res://core/sim/saves.gd")
+const Editor := preload("res://core/sim/editor.gd")
 
 # ── constants, from the prototype ────────────────────────────────────────
 var W := 960.0            # the view's width; a wider phone may change it (stage 1 decision)
@@ -25,6 +29,11 @@ var H := 540.0
 var WORLD_W: float
 var FLOOR_Y: float
 var WORKS_Y: float
+var LEDGE_Y: float
+var TOWN_Y: float
+var SUMMIT_Y: float
+var MAP_COST: int
+var CHAR_SHARE: float
 var TOWN_X0: float
 var TOWN_X1: float
 var CAM_TOP: float
@@ -38,6 +47,11 @@ var MAX_PARTY: int
 
 var CHARS: Dictionary
 var CMAP := {}            # compounds by key
+var COMPOUNDS: Array
+var RARITY: Dictionary
+var RARITY_ORDER: Array
+var CHAPTERS: Array
+var SPEAKERS: Dictionary
 var AREAS: Array
 var CLASSES: Dictionary
 var STATUS: Dictionary
@@ -111,10 +125,10 @@ var hplus := 0
 var xp_tally := 0
 var kill_tally := 0
 var swing_count := 0
-var beat := 41                  # the sandbox's beat; the story arrives in stage 4
-var flare_unlocked := true
-var bond_unlocked := true
-var summon_unlocked := true
+var beat := 0
+var flare_unlocked := false
+var bond_unlocked := false
+var summon_unlocked := false
 var safe_spot: Variant = null
 ## where the player is aiming, in world coordinates — the mouse on a PC,
 ## a stick on a controller. Only Vesper's basic attack reads it.
@@ -138,6 +152,45 @@ var works_open := false
 var cut_freeze := false             # dev only: hold the cutters' cycle for a measurement
 var player_floor := 0.0
 var loading := false
+var boss_bar := {"on": false, "who": "THE OXIDIZER", "sub": "UNPAIRED · SEEKING", "lvl": "Lv 4"}
+
+# ── the story (stage 4) — story.gd ──────────────────────────────────────
+var beat_started: Array = []        # the prototype's beats[i].started
+var beat_entered := false
+var beat_t := 0.0
+var moved_dist := 0.0
+var mem_pending := false
+var hold: Variant = null            # the lesson hold, {x0, x1, why, …}
+var npcs: Array = []
+var talked_npcs := {}               # a Set, as a Dictionary's keys
+var heal_t := 0.0
+var under_stocked := false
+var prompt_html := ""
+var prompt_on := false
+var toast_text := ""
+var toast_t := 0.0
+## the parity runners switch these off, as the prototype's are stubbed there
+var story_on := true
+var ensure_on := true
+
+# ── pulling, the menus, the collection — gacha.gd ──────────────────────
+var stock := {}                     # loose atoms, by symbol — reagents with no name
+var discovered := {}                # compounds you have held everything for (a Set)
+var pull_count := 0
+var forced_pulls: Array = []        # the story insists on a few
+var gacha: Variant = null           # the pull animation, while it plays
+var multi_results: Variant = null   # a ten-pull's cards
+var summon_open := false
+var party_menu_open := false
+var bond_open := false
+var bond_index := 0
+var editing := false
+var muted := false
+
+# ── saves — saves.gd ────────────────────────────────────────────────────
+var profile := ""
+var store = Saves.MemoryStore.new()   # where files live: memory in tests, user:// in the game
+var timers: Array = []              # the prototype's setTimeouts, on the game's clock
 # talking — the prototype's dq / dLine / dChars / dTimer / dDone
 var dq: Array = []
 var dq_after: Variant = null
@@ -148,8 +201,9 @@ var d_done := false
 
 # what the presentation layer picks up and clears: these never feed back in
 var parts: Array = []
-var toasts: Array = []
 var sounds: Array = []
+var hud_events: Array = []          # the HUD's one-off animations: "hurt", "gain", "loss"
+var flash := {"a": 0.0, "at": -1.0} # the white flash: how bright, and when (on `time`)
 
 # Gameplay randomness and cosmetic randomness are kept apart, so adding a
 # particle can never change what an enemy does. The prototype drew both from
@@ -193,6 +247,11 @@ func _init(faithful_ := false) -> void:
 	WORLD_W = c.WORLD_W
 	FLOOR_Y = c.FLOOR_Y
 	WORKS_Y = c.WORKS_Y
+	LEDGE_Y = c.LEDGE_Y
+	TOWN_Y = c.TOWN_Y
+	SUMMIT_Y = c.SUMMIT_Y
+	MAP_COST = int(c.MAP_COST)
+	CHAR_SHARE = c.CHAR_SHARE
 	TOWN_X0 = c.TOWN_X0
 	TOWN_X1 = c.TOWN_X1
 	CAM_TOP = c.CAM_TOP
@@ -205,8 +264,13 @@ func _init(faithful_ := false) -> void:
 	MAX_PARTY = int(c.MAX_PARTY)
 	var t: Dictionary = Data.tables()
 	CHARS = t.CHARS
+	COMPOUNDS = t.COMPOUNDS
 	for cf in t.COMPOUNDS:
 		CMAP[cf.key] = cf
+	RARITY = t.RARITY
+	RARITY_ORDER = t.RARITY_ORDER
+	CHAPTERS = t.CHAPTERS
+	SPEAKERS = t.SPEAKERS
 	AREAS = w.AREAS
 	CLASSES = t.CLASSES
 	STATUS = t.STATUS
@@ -244,6 +308,9 @@ func _init(faithful_ := false) -> void:
 		hp_pool[id] = float(CHARS[id].maxhp)
 		xp_pool[id] = 0
 		lvl_pool[id] = 1
+	player_floor = FLOOR_Y
+	beat_started.resize(Story.COUNT)
+	beat_started.fill(false)
 	rng.seed = 1
 	fx.seed = 2
 	sync_active()
@@ -380,11 +447,53 @@ func shake_it(mag: float, dur: float) -> void:
 
 
 func toast(text: String) -> void:
-	toasts.append(text)
+	toast_text = text
+	toast_t = 2.4
 
 
 func sfx(name: String) -> void:
 	sounds.append(name)
+
+
+## the white flash over everything (#flash): it jumps to `a` and fades
+func flash_screen(a: float) -> void:
+	flash = {"a": a, "at": time}
+
+
+## one of the HUD's little animations: the tile shaking, the electron count
+## popping or draining
+func hud_fx(kind: String) -> void:
+	hud_events.append(kind)
+
+
+## the prototype's setTimeout, on the game's clock rather than the wall's
+func later(secs: float, fn: Callable) -> void:
+	timers.append({"t": secs, "fn": fn})
+
+
+func _run_timers(dt: float) -> void:
+	if timers.is_empty():
+		return
+	var due: Array = []
+	# (a microsecond of slack: 24 ticks of 1/60s must count as 400ms, whichever
+	# way the sum rounds — reference/lib/proto.js's clock allows the same)
+	for tm in timers:
+		tm.t -= dt
+		if tm.t <= 1e-9:
+			due.append(tm)
+	timers = timers.filter(func(tm): return tm.t > 1e-9)
+	for tm in due:
+		tm.fn.call(self)
+
+
+## the HUD's `dim` (a menu is up) and `mem` (the memory, a pull) — every part
+## of the HUD but the words fades out under them
+func hud_dim() -> bool:
+	return summon_open or party_menu_open or editing
+
+
+func hud_mem() -> bool:
+	return memory != null or gacha != null
 
 
 # ═══ particles (cosmetic) ═════════════════════════════════════════════════
@@ -853,7 +962,7 @@ func update_player(dt: float) -> void:
 			P(p.x + 11, p.y + 24, rnd(-60, 60), rnd(-40, 10), 0.5, 2.4, ch.eshell, -40)
 	var was_air := not p.grounded
 	move_body(p, dt, true)
-	# applyHold — stage 4
+	Story.apply_hold(self, dt)
 	Machinery.touch_hazards(self)
 	if p.grounded and was_air and p.vy == 0:
 		p.sq = 0.74
@@ -892,8 +1001,10 @@ func _land_drop(d: Dictionary, prev_y: float) -> void:
 
 ## everything that moves when nothing is paused, in the prototype's order
 func _world_tick(dt: float) -> void:
-	# the prototype's order, with the stages still to come marked where they go
+	# the prototype's order
+	var px0 := player.x
 	update_player(dt)
+	moved_dist += absf(player.x - px0)
 	Foes.update_enemies(self, dt)
 	Combat.update_statuses(self, dt)
 	Combat.update_zones(self, dt)
@@ -932,7 +1043,7 @@ func _world_tick(dt: float) -> void:
 	update_area(dt)
 	Machinery.mark_explored(self, dt)
 	Foes.update_respawns(self, dt)
-	# updateNpcs — stage 4
+	Story.update_npcs(self, dt)
 	update_crumbles(dt)
 	Machinery.update_charge(self, dt)
 	Machinery.update_deposits(self, dt)
@@ -941,17 +1052,57 @@ func _world_tick(dt: float) -> void:
 	Machinery.update_interact(self)
 
 
+## One frame, as the prototype's step() ran it: the editor, the title card and
+## the end card each take the frame for themselves; in play, the first of the
+## map, a pull, the summon screen, the party menu, the bond menu, hitstop or
+## talking that is up holds the world still, and otherwise everything moves.
+## The story runs in every frame of play that isn't paused by one of those.
 func step(dt: float) -> void:
 	dt = minf(dt, 1.0 / 30)
 	time += dt
-	if input.just("map") and has_map and state == "play" and not dlg_active and memory == null:
+	_run_timers(dt)
+	if input.just("editor") and state != "title":
+		Editor.toggle(self)
+	if input.just("map") and has_map and state == "play" and not dlg_active and not editing \
+			and gacha == null and not summon_open and not party_menu_open and not bond_open and memory == null:
 		map_open = not map_open
 		sfx("map_open" if map_open else "map_close")
 	if (not has_map or state != "play") and map_open:
 		map_open = false
-	if state == "play":
+	if input.just("mute"):
+		muted = not muted
+
+	if editing:
+		Editor.input(self, dt)
+		was_paused = true
+	elif state == "title":
+		pass        # the title card's own buttons start a game (ui/cards.gd)
+	elif state == "end":
+		pass        # and the end card's (R to replay)
+	else:
 		if map_open:
 			was_paused = true             # crumbling ledges must not bank the time
+		elif gacha != null:
+			was_paused = true
+			Gacha.update_gacha(self, dt)
+		elif summon_open:
+			was_paused = true
+			if input.just("summon") or input.just("cancel"):
+				Gacha.toggle_summon(self, false)
+		elif party_menu_open:
+			was_paused = true
+			if input.just("party") or input.just("cancel"):
+				Gacha.toggle_party_menu(self, false)
+		elif bond_open:
+			was_paused = true
+			if input.just("bond") or input.just("cancel"):
+				Gacha.toggle_bond(self, false)
+			elif input.just("left"):
+				Gacha.nav_bond(self, -1)
+			elif input.just("right"):
+				Gacha.nav_bond(self, 1)
+			elif input.just("confirm") or input.just("light"):
+				Gacha.bond_confirm(self)
 		elif hitstop > 0:
 			was_paused = true
 			hitstop -= dt
@@ -961,8 +1112,16 @@ func step(dt: float) -> void:
 			if dlg_active:
 				was_paused = true
 			if not dlg_active:
+				if bond_unlocked and input.just("bond") and player.form == "H":
+					Gacha.toggle_bond(self, true)
+				# openable even while bonded — you can plan the lineup, you just cannot swap
+				if roster.size() > 1 and input.just("party"):
+					Gacha.toggle_party_menu(self, true)
+				if summon_unlocked and input.just("summon"):
+					Gacha.toggle_summon(self, true)
 				_world_tick(dt)
-			# runBeats — stage 4
+			if story_on:
+				Story.run_beats(self, dt)
 		# particles run even in hitstop for punch
 		for p in parts:
 			p.life -= dt
@@ -981,6 +1140,9 @@ func step(dt: float) -> void:
 	# tests found it: without it, a swap or a death banks a stale number.
 	if player.form == "H":
 		hp_pool[char_now().id] = player.hp
+	# and the toast's clock, which it ran there too, a sixtieth of a second a frame
+	if toast_t > 0:
+		toast_t -= 1.0 / 60
 	input.end_tick()
 
 
@@ -1012,9 +1174,45 @@ func shake_offset() -> Vector2:
 
 # ═══ starting points ══════════════════════════════════════════════════════
 
-## The prototype's SANDBOX, as much of it as stage 1 has: every character at
-## level 8, every shutter up, standing at the west end of the works floor.
-func setup_sandbox() -> void:
+func save_game() -> bool:
+	return Saves.save_game(self)
+
+
+func load_game(name: String) -> bool:
+	return Saves.load_game(self, name)
+
+
+## the title card's NEW FILE: a new file has walked nowhere and owns nothing
+func new_game(name: String) -> void:
+	var n := name.strip_edges().substr(0, 14)
+	profile = n if n != "" else "AQUA"
+	has_map = false
+	map_open = false
+	explored = {}
+	start_game(false)
+
+
+func start_game(resumed: bool) -> void:
+	state = "play"
+	sfx("start")
+	if resumed:
+		toast("file loaded — " + profile)
+
+
+## The title card's SANDBOX. Everything on the roster, a wall of electrons,
+## the whole map open and every lesson already learned. It is a file like any
+## other — it saves, it loads, it can be deleted — it just starts at the end
+## of the slice with the brakes off, so moves and bonds can be tried without
+## playing through first.
+func start_sandbox() -> void:
+	profile = "SANDBOX"
+	has_map = true
+	map_open = false
+	explored = {}
+	start_game(false)
+	flare_unlocked = true
+	bond_unlocked = true
+	summon_unlocked = true
 	roster = CHARS.keys()
 	party = roster.slice(0, MAX_PARTY)
 	active = 0
@@ -1022,9 +1220,68 @@ func setup_sandbox() -> void:
 		lvl_pool[id] = 8
 		xp_pool[id] = 0
 		hp_pool[id] = max_hp_of(id)
-	# the world the prototype's sandbox stands up — nodes, deposits, terminals,
-	# cutters mid-cycle, coils, shutters, the Underside's six — as
-	# reference/extract.js read it out of the running prototype
+	stock = {}
+	# loose atoms are keyed by SYMBOL, not by character id — four of everything,
+	# so every compound in the book can actually be built
+	for sy in ELEMENTS:
+		stock[sy] = 4
+	electrons = 999
+	hplus = 40
+	for k in CMAP:
+		discovered[k] = true
+	beat = clampi(41, 0, Story.COUNT - 1)
+	for i in Story.COUNT:
+		beat_started[i] = i < beat
+	dq = []
+	dq_after = null
+	dlg_active = false
+	d_line = null
+	loading = true
+	beat_started[beat] = true
+	Story._call("enter_%d" % beat, [self])
+	Story.ensure_world(self)
+	loading = false
+	Story.add_records(self)
+	works_open = true
+	works_gate = false
+	gate_closed = false
+	# every shutter already up and every coil spent — the redox puzzles are a
+	# lesson, not something to re-solve every time you want to swing at a dummy
+	for d in doors:
+		d.open = true
+		d.flash = 0.0
+	for c in coils:
+		c.charge = 0
+		c.t = 0.0
+	Story.clear_hold(self)
+	Story.hide_prompt(self)
+	sync_active()
+	# the far west end of the works floor: the lift door behind you, the whole
+	# hall in front, and nothing penning you in either way
+	checkpoint = {"x": 6300.0, "y": WORKS_Y - 26}
+	player.x = checkpoint.x
+	player.y = checkpoint.y
+	player.vx = 0.0
+	player.vy = 0.0
+	player.form = "H"
+	player.hp = player.maxhp
+	cam = clampf(player.x - W / 2, 0, WORLD_W - W)
+	cam_y = WORKS_Y - 240
+	Machinery.add_node(self, 6300, WORKS_Y)
+	Machinery.add_node(self, 2400)
+	Machinery.add_node(self, 5000)
+	Machinery.add_node(self, 8000, WORKS_Y)
+	save_game()
+	toast("sandbox — every atom, 999 electrons, press P")
+
+
+## The SANDBOX exactly as the prototype stood 30 ticks after its button was
+## clicked — the world read out of the running prototype by
+## reference/extract.js (sandbox.json), so tests start from the prototype's
+## own state rather than from a retelling of it. start_sandbox() is the button
+## itself; tests/test_story.gd holds the two to each other.
+func setup_sandbox() -> void:
+	start_sandbox()
 	var sb: Dictionary = Data.sandbox()
 	nodes = sb.nodes.map(func(n): return n.duplicate(true))
 	deposits = sb.deposits.map(func(d): return d.duplicate(true))
@@ -1032,7 +1289,7 @@ func setup_sandbox() -> void:
 	for t in sb.terminals:
 		var tt: Dictionary = t.duplicate(true)
 		if tt.get("after") is Dictionary:
-			tt.erase("after")           # a callback the story attaches; stage 4
+			tt.erase("after")           # a callback the story attaches; none of these has one
 		terminals.append(tt)
 	cutters = sb.cutters.map(func(c): return c.duplicate(true))
 	coils = sb.coils.map(func(c): return c.duplicate(true))
@@ -1076,7 +1333,11 @@ func setup_sandbox() -> void:
 	player.hp = player.maxhp
 	cam = clampf(player.x - W / 2, 0, WORLD_W - W)
 	cam_y = WORKS_Y - 240
-	toast("stage 1 — the world, and moving through it")
+	# thirty ticks on: the toast has run half a second, and the once-a-second
+	# check that the world is all there ran on the first of them
+	toast_t = 2.4 - 30.0 / 60
+	heal_t = 1.0 - 29.0 / 60
+	sounds.clear()
 
 
 func warp(x: float, y: Variant = null) -> void:

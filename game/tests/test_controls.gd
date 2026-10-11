@@ -64,10 +64,11 @@ func test_keys_reach_the_game() -> void:
 	check(sim.party != lineup, "] fields the next four (dev)")
 
 	await tap(KEY_B)
+	check(sim.bond_open, "B opens the bond menu")
+	await tap(KEY_ENTER)
 	await frames(20)
-	eq(p.form, "water", "B bonds into water (dev)")
-	await tap(KEY_B)
-	eq(p.form, "H", "and B again lets go")
+	eq(p.form, "water", "and Enter bonds — the first thing it offers is water")
+	sim.unbond()
 
 	var before := Vector2(p.x, p.y)
 	await tap(KEY_T)
@@ -81,11 +82,13 @@ func test_keys_reach_the_game() -> void:
 
 ## stage 5 drives the phones with a controller, so everything you do in play
 ## has to be on one — swept over the actions the game reads, not listed by hand.
-## (The numbered swaps are keyboard shortcuts for "next", which is on the pad.)
+## (The numbered swaps are keyboard shortcuts for "next", which is on the pad;
+## the map editor and mute are desk things.)
 func test_everything_you_do_is_on_a_controller() -> void:
 	const Controls := preload("res://core/controls.gd")
 	Controls.install()
-	var needed: Array = Controls.SIM_ACTIONS.filter(func(a): return not a.begins_with("swap_") or a == "swap_next") + ["light", "heavy"]
+	var desk := ["editor", "mute"]
+	var needed: Array = Controls.SIM_ACTIONS.filter(func(a): return (not a.begins_with("swap_") or a == "swap_next") and not desk.has(a)) + ["light", "heavy"]
 	var missing: Array = needed.filter(func(a): return not InputMap.action_get_events(a).any(
 		func(ev): return ev is InputEventJoypadButton or ev is InputEventJoypadMotion))
 	eq(missing, [], "actions with no controller button (of %d)" % needed.size())

@@ -1,0 +1,482 @@
+[
+ {
+  "name": "hud-new-game",
+  "story": true,
+  "ui": true,
+  "shots": "/Users/iris/Workspace/valence/build/ui",
+  "ops": [
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "ui",
+    "label": "start"
+   }
+  ]
+ },
+ {
+  "name": "dialogue",
+  "story": true,
+  "ui": true,
+  "shots": "/Users/iris/Workspace/valence/build/ui",
+  "ops": [
+   {
+    "op": "tick",
+    "n": 70
+   },
+   {
+    "op": "ui",
+    "label": "typing"
+   },
+   {
+    "op": "tick",
+    "n": 300
+   },
+   {
+    "op": "ui",
+    "label": "narration, typed"
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 2
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 120
+   },
+   {
+    "op": "ui",
+    "label": "aqua speaking"
+   }
+  ]
+ },
+ {
+  "name": "dialogue-log",
+  "story": true,
+  "ui": true,
+  "shots": "/Users/iris/Workspace/valence/build/ui",
+  "ops": [
+   {
+    "op": "skipTo",
+    "n": 41
+   },
+   {
+    "op": "warp",
+    "x": 8860,
+    "y": -1106
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "closeDlg"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "talk"
+   },
+   {
+    "op": "tick",
+    "n": 200
+   },
+   {
+    "op": "ui",
+    "label": "a log"
+   }
+  ]
+ },
+ {
+  "name": "hud-party",
+  "story": true,
+  "ui": true,
+  "shots": "/Users/iris/Workspace/valence/build/ui",
+  "ops": [
+   {
+    "op": "addParty",
+    "ids": [
+     "wick",
+     "oxa"
+    ]
+   },
+   {
+    "op": "unlock"
+   },
+   {
+    "op": "giveE",
+    "n": 23
+   },
+   {
+    "op": "skipTo",
+    "n": 11
+   },
+   {
+    "op": "tick",
+    "n": 60
+   },
+   {
+    "op": "ui",
+    "label": "three of them"
+   },
+   {
+    "op": "swap",
+    "i": 1
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "ui",
+    "label": "wick"
+   }
+  ]
+ },
+ {
+  "name": "hud-water",
+  "story": true,
+  "ui": true,
+  "shots": "/Users/iris/Workspace/valence/build/ui",
+  "ops": [
+   {
+    "op": "addParty",
+    "ids": [
+     "wick",
+     "oxa"
+    ]
+   },
+   {
+    "op": "unlock"
+   },
+   {
+    "op": "giveE",
+    "n": 40
+   },
+   {
+    "op": "skipTo",
+    "n": 13
+   },
+   {
+    "op": "tick",
+    "n": 10
+   },
+   {
+    "op": "closeDlg"
+   },
+   {
+    "op": "press",
+    "action": "bond"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 60
+   },
+   {
+    "op": "ui",
+    "label": "water"
+   }
+  ]
+ },
+ {
+  "name": "hud-boss",
+  "story": true,
+  "ui": true,
+  "shots": "/Users/iris/Workspace/valence/build/ui",
+  "ops": [
+   {
+    "op": "addParty",
+    "ids": [
+     "wick",
+     "oxa"
+    ]
+   },
+   {
+    "op": "unlock"
+   },
+   {
+    "op": "skipTo",
+    "n": 15
+   },
+   {
+    "op": "warp",
+    "x": 4780,
+    "y": 400
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "closeDlg"
+   },
+   {
+    "op": "tick",
+    "n": 60
+   },
+   {
+    "op": "ui",
+    "label": "the oxidizer"
+   }
+  ]
+ },
+ {
+  "name": "bond-menu",
+  "story": true,
+  "ui": true,
+  "shots": "/Users/iris/Workspace/valence/build/ui",
+  "ops": [
+   {
+    "op": "addParty",
+    "ids": [
+     "wick",
+     "oxa"
+    ]
+   },
+   {
+    "op": "unlock"
+   },
+   {
+    "op": "giveE",
+    "n": 30
+   },
+   {
+    "op": "stockAdd",
+    "add": {
+     "C": 1,
+     "N": 1
+    }
+   },
+   {
+    "op": "skipTo",
+    "n": 21
+   },
+   {
+    "op": "tick",
+    "n": 10
+   },
+   {
+    "op": "press",
+    "action": "bond"
+   },
+   {
+    "op": "tick",
+    "n": 10
+   },
+   {
+    "op": "ui",
+    "label": "water, makeable"
+   },
+   {
+    "op": "bondNav",
+    "d": 4
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "ui",
+    "label": "unknown"
+   }
+  ]
+ },
+ {
+  "name": "party-menu",
+  "story": true,
+  "ui": true,
+  "shots": "/Users/iris/Workspace/valence/build/ui",
+  "ops": [
+   {
+    "op": "addParty",
+    "ids": [
+     "wick",
+     "oxa",
+     "lume",
+     "kohl"
+    ]
+   },
+   {
+    "op": "stockAdd",
+    "add": {
+     "Fe": 2,
+     "Na": 1,
+     "H": 3
+    }
+   },
+   {
+    "op": "skipTo",
+    "n": 19
+   },
+   {
+    "op": "tick",
+    "n": 10
+   },
+   {
+    "op": "press",
+    "action": "party"
+   },
+   {
+    "op": "tick",
+    "n": 10
+   },
+   {
+    "op": "ui",
+    "label": "open"
+   }
+  ]
+ },
+ {
+  "name": "summon",
+  "story": true,
+  "ui": true,
+  "shots": "/Users/iris/Workspace/valence/build/ui",
+  "ops": [
+   {
+    "op": "skipTo",
+    "n": 21
+   },
+   {
+    "op": "giveIons",
+    "n": 13
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "openSummon"
+   },
+   {
+    "op": "tick",
+    "n": 10
+   },
+   {
+    "op": "ui",
+    "label": "banked"
+   },
+   {
+    "op": "pull",
+    "n": 10
+   },
+   {
+    "op": "tick",
+    "n": 10
+   },
+   {
+    "op": "ui",
+    "label": "ten at once"
+   }
+  ],
+  "random": 0.3
+ },
+ {
+  "name": "sandbox",
+  "story": true,
+  "ui": true,
+  "shots": "/Users/iris/Workspace/valence/build/ui",
+  "ops": [
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "ui",
+    "label": "start"
+   },
+   {
+    "op": "press",
+    "action": "map"
+   },
+   {
+    "op": "tick",
+    "n": 10
+   },
+   {
+    "op": "ui",
+    "label": "the map"
+   }
+  ],
+  "start": "sandbox"
+ },
+ {
+  "name": "end",
+  "story": true,
+  "ui": true,
+  "shots": "/Users/iris/Workspace/valence/build/ui",
+  "ops": [
+   {
+    "op": "skipTo",
+    "n": 43
+   },
+   {
+    "op": "warp",
+    "x": 9700,
+    "y": -1106
+   },
+   {
+    "op": "tick",
+    "n": 60
+   },
+   {
+    "op": "ui",
+    "label": "the end card"
+   }
+  ]
+ },
+ {
+  "name": "title",
+  "story": true,
+  "ui": true,
+  "shots": "/Users/iris/Workspace/valence/build/ui",
+  "ops": [
+   {
+    "op": "ui",
+    "label": "two files"
+   }
+  ],
+  "start": "title",
+  "files": {
+   "TOWN": {
+    "v": 1,
+    "beat": 26,
+    "roster": [
+     "aqua",
+     "wick",
+     "oxa",
+     "lume",
+     "kohl"
+    ],
+    "ts": 1760000000000
+   },
+   "AQUA": {
+    "v": 1,
+    "beat": 9,
+    "roster": [
+     "aqua"
+    ],
+    "ts": 1750000000000
+   }
+  }
+ }
+]

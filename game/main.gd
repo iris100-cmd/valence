@@ -166,6 +166,11 @@ static func pose(sm: Sim, s: Dictionary) -> void:
 	sm.boss = null
 	for k in ["bolts", "beams", "zones", "waves", "warns", "drops", "ions"]:
 		sm.set(k, [])
+	sm.hold = null
+	sm.gacha = null
+	for n in sm.npcs:
+		n.ph = 1.3
+		n.near = false
 	for o in s.get("setup", []):
 		var f: Dictionary = o.duplicate()
 		var k: String = f.e
@@ -188,6 +193,26 @@ static func pose(sm: Sim, s: Dictionary) -> void:
 			"wave": sm.waves.append({"spd": 620.0, "dmg": 5.0, "hit": []}.merged(f, true))
 			"drop": sm.drops.append({"vx": 0.0, "vy": 0.0, "got": false}.merged(f, true))
 			"ion": sm.ions.append({"got": false}.merged(f, true))
+			"npc":
+				sm.Story.add_npc(sm, f)
+				sm.npcs[sm.npcs.size() - 1].ph = 1.3
+				sm.npcs[sm.npcs.size() - 1].merge(f, true)
+			"hold":
+				sm.hold = {"why": "", "bump": 0.0, "side": 1, "nag": 0.0, "armed": true, "baseY": null}.merged(f, true)
+			"gacha":
+				# the electrons' paths are written into the spec: each game rolls its own
+				var pl: Dictionary = sm.Gacha.pull_of_char(sm, f.charId) if f.has("charId") else sm.Gacha.pull_of_element(sm, f.sym)
+				sm.Gacha.start_gacha(sm, pl, null)
+				var g: Dictionary = sm.gacha
+				for i in g.es.size():
+					var e: Dictionary = g.es[i]
+					e.a0 = i * 0.7
+					e.r0 = 420.0 + (i * 53) % 280
+					e.delay = 0.1 + float(i) / g.shown * 0.9 + 0.025
+					e.spin = 2.6 * (1 if i % 2 else -1)
+				g.t = f.t
+				g.phase = f.phase
+				g.settled = int(f.get("settled", 0))
 
 
 func _physics_process(delta: float) -> void:
@@ -202,11 +227,12 @@ func _physics_process(delta: float) -> void:
 		Input.is_action_just_pressed("heavy") or (click_now and ctrl))
 	sim.aim = _aim()
 	_dev_keys()
+	var shown_t := sim.toast_t
 	sim.step(delta)
-	for t in sim.toasts:
-		hud.toast(t)
-	sim.toasts.clear()
+	if sim.toast_t > shown_t:
+		hud.toast(sim.toast_text)       # interim: the stage-4 HUD reads sim.toast_* itself
 	sim.sounds.clear()      # sound is stage 4
+	sim.hud_events.clear()
 
 
 func _process(delta: float) -> void:
@@ -281,7 +307,7 @@ func _fit() -> void:
 const HELP := [
 	"A D / arrows  move        SPACE W  jump (hold for height)        S + SPACE  drop through a grating",
 	"CLICK J Z  attack        RIGHT-CLICK K X  heavy (ctrl+click on a trackpad)        1-4  swap   TAB Q  next",
-	"[ ]  change who's in the party        B  become water / stop        T  next place   SHIFT+T  previous",
+	"[ ]  change who's in the party        B  bond        P  party        G  summon        T  next place   SHIFT+T  previous",
 	"R  radical   F  drifter   O  fight the Oxidizer   I  fight Brine   C  clear   = -  party level   V  invincible",
 	"E  use / read        N  map        Y  the memory (its story trigger is stage 4)        H  hide this",
 ]
@@ -306,11 +332,6 @@ func _dev_keys() -> void:
 		sim.active = 0
 		sim.sync_active()
 		sim.toast("party: " + " · ".join(four.map(func(id): return sim.CHARS[id].name)))
-	if Input.is_action_just_pressed("dev_water"):
-		if sim.player.form == "H":
-			sim.bond_free("water")
-		else:
-			sim.unbond()
 	# stage 2: something to fight
 	var p := sim.player
 	if Input.is_action_just_pressed("dev_radical") or Input.is_action_just_pressed("dev_drifter"):

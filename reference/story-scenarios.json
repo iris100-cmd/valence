@@ -1,0 +1,2767 @@
+[
+ {
+  "name": "playthrough",
+  "story": true,
+  "ops": [
+   {
+    "op": "storybot"
+   }
+  ]
+ },
+ {
+  "name": "every-beat-entered",
+  "story": true,
+  "ops": [
+   {
+    "op": "god"
+   },
+   {
+    "op": "skipTo",
+    "n": 0
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "snap",
+    "label": "beat 0"
+   },
+   {
+    "op": "skipTo",
+    "n": 1
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "snap",
+    "label": "beat 1"
+   },
+   {
+    "op": "skipTo",
+    "n": 2
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "snap",
+    "label": "beat 2"
+   },
+   {
+    "op": "skipTo",
+    "n": 3
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "snap",
+    "label": "beat 3"
+   },
+   {
+    "op": "skipTo",
+    "n": 4
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "snap",
+    "label": "beat 4"
+   },
+   {
+    "op": "skipTo",
+    "n": 5
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "snap",
+    "label": "beat 5"
+   },
+   {
+    "op": "skipTo",
+    "n": 6
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "snap",
+    "label": "beat 6"
+   },
+   {
+    "op": "skipTo",
+    "n": 7
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "snap",
+    "label": "beat 7"
+   },
+   {
+    "op": "skipTo",
+    "n": 8
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "snap",
+    "label": "beat 8"
+   },
+   {
+    "op": "skipTo",
+    "n": 9
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "snap",
+    "label": "beat 9"
+   },
+   {
+    "op": "skipTo",
+    "n": 10
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "snap",
+    "label": "beat 10"
+   },
+   {
+    "op": "skipTo",
+    "n": 11
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "snap",
+    "label": "beat 11"
+   },
+   {
+    "op": "skipTo",
+    "n": 12
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "snap",
+    "label": "beat 12"
+   },
+   {
+    "op": "skipTo",
+    "n": 13
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "snap",
+    "label": "beat 13"
+   },
+   {
+    "op": "skipTo",
+    "n": 14
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "snap",
+    "label": "beat 14"
+   },
+   {
+    "op": "skipTo",
+    "n": 15
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "snap",
+    "label": "beat 15"
+   },
+   {
+    "op": "skipTo",
+    "n": 16
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "snap",
+    "label": "beat 16"
+   },
+   {
+    "op": "skipTo",
+    "n": 17
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "snap",
+    "label": "beat 17"
+   },
+   {
+    "op": "skipTo",
+    "n": 18
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "snap",
+    "label": "beat 18"
+   },
+   {
+    "op": "skipTo",
+    "n": 19
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "snap",
+    "label": "beat 19"
+   },
+   {
+    "op": "skipTo",
+    "n": 20
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "snap",
+    "label": "beat 20"
+   },
+   {
+    "op": "skipTo",
+    "n": 21
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "snap",
+    "label": "beat 21"
+   },
+   {
+    "op": "skipTo",
+    "n": 22
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "snap",
+    "label": "beat 22"
+   },
+   {
+    "op": "skipTo",
+    "n": 23
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "snap",
+    "label": "beat 23"
+   },
+   {
+    "op": "skipTo",
+    "n": 24
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "snap",
+    "label": "beat 24"
+   },
+   {
+    "op": "skipTo",
+    "n": 25
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "snap",
+    "label": "beat 25"
+   },
+   {
+    "op": "skipTo",
+    "n": 26
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "snap",
+    "label": "beat 26"
+   },
+   {
+    "op": "skipTo",
+    "n": 27
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "snap",
+    "label": "beat 27"
+   },
+   {
+    "op": "skipTo",
+    "n": 28
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "snap",
+    "label": "beat 28"
+   },
+   {
+    "op": "skipTo",
+    "n": 29
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "snap",
+    "label": "beat 29"
+   },
+   {
+    "op": "skipTo",
+    "n": 30
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "snap",
+    "label": "beat 30"
+   },
+   {
+    "op": "skipTo",
+    "n": 31
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "snap",
+    "label": "beat 31"
+   },
+   {
+    "op": "skipTo",
+    "n": 32
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "snap",
+    "label": "beat 32"
+   },
+   {
+    "op": "skipTo",
+    "n": 33
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "snap",
+    "label": "beat 33"
+   },
+   {
+    "op": "skipTo",
+    "n": 34
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "snap",
+    "label": "beat 34"
+   },
+   {
+    "op": "skipTo",
+    "n": 35
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "snap",
+    "label": "beat 35"
+   },
+   {
+    "op": "skipTo",
+    "n": 36
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "snap",
+    "label": "beat 36"
+   },
+   {
+    "op": "skipTo",
+    "n": 37
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "snap",
+    "label": "beat 37"
+   },
+   {
+    "op": "skipTo",
+    "n": 38
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "snap",
+    "label": "beat 38"
+   },
+   {
+    "op": "skipTo",
+    "n": 39
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "snap",
+    "label": "beat 39"
+   },
+   {
+    "op": "skipTo",
+    "n": 40
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "snap",
+    "label": "beat 40"
+   },
+   {
+    "op": "skipTo",
+    "n": 41
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "snap",
+    "label": "beat 41"
+   },
+   {
+    "op": "skipTo",
+    "n": 42
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "snap",
+    "label": "beat 42"
+   },
+   {
+    "op": "skipTo",
+    "n": 43
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "snap",
+    "label": "beat 43"
+   }
+  ]
+ },
+ {
+  "name": "holds-the-ions",
+  "story": true,
+  "ops": [
+   {
+    "op": "god"
+   },
+   {
+    "op": "skipTo",
+    "n": 8
+   },
+   {
+    "op": "closeDlg"
+   },
+   {
+    "op": "warp",
+    "x": 3000,
+    "y": 400
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "closeDlg"
+   },
+   {
+    "op": "hold",
+    "action": "right"
+   },
+   {
+    "op": "tick",
+    "n": 240
+   },
+   {
+    "op": "release",
+    "action": "right"
+   },
+   {
+    "op": "snap",
+    "label": "beat 8: pushed east"
+   },
+   {
+    "op": "hold",
+    "action": "left"
+   },
+   {
+    "op": "tick",
+    "n": 300
+   },
+   {
+    "op": "release",
+    "action": "left"
+   },
+   {
+    "op": "snap",
+    "label": "beat 8: pushed west"
+   },
+   {
+    "op": "skipTo",
+    "n": 9
+   },
+   {
+    "op": "closeDlg"
+   },
+   {
+    "op": "warp",
+    "x": 3000,
+    "y": 400
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "closeDlg"
+   },
+   {
+    "op": "hold",
+    "action": "right"
+   },
+   {
+    "op": "tick",
+    "n": 240
+   },
+   {
+    "op": "release",
+    "action": "right"
+   },
+   {
+    "op": "snap",
+    "label": "beat 9: pushed east"
+   },
+   {
+    "op": "hold",
+    "action": "left"
+   },
+   {
+    "op": "tick",
+    "n": 300
+   },
+   {
+    "op": "release",
+    "action": "left"
+   },
+   {
+    "op": "snap",
+    "label": "beat 9: pushed west"
+   }
+  ]
+ },
+ {
+  "name": "holds-the-first-bond",
+  "story": true,
+  "ops": [
+   {
+    "op": "god"
+   },
+   {
+    "op": "skipTo",
+    "n": 13
+   },
+   {
+    "op": "closeDlg"
+   },
+   {
+    "op": "warp",
+    "x": 4300,
+    "y": 400
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "closeDlg"
+   },
+   {
+    "op": "hold",
+    "action": "right"
+   },
+   {
+    "op": "tick",
+    "n": 240
+   },
+   {
+    "op": "release",
+    "action": "right"
+   },
+   {
+    "op": "snap",
+    "label": "beat 13: pushed east"
+   },
+   {
+    "op": "hold",
+    "action": "left"
+   },
+   {
+    "op": "tick",
+    "n": 300
+   },
+   {
+    "op": "release",
+    "action": "left"
+   },
+   {
+    "op": "snap",
+    "label": "beat 13: pushed west"
+   },
+   {
+    "op": "skipTo",
+    "n": 14
+   },
+   {
+    "op": "closeDlg"
+   },
+   {
+    "op": "warp",
+    "x": 4300,
+    "y": 400
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "closeDlg"
+   },
+   {
+    "op": "hold",
+    "action": "right"
+   },
+   {
+    "op": "tick",
+    "n": 240
+   },
+   {
+    "op": "release",
+    "action": "right"
+   },
+   {
+    "op": "snap",
+    "label": "beat 14: pushed east"
+   },
+   {
+    "op": "hold",
+    "action": "left"
+   },
+   {
+    "op": "tick",
+    "n": 300
+   },
+   {
+    "op": "release",
+    "action": "left"
+   },
+   {
+    "op": "snap",
+    "label": "beat 14: pushed west"
+   }
+  ]
+ },
+ {
+  "name": "holds-the-cliff",
+  "story": true,
+  "ops": [
+   {
+    "op": "god"
+   },
+   {
+    "op": "skipTo",
+    "n": 22
+   },
+   {
+    "op": "closeDlg"
+   },
+   {
+    "op": "warp",
+    "x": 6800,
+    "y": 400
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "closeDlg"
+   },
+   {
+    "op": "hold",
+    "action": "right"
+   },
+   {
+    "op": "tick",
+    "n": 240
+   },
+   {
+    "op": "release",
+    "action": "right"
+   },
+   {
+    "op": "snap",
+    "label": "beat 22: pushed east"
+   },
+   {
+    "op": "hold",
+    "action": "left"
+   },
+   {
+    "op": "tick",
+    "n": 300
+   },
+   {
+    "op": "release",
+    "action": "left"
+   },
+   {
+    "op": "snap",
+    "label": "beat 22: pushed west"
+   }
+  ]
+ },
+ {
+  "name": "holds-the-town",
+  "story": true,
+  "ops": [
+   {
+    "op": "god"
+   },
+   {
+    "op": "skipTo",
+    "n": 25
+   },
+   {
+    "op": "closeDlg"
+   },
+   {
+    "op": "warp",
+    "x": 7900,
+    "y": 180
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "closeDlg"
+   },
+   {
+    "op": "hold",
+    "action": "right"
+   },
+   {
+    "op": "tick",
+    "n": 240
+   },
+   {
+    "op": "release",
+    "action": "right"
+   },
+   {
+    "op": "snap",
+    "label": "beat 25: pushed east"
+   },
+   {
+    "op": "hold",
+    "action": "left"
+   },
+   {
+    "op": "tick",
+    "n": 300
+   },
+   {
+    "op": "release",
+    "action": "left"
+   },
+   {
+    "op": "snap",
+    "label": "beat 25: pushed west"
+   }
+  ]
+ },
+ {
+  "name": "holds-and-a-respawn-behind-it",
+  "story": true,
+  "ops": [
+   {
+    "op": "god"
+   },
+   {
+    "op": "skipTo",
+    "n": 13
+   },
+   {
+    "op": "closeDlg"
+   },
+   {
+    "op": "warp",
+    "x": 3600,
+    "y": 400
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "snap",
+    "label": "behind the lesson, not yet armed"
+   },
+   {
+    "op": "hold",
+    "action": "right"
+   },
+   {
+    "op": "tick",
+    "n": 200
+   },
+   {
+    "op": "release",
+    "action": "right"
+   },
+   {
+    "op": "snap",
+    "label": "walked in"
+   },
+   {
+    "op": "hold",
+    "action": "left"
+   },
+   {
+    "op": "tick",
+    "n": 200
+   },
+   {
+    "op": "release",
+    "action": "left"
+   },
+   {
+    "op": "snap",
+    "label": "and it holds behind"
+   }
+  ]
+ },
+ {
+  "name": "talking-in-firstlight",
+  "story": true,
+  "ops": [
+   {
+    "op": "god"
+   },
+   {
+    "op": "skipTo",
+    "n": 25
+   },
+   {
+    "op": "warp",
+    "x": 7700,
+    "y": 180
+   },
+   {
+    "op": "tick",
+    "n": 60
+   },
+   {
+    "op": "snap",
+    "label": "arrived"
+   },
+   {
+    "op": "warp",
+    "x": 7720,
+    "y": 180
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "snap",
+    "label": "beside Bram"
+   },
+   {
+    "op": "press",
+    "action": "talk"
+   },
+   {
+    "op": "tick",
+    "n": 6
+   },
+   {
+    "op": "snap",
+    "label": "Bram talks"
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "tick",
+    "n": 10
+   },
+   {
+    "op": "snap",
+    "label": "done with Bram"
+   },
+   {
+    "op": "warp",
+    "x": 8040,
+    "y": 180
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "press",
+    "action": "talk"
+   },
+   {
+    "op": "tick",
+    "n": 6
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "tick",
+    "n": 10
+   },
+   {
+    "op": "snap",
+    "label": "done with Pip"
+   },
+   {
+    "op": "warp",
+    "x": 8360,
+    "y": 180
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "press",
+    "action": "talk"
+   },
+   {
+    "op": "tick",
+    "n": 6
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "tick",
+    "n": 10
+   },
+   {
+    "op": "snap",
+    "label": "done with Marl"
+   }
+  ]
+ },
+ {
+  "name": "fens-map",
+  "story": true,
+  "ops": [
+   {
+    "op": "god"
+   },
+   {
+    "op": "skipTo",
+    "n": 25
+   },
+   {
+    "op": "electrons",
+    "n": 40
+   },
+   {
+    "op": "warp",
+    "x": 8200,
+    "y": 180
+   },
+   {
+    "op": "tick",
+    "n": 40
+   },
+   {
+    "op": "press",
+    "action": "talk"
+   },
+   {
+    "op": "tick",
+    "n": 6
+   },
+   {
+    "op": "snap",
+    "label": "a hundred, please"
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "tick",
+    "n": 10
+   },
+   {
+    "op": "snap",
+    "label": "could not afford it"
+   },
+   {
+    "op": "giveE",
+    "n": 100
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "talk"
+   },
+   {
+    "op": "tick",
+    "n": 6
+   },
+   {
+    "op": "snap",
+    "label": "bought"
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "tick",
+    "n": 10
+   },
+   {
+    "op": "snap",
+    "label": "has the map"
+   },
+   {
+    "op": "press",
+    "action": "map"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "snap",
+    "label": "the map open"
+   },
+   {
+    "op": "press",
+    "action": "map"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "talk"
+   },
+   {
+    "op": "tick",
+    "n": 6
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "tick",
+    "n": 10
+   },
+   {
+    "op": "snap",
+    "label": "a second visit"
+   }
+  ]
+ },
+ {
+  "name": "kess",
+  "story": true,
+  "ops": [
+   {
+    "op": "god"
+   },
+   {
+    "op": "skipTo",
+    "n": 20
+   },
+   {
+    "op": "tick",
+    "n": 10
+   },
+   {
+    "op": "warp",
+    "x": 6270,
+    "y": 400
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "snap",
+    "label": "she starts talking"
+   },
+   {
+    "op": "closeDlg"
+   },
+   {
+    "op": "tick",
+    "n": 2
+   },
+   {
+    "op": "snap",
+    "label": "she is gone"
+   },
+   {
+    "op": "tick",
+    "n": 100
+   },
+   {
+    "op": "snap",
+    "label": "later"
+   }
+  ]
+ },
+ {
+  "name": "pulls-0.1",
+  "story": true,
+  "ops": [
+   {
+    "op": "god"
+   },
+   {
+    "op": "skipTo",
+    "n": 21
+   },
+   {
+    "op": "giveIons",
+    "n": 11
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "openSummon"
+   },
+   {
+    "op": "tick",
+    "n": 10
+   },
+   {
+    "op": "snap",
+    "label": "the summon screen"
+   },
+   {
+    "op": "pull",
+    "n": 1
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "snap",
+    "label": "the spiral"
+   },
+   {
+    "op": "tick",
+    "n": 150
+   },
+   {
+    "op": "snap",
+    "label": "revealed"
+   },
+   {
+    "op": "press",
+    "action": "light"
+   },
+   {
+    "op": "tick",
+    "n": 10
+   },
+   {
+    "op": "snap",
+    "label": "granted"
+   },
+   {
+    "op": "pull",
+    "n": 10
+   },
+   {
+    "op": "tick",
+    "n": 10
+   },
+   {
+    "op": "snap",
+    "label": "ten at once"
+   },
+   {
+    "op": "press",
+    "action": "summon"
+   },
+   {
+    "op": "tick",
+    "n": 6
+   },
+   {
+    "op": "snap",
+    "label": "closed"
+   }
+  ],
+  "random": 0.1
+ },
+ {
+  "name": "pulls-0.3",
+  "story": true,
+  "ops": [
+   {
+    "op": "god"
+   },
+   {
+    "op": "skipTo",
+    "n": 21
+   },
+   {
+    "op": "giveIons",
+    "n": 11
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "openSummon"
+   },
+   {
+    "op": "tick",
+    "n": 10
+   },
+   {
+    "op": "snap",
+    "label": "the summon screen"
+   },
+   {
+    "op": "pull",
+    "n": 1
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "snap",
+    "label": "the spiral"
+   },
+   {
+    "op": "tick",
+    "n": 150
+   },
+   {
+    "op": "snap",
+    "label": "revealed"
+   },
+   {
+    "op": "press",
+    "action": "light"
+   },
+   {
+    "op": "tick",
+    "n": 10
+   },
+   {
+    "op": "snap",
+    "label": "granted"
+   },
+   {
+    "op": "pull",
+    "n": 10
+   },
+   {
+    "op": "tick",
+    "n": 10
+   },
+   {
+    "op": "snap",
+    "label": "ten at once"
+   },
+   {
+    "op": "press",
+    "action": "summon"
+   },
+   {
+    "op": "tick",
+    "n": 6
+   },
+   {
+    "op": "snap",
+    "label": "closed"
+   }
+  ],
+  "random": 0.3
+ },
+ {
+  "name": "pulls-0.6",
+  "story": true,
+  "ops": [
+   {
+    "op": "god"
+   },
+   {
+    "op": "skipTo",
+    "n": 21
+   },
+   {
+    "op": "giveIons",
+    "n": 11
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "openSummon"
+   },
+   {
+    "op": "tick",
+    "n": 10
+   },
+   {
+    "op": "snap",
+    "label": "the summon screen"
+   },
+   {
+    "op": "pull",
+    "n": 1
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "snap",
+    "label": "the spiral"
+   },
+   {
+    "op": "tick",
+    "n": 150
+   },
+   {
+    "op": "snap",
+    "label": "revealed"
+   },
+   {
+    "op": "press",
+    "action": "light"
+   },
+   {
+    "op": "tick",
+    "n": 10
+   },
+   {
+    "op": "snap",
+    "label": "granted"
+   },
+   {
+    "op": "pull",
+    "n": 10
+   },
+   {
+    "op": "tick",
+    "n": 10
+   },
+   {
+    "op": "snap",
+    "label": "ten at once"
+   },
+   {
+    "op": "press",
+    "action": "summon"
+   },
+   {
+    "op": "tick",
+    "n": 6
+   },
+   {
+    "op": "snap",
+    "label": "closed"
+   }
+  ],
+  "random": 0.6
+ },
+ {
+  "name": "pulls-0.9",
+  "story": true,
+  "ops": [
+   {
+    "op": "god"
+   },
+   {
+    "op": "skipTo",
+    "n": 21
+   },
+   {
+    "op": "giveIons",
+    "n": 11
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "openSummon"
+   },
+   {
+    "op": "tick",
+    "n": 10
+   },
+   {
+    "op": "snap",
+    "label": "the summon screen"
+   },
+   {
+    "op": "pull",
+    "n": 1
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "snap",
+    "label": "the spiral"
+   },
+   {
+    "op": "tick",
+    "n": 150
+   },
+   {
+    "op": "snap",
+    "label": "revealed"
+   },
+   {
+    "op": "press",
+    "action": "light"
+   },
+   {
+    "op": "tick",
+    "n": 10
+   },
+   {
+    "op": "snap",
+    "label": "granted"
+   },
+   {
+    "op": "pull",
+    "n": 10
+   },
+   {
+    "op": "tick",
+    "n": 10
+   },
+   {
+    "op": "snap",
+    "label": "ten at once"
+   },
+   {
+    "op": "press",
+    "action": "summon"
+   },
+   {
+    "op": "tick",
+    "n": 6
+   },
+   {
+    "op": "snap",
+    "label": "closed"
+   }
+  ],
+  "random": 0.9
+ },
+ {
+  "name": "pulls-0.99",
+  "story": true,
+  "ops": [
+   {
+    "op": "god"
+   },
+   {
+    "op": "skipTo",
+    "n": 21
+   },
+   {
+    "op": "giveIons",
+    "n": 11
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "openSummon"
+   },
+   {
+    "op": "tick",
+    "n": 10
+   },
+   {
+    "op": "snap",
+    "label": "the summon screen"
+   },
+   {
+    "op": "pull",
+    "n": 1
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "snap",
+    "label": "the spiral"
+   },
+   {
+    "op": "tick",
+    "n": 150
+   },
+   {
+    "op": "snap",
+    "label": "revealed"
+   },
+   {
+    "op": "press",
+    "action": "light"
+   },
+   {
+    "op": "tick",
+    "n": 10
+   },
+   {
+    "op": "snap",
+    "label": "granted"
+   },
+   {
+    "op": "pull",
+    "n": 10
+   },
+   {
+    "op": "tick",
+    "n": 10
+   },
+   {
+    "op": "snap",
+    "label": "ten at once"
+   },
+   {
+    "op": "press",
+    "action": "summon"
+   },
+   {
+    "op": "tick",
+    "n": 6
+   },
+   {
+    "op": "snap",
+    "label": "closed"
+   }
+  ],
+  "random": 0.99
+ },
+ {
+  "name": "forced-pulls",
+  "story": true,
+  "ops": [
+   {
+    "op": "god"
+   },
+   {
+    "op": "skipTo",
+    "n": 9
+   },
+   {
+    "op": "closeDlg"
+   },
+   {
+    "op": "giveIons",
+    "n": 2
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "summon"
+   },
+   {
+    "op": "tick",
+    "n": 10
+   },
+   {
+    "op": "pull",
+    "n": 1
+   },
+   {
+    "op": "tick",
+    "n": 240
+   },
+   {
+    "op": "press",
+    "action": "light"
+   },
+   {
+    "op": "tick",
+    "n": 10
+   },
+   {
+    "op": "snap",
+    "label": "wick"
+   },
+   {
+    "op": "pull",
+    "n": 1
+   },
+   {
+    "op": "tick",
+    "n": 240
+   },
+   {
+    "op": "press",
+    "action": "light"
+   },
+   {
+    "op": "tick",
+    "n": 10
+   },
+   {
+    "op": "snap",
+    "label": "oxa, and water discovered"
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "snap",
+    "label": "the toast"
+   }
+  ]
+ },
+ {
+  "name": "bond-menu",
+  "story": true,
+  "ops": [
+   {
+    "op": "god"
+   },
+   {
+    "op": "skipTo",
+    "n": 21
+   },
+   {
+    "op": "unlock"
+   },
+   {
+    "op": "stockAdd",
+    "add": {
+     "H": 1,
+     "O": 1
+    }
+   },
+   {
+    "op": "electrons",
+    "n": 5
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "bond"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "snap",
+    "label": "open, too poor"
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "snap",
+    "label": "it will not"
+   },
+   {
+    "op": "bondNav",
+    "d": 1
+   },
+   {
+    "op": "bondNav",
+    "d": 1
+   },
+   {
+    "op": "tick",
+    "n": 2
+   },
+   {
+    "op": "snap",
+    "label": "browsed"
+   },
+   {
+    "op": "press",
+    "action": "right"
+   },
+   {
+    "op": "press",
+    "action": "left"
+   },
+   {
+    "op": "press",
+    "action": "left"
+   },
+   {
+    "op": "tick",
+    "n": 2
+   },
+   {
+    "op": "snap",
+    "label": "arrows"
+   },
+   {
+    "op": "press",
+    "action": "bond"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "giveE",
+    "n": 60
+   },
+   {
+    "op": "stockAdd",
+    "add": {
+     "C": 1,
+     "N": 1
+    }
+   },
+   {
+    "op": "press",
+    "action": "bond"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "snap",
+    "label": "reopened: jumps to one it can make"
+   },
+   {
+    "op": "press",
+    "action": "confirm"
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "snap",
+    "label": "bonded"
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "snap",
+    "label": "after"
+   }
+  ]
+ },
+ {
+  "name": "party-menu",
+  "story": true,
+  "ops": [
+   {
+    "op": "god"
+   },
+   {
+    "op": "addParty",
+    "ids": [
+     "wick",
+     "oxa",
+     "lume",
+     "kohl"
+    ]
+   },
+   {
+    "op": "skipTo",
+    "n": 18
+   },
+   {
+    "op": "closeDlg"
+   },
+   {
+    "op": "tick",
+    "n": 4
+   },
+   {
+    "op": "press",
+    "action": "party"
+   },
+   {
+    "op": "tick",
+    "n": 6
+   },
+   {
+    "op": "snap",
+    "label": "open"
+   },
+   {
+    "op": "partyMove",
+    "i": 0,
+    "d": 1
+   },
+   {
+    "op": "tick",
+    "n": 2
+   },
+   {
+    "op": "snap",
+    "label": "moved"
+   },
+   {
+    "op": "partyRemove",
+    "id": "oxa"
+   },
+   {
+    "op": "tick",
+    "n": 2
+   },
+   {
+    "op": "snap",
+    "label": "benched oxa"
+   },
+   {
+    "op": "partyToggle",
+    "id": "kohl"
+   },
+   {
+    "op": "tick",
+    "n": 2
+   },
+   {
+    "op": "snap",
+    "label": "kohl in"
+   },
+   {
+    "op": "partyToggle",
+    "id": "oxa"
+   },
+   {
+    "op": "tick",
+    "n": 2
+   },
+   {
+    "op": "snap",
+    "label": "full: oxa refused"
+   },
+   {
+    "op": "partyToggle",
+    "id": "wick"
+   },
+   {
+    "op": "tick",
+    "n": 2
+   },
+   {
+    "op": "snap",
+    "label": "wick out"
+   },
+   {
+    "op": "partyMove",
+    "i": 0,
+    "d": -1
+   },
+   {
+    "op": "tick",
+    "n": 2
+   },
+   {
+    "op": "snap",
+    "label": "a move off the end"
+   },
+   {
+    "op": "press",
+    "action": "party"
+   },
+   {
+    "op": "tick",
+    "n": 6
+   },
+   {
+    "op": "snap",
+    "label": "closed"
+   },
+   {
+    "op": "tick",
+    "n": 60
+   },
+   {
+    "op": "snap",
+    "label": "beat 19"
+   }
+  ]
+ },
+ {
+  "name": "save-and-load",
+  "story": true,
+  "ops": [
+   {
+    "op": "god"
+   },
+   {
+    "op": "skipTo",
+    "n": 26
+   },
+   {
+    "op": "tick",
+    "n": 60
+   },
+   {
+    "op": "closeDlg"
+   },
+   {
+    "op": "giveIons",
+    "n": 3
+   },
+   {
+    "op": "stockAdd",
+    "add": {
+     "Fe": 2,
+     "Na": 1
+    }
+   },
+   {
+    "op": "warp",
+    "x": 8300,
+    "y": 180
+   },
+   {
+    "op": "tick",
+    "n": 60
+   },
+   {
+    "op": "save",
+    "label": "saved"
+   },
+   {
+    "op": "snap",
+    "label": "before loading"
+   },
+   {
+    "op": "warp",
+    "x": 2000,
+    "y": 400
+   },
+   {
+    "op": "giveE",
+    "n": 77
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "load"
+   },
+   {
+    "op": "tick",
+    "n": 2
+   },
+   {
+    "op": "snap",
+    "label": "loaded"
+   },
+   {
+    "op": "tick",
+    "n": 90
+   },
+   {
+    "op": "snap",
+    "label": "a moment later"
+   },
+   {
+    "op": "save",
+    "label": "saved again"
+   }
+  ]
+ },
+ {
+  "name": "the-end",
+  "story": true,
+  "ops": [
+   {
+    "op": "god"
+   },
+   {
+    "op": "skipTo",
+    "n": 43
+   },
+   {
+    "op": "warp",
+    "x": 9600,
+    "y": -1106
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "snap",
+    "label": "nearly"
+   },
+   {
+    "op": "hold",
+    "action": "right"
+   },
+   {
+    "op": "tick",
+    "n": 40
+   },
+   {
+    "op": "release",
+    "action": "right"
+   },
+   {
+    "op": "snap",
+    "label": "out"
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "snap",
+    "label": "the end card"
+   },
+   {
+    "op": "save",
+    "label": "saved at the end"
+   }
+  ]
+ }
+]

@@ -10,8 +10,12 @@
      scenery.json   palettes and the decoration the backgrounds are drawn from
      tables.json    characters, classes, moves, statuses, elements, compounds,
                     plus every level-dependent number evaluated at levels 1-20
-     story.json     the 44 beats, every line of dialogue, and the world as it
-                    stands at the start of a new game and after the last beat
+     story.json     the 44 beats, every line of dialogue, the world as it
+                    stands at the start of a new game and after the last beat,
+                    and `content`: what ensureWorld() and the beats build the
+                    world out of (terminals by when they appear, deposits,
+                    the townsfolk, Kess, Brine), read from the game's own
+                    functions run on an empty world
 
    Functions inside the tables (a character's custom light(), say) come out as
    {"$fn": name}: the data says *that* a behaviour exists; the behaviour itself
@@ -29,7 +33,7 @@ const write = (name, obj) => {
 const CONSTANTS = ['W','H','WORLD_W','FLOOR_Y','CAVE_MOUTH','LEDGE_Y','WORKS_Y','WORKS_X0','WORKS_X1',
   'WORKS_MEZZ','WORKS_UP','WORKS_TOP','SUMMIT_Y','CATWALK_Y','UNDER_Y','SUMP_Y','TOWN_X0','TOWN_X1','TOWN_Y',
   'CAM_TOP','CAM_BOT','MAX_ENEMIES','SPD','ACC','FRI','GRAV','JUMP','MAX_LEVEL','MAX_PARTY','RESPAWN_SECS','CARRY_SECS','CUT_TOP',
-  'MAP_CELL','CHAR_SHARE','EDIT_KEY','SAVE_KEY'];
+  'MAP_CELL','CHAR_SHARE','EDIT_KEY','SAVE_KEY','MAP_COST'];
 const WORLD = ['solids','HAZARDS','breakables','GATE','WORKS_GATE','deposits','cutters','taps','coils','doors',
   'terminals','AREAS','BOSS_LVL'];
 const SCENERY = ['PAL','WPAL','ceilBands','stals','stalags','mounds','houses','pools','caps','pods','shafts',
@@ -150,6 +154,34 @@ function storyFromSource(src){
   await p.tick(60);
   const atEnd = await grab('runtime', RUNTIME);
 
+  /* What the world is furnished with, by the game's own functions: each one
+     run on an emptied world and read back. Terminals are grouped by when they
+     appear — always, once the works are open (beat 33), and the record floor
+     (beat 39) — because ensureWorld() adds them that way. */
+  const content = await p.ev(() => window.__REF.run(`(() => {
+    const keep = (o, drop) => { const q = {}; for (const k of Object.keys(o)) if (!drop.includes(k)) q[k] = o[k]; return q; };
+    const T = () => terminals.map(t => keep(t, ['ph', 'read']));
+    const saved = {beat, terminals: terminals.slice(), deposits: deposits.slice(), npcs: npcs.slice()};
+    terminals.length = 0; deposits.length = 0; beat = 0;
+    addWorldContent();
+    const always = T();
+    const D = deposits.map(d => keep(d, ['ph', 'flash', 'gone']));
+    terminals.length = 0; beat = 33;
+    addWorldContent();
+    const works = T().filter(t => !always.some(a => a.id === t.id));
+    terminals.length = 0;
+    addRecords();
+    const records = T();
+    const talked = new Set(talkedNpcs); talkedNpcs.clear();
+    npcs = []; addTownsfolk(); const townsfolk = npcs.map(n => keep(n, ['ph']));
+    npcs = []; addKess(); const kess = keep(npcs[0], ['ph']);
+    npcs = []; beat = 39; ensureWorld(); const brine = keep(npcs.find(n => n.id === 'brine'), ['ph']);
+    for (const k of talked) talkedNpcs.add(k);
+    beat = saved.beat; terminals.length = 0; terminals.push(...saved.terminals);
+    deposits.length = 0; deposits.push(...saved.deposits); npcs = saved.npcs;
+    return {terminals: {always, works, records}, deposits: D, townsfolk, kess, brine};
+  })()`));
+
   /* dialogue that lives in data rather than in say([...]) */
   const terminalsText = (atEnd.terminals || []).map(t => ({ id: t.id, kind: t.kind || null, lines: t.lines || null }));
   const npcTalk = (atEnd.npcs || []).map(n => ({ id: n.id, talk: n.talk || null }));
@@ -218,7 +250,7 @@ function storyFromSource(src){
   write('scenery.json', scenery);
   write('tables.json', { ...tables, levels });
   write('story.json', { beats: fromSrc.beats, says: fromSrc.says, terminals: terminalsText, npcTalk,
-                        world: { atStart, atEnd } });
+                        world: { atStart, atEnd }, content });
   write('manifest.json', { source: sourceInfo(), extracted: new Date().toISOString().slice(0, 10),
                            counts, missing, pageErrors: p.errors });
 

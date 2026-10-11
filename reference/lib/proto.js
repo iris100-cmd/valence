@@ -62,10 +62,31 @@ window.__REF = (() => {
        that counts as touching the floor came down to that last digit.
        game/dev/dev.gd steps the port with the same expression. */
     tick(n){
-      for (let i = 0; i < (n || 1); i++){ last = 0; step(1000 / 60); }
+      for (let i = 0; i < (n || 1); i++){
+        if (window.__CLOCK) window.__CLOCK.advance(1000 / 60);
+        last = 0; step(1000 / 60);
+      }
       return n;
     }
   };
+})();
+`;
+
+/* In lockstep, setTimeout runs on the game's clock: each tick moves it on
+   1/60s and fires whatever is due before the frame runs, exactly as the
+   port's Sim.later() does. On the wall clock, a 400ms toast after a pull
+   landed wherever the browser happened to be between two evaluate() calls. */
+const CLOCK = `
+window.__CLOCK = (() => {
+  let now = 0, seq = 0; const q = [];
+  window.setTimeout = (fn, ms) => { q.push({fn, due: now + (ms || 0), id: ++seq}); return seq; };
+  window.clearTimeout = id => { const i = q.findIndex(t => t.id === id); if (i >= 0) q.splice(i, 1); };
+  return { advance(ms){
+    now += ms;
+    const due = q.filter(t => t.due <= now + 1e-6);
+    for (const t of due) q.splice(q.indexOf(t), 1);
+    for (const t of due) t.fn();
+  } };
 })();
 `;
 
@@ -76,7 +97,8 @@ function patched(lockstep){
     if (n !== 1) throw new Error(`expected exactly one ${JSON.stringify(needle)} in valence.html, found ${n}`);
   }
   let out = src.replace(HOOK, INJECT + HOOK);
-  if (lockstep) out = out.replace(LOOP, '/* lockstep: the loop is driven by __REF.tick */\n})();');
+  if (lockstep) out = out.replace(LOOP, '/* lockstep: the loop is driven by __REF.tick */\n})();')
+                       .replace('<script>', '<script>' + CLOCK);
   return out;
 }
 
@@ -90,12 +112,12 @@ function sourceInfo(){
   };
 }
 
-async function open({ lockstep = true, seed = 1, constRandom = null } = {}){
+async function open({ lockstep = true, seed = 1, constRandom = null, viewport = { width: 1280, height: 760 } } = {}){
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'valence-ref-'));
   const file = path.join(dir, 'valence.html');
   fs.writeFileSync(file, patched(lockstep));
   const browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: 1280, height: 760 } });
+  const page = await browser.newPage({ viewport });
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   page.on('console', m => {

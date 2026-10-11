@@ -4256,5 +4256,980 @@
     "$set": []
    }
   }
+ },
+ "content": {
+  "terminals": {
+   "always": [
+    {
+     "y": -25,
+     "id": "m1",
+     "kind": "mark",
+     "x": 1770,
+     "lines": [
+      [
+       "narr",
+       "Something is scratched into the back wall, deep, by somebody who had time."
+      ],
+      [
+       "narr",
+       "A tally. Hundreds of strokes, in groups of five, going all the way along."
+      ],
+      [
+       "narr",
+       "And under the last group, in much smaller letters: STILL HERE."
+      ],
+      [
+       "wick",
+       "How long is that?"
+      ],
+      [
+       "oxa",
+       "Longer than any of us."
+      ]
+     ]
+    },
+    {
+     "y": 202,
+     "id": "m2",
+     "kind": "mark",
+     "x": 3690,
+     "lines": [
+      [
+       "narr",
+       "A crate, long since empty, and a list chalked on the lid."
+      ],
+      [
+       "narr",
+       "RATIONS · LAMP OIL · SPARE COIL · ONE (1) HYDROGEN, FOR CARRYING"
+      ],
+      [
+       "wick",
+       "For CARRYING?"
+      ],
+      [
+       "oxa",
+       "You are very light and you fit in a bag. Don't make it a whole thing."
+      ],
+      [
+       "wick",
+       "I am making it a whole thing."
+      ]
+     ]
+    },
+    {
+     "y": 330,
+     "id": "m3",
+     "kind": "mark",
+     "x": 6470,
+     "lines": [
+      [
+       "narr",
+       "Somebody sheltered in here, once, for long enough to write on the rock."
+      ],
+      [
+       "narr",
+       "WENT UP THE ROAD TO ASK THE WORKS WHY THE LIGHTS ARE GOING OUT."
+      ],
+      [
+       "narr",
+       "BACK BY DARK."
+      ],
+      [
+       "narr",
+       "Under it, in a different hand, much later: THEY DID NOT COME BACK BY DARK."
+      ]
+     ]
+    },
+    {
+     "y": 230,
+     "id": "m4",
+     "kind": "mark",
+     "x": 7420,
+     "lines": [
+      [
+       "narr",
+       "A flat stone, set upright, with three names on it and no dates."
+      ],
+      [
+       "lume",
+       "That's a marker. Somebody put that there for somebody."
+      ],
+      [
+       "lume",
+       "…the third name is a helium."
+      ],
+      [
+       "aqua",
+       "Did you know them?"
+      ],
+      [
+       "lume",
+       "No. But there are not very many of us, and I know all the ones there are."
+      ]
+     ]
+    },
+    {
+     "y": -90,
+     "id": "m8",
+     "kind": "mark",
+     "x": 3300,
+     "lines": [
+      [
+       "narr",
+       "The crack opens out into a pocket barely big enough to stand up in."
+      ],
+      [
+       "narr",
+       "Somebody has been here. There is a burnt-out lamp, and one line on the wall."
+      ],
+      [
+       "narr",
+       "I THOUGHT IT WENT SOMEWHERE."
+      ],
+      [
+       "wick",
+       "Well. It doesn't."
+      ],
+      [
+       "oxa",
+       "He knew that when he wrote it."
+      ]
+     ]
+    },
+    {
+     "y": -100,
+     "id": "m9",
+     "kind": "mark",
+     "x": 5180,
+     "lines": [
+      [
+       "narr",
+       "The flue tops out on a shelf with a view of the cavern roof and nothing else."
+      ],
+      [
+       "narr",
+       "Cut into the shelf, neatly, the way you cut something you have decided about:"
+      ],
+      [
+       "narr",
+       "THE WAY OUT IS NOT UP."
+      ],
+      [
+       "aqua",
+       "…that's not very encouraging."
+      ],
+      [
+       "oxa",
+       "It is if you were about to spend a week going up."
+      ]
+     ]
+    },
+    {
+     "y": -870,
+     "id": "h1",
+     "kind": "mark",
+     "x": 7300,
+     "lines": [
+      [
+       "narr",
+       "Stencilled on the gantry rail, where somebody walking it would see it:"
+      ],
+      [
+       "narr",
+       "CUTTERS LIVE. THEY ARE NOT A FAULT. THEY ARE THE BUILDING WORKING."
+      ],
+      [
+       "wick",
+       "That is not reassuring."
+      ],
+      [
+       "oxa",
+       "It is not meant to be reassuring. It is meant to be true."
+      ]
+     ]
+    },
+    {
+     "y": 900,
+     "id": "u1",
+     "kind": "mark",
+     "x": 6300,
+     "lines": [
+      [
+       "narr",
+       "The hole in the road drops into standing water that has not moved in a long time."
+      ],
+      [
+       "narr",
+       "There is a stripe on the wall, well above your head, in a different colour."
+      ],
+      [
+       "oxa",
+       "That is a water line."
+      ],
+      [
+       "oxa",
+       "It was full. All of this was full, and then it went somewhere."
+      ]
+     ]
+    },
+    {
+     "y": 770,
+     "id": "u2",
+     "kind": "mark",
+     "x": 5400,
+     "dead": true,
+     "lines": [
+      [
+       "narr",
+       "The stair climbs the whole height of the gallery and stops flat against the underside of the road."
+      ],
+      [
+       "narr",
+       "No hatch. No seam. Just rock, worn smooth in one patch about the size of two hands."
+      ],
+      [
+       "wick",
+       "They kept trying."
+      ],
+      [
+       "lume",
+       "They kept trying for a long time."
+      ]
+     ]
+    },
+    {
+     "y": 1120,
+     "id": "u3",
+     "kind": "mark",
+     "x": 4300,
+     "lines": [
+      [
+       "narr",
+       "A line of marks along the gallery wall, each one an arrow, every one of them pointing west."
+      ],
+      [
+       "narr",
+       "The last one has been gone over so many times it has cut through into the rock behind."
+      ],
+      [
+       "aqua",
+       "They all point the same way."
+      ],
+      [
+       "oxa",
+       "Then we go the same way."
+      ]
+     ]
+    },
+    {
+     "y": 1360,
+     "id": "u4",
+     "kind": "mark",
+     "x": 4020,
+     "dead": true,
+     "lines": [
+      [
+       "narr",
+       "Down in the pocket, under the water line, there is a shape pressed into the silt."
+      ],
+      [
+       "narr",
+       "Something sat here long enough to leave an outline, and then it got up."
+      ],
+      [
+       "narr",
+       "The outline is not the shape of anything you know."
+      ]
+     ]
+    }
+   ],
+   "works": [
+    {
+     "y": -1150,
+     "id": "m5",
+     "kind": "mark",
+     "x": 7090,
+     "lines": [
+      [
+       "log",
+       "MAINTENANCE — WEST GANTRY"
+      ],
+      [
+       "log",
+       "Whoever keeps leaving the crawl hatch open: the crawl hatch is not a shortcut. It is a crawl hatch."
+      ],
+      [
+       "log",
+       "Second notice."
+      ],
+      [
+       "log",
+       "Third notice. I have stopped closing it. Congratulations."
+      ]
+     ]
+    },
+    {
+     "y": -1150,
+     "id": "m6",
+     "kind": "mark",
+     "x": 7360,
+     "lines": [
+      [
+       "log",
+       "PERSONAL — DO NOT FILE"
+      ],
+      [
+       "log",
+       "They took the west line off the board today. Not repaired. Removed."
+      ],
+      [
+       "log",
+       "Nobody said anything at the briefing. We all looked at the board with one fewer line on it and then we went back to work."
+      ],
+      [
+       "log",
+       "I keep thinking about the four towns on the end of it."
+      ],
+      [
+       "oxa",
+       "…four."
+      ],
+      [
+       "lume",
+       "Firstlight is one of four?"
+      ],
+      [
+       "oxa",
+       "Firstlight is one of four that this building was keeping alive. Where are the other three."
+      ]
+     ]
+    },
+    {
+     "y": -1150,
+     "id": "m7",
+     "kind": "mark",
+     "x": 8940,
+     "dead": true,
+     "lines": [
+      [
+       "log",
+       "[ this plate is bent almost in half ]"
+      ],
+      [
+       "log",
+       "— she came in through the WEST LINE, she did not come in through a door —"
+      ],
+      [
+       "log",
+       "— it does not read as anything, the gauges do not know what to do with her —"
+      ],
+      [
+       "log",
+       "— she asked for the boy by name and I told her, I TOLD HER —"
+      ],
+      [
+       "narr",
+       "It ends there."
+      ]
+     ]
+    },
+    {
+     "y": -1640,
+     "id": "m10",
+     "x": 9180,
+     "lines": [
+      [
+       "log",
+       "SHIFT BOARD — TOP GALLERY"
+      ],
+      [
+       "log",
+       "WEST LINE — Saltmarch, Cinder Row, Two Bells, Firstlight."
+      ],
+      [
+       "log",
+       "Somebody has drawn a line through the first three names. Not crossed out. Drawn through, once, with a ruler."
+      ],
+      [
+       "lume",
+       "Firstlight is the one they did not get to."
+      ],
+      [
+       "oxa",
+       "Firstlight is the one they did not get to YET."
+      ]
+     ]
+    },
+    {
+     "y": -1640,
+     "id": "m11",
+     "kind": "mark",
+     "x": 8100,
+     "dead": true,
+     "lines": [
+      [
+       "narr",
+       "A stretch of this wall has been plated over from the inside, and clumsily."
+      ],
+      [
+       "narr",
+       "There are marks on the plate. On this side."
+      ],
+      [
+       "wick",
+       "…on this side."
+      ],
+      [
+       "aqua",
+       "Let's keep going."
+      ]
+     ]
+    },
+    {
+     "y": -1640,
+     "id": "m12",
+     "x": 6830,
+     "dead": true,
+     "lines": [
+      [
+       "log",
+       "WEST LINE — SHUTTER 1"
+      ],
+      [
+       "log",
+       "SEALED BY ORDER. DO NOT RAISE."
+      ],
+      [
+       "log",
+       "Under the stencil, scratched by hand: it is not out there any more. it came in."
+      ],
+      [
+       "narr",
+       "The shutter has no handle, no plate and no coil. It was not meant to be opened again."
+      ]
+     ]
+    }
+   ],
+   "records": [
+    {
+     "y": -1080,
+     "id": "r1",
+     "x": 8880,
+     "lines": [
+      [
+       "log",
+       "LOAD REPORT — WESTERN LINE"
+      ],
+      [
+       "log",
+       "Draw down 4%. Down 11%. Down 30%. Down—"
+      ],
+      [
+       "log",
+       "Line staff report the current is not going anywhere. It is not being used. It is not leaking. It is stopping."
+      ],
+      [
+       "log",
+       "Recommend we stop calling this a fault."
+      ]
+     ]
+    },
+    {
+     "y": -1080,
+     "id": "r2",
+     "x": 9040,
+     "lines": [
+      [
+       "log",
+       "BEHAVIOUR NOTE"
+      ],
+      [
+       "log",
+       "Second incident this month. Group one crew, handling a wet line. No procedural error. They simply could not stop themselves."
+      ],
+      [
+       "log",
+       "Not one of them could explain it afterwards. All of them used the same phrase: it felt more like ME than usual."
+      ],
+      [
+       "oxa",
+       "That is the same thing she said."
+      ]
+     ]
+    },
+    {
+     "y": -1080,
+     "id": "r3",
+     "x": 9200,
+     "dead": true,
+     "lines": [
+      [
+       "log",
+       "ORIGIN TRACE — [ D A M A G E D ]"
+      ],
+      [
+       "log",
+       "…spreads outward. Every reading points back the same way."
+      ],
+      [
+       "log",
+       "ORIGIN — SITE THREE, SALTMARCH ███████████"
+      ],
+      [
+       "log",
+       "…recommend the site be seal███████████████"
+      ],
+      [
+       "narr",
+       "The rest is scratched off the plate. Not corroded. Scratched, by somebody in a hurry."
+      ]
+     ]
+    },
+    {
+     "y": -1080,
+     "id": "r4",
+     "x": 9380,
+     "dead": true,
+     "lines": [
+      [
+       "log",
+       "PROJECT AQUA — STATUS UNKNOWN"
+      ],
+      [
+       "log",
+       "███████████████████████████"
+      ],
+      [
+       "log",
+       "█████████ do not ██████████"
+      ],
+      [
+       "log",
+       "███████████████████████████"
+      ],
+      [
+       "narr",
+       "Every line under the first has been taken off the plate with something sharp."
+      ],
+      [
+       "narr",
+       "The heading survived because it is stamped, not written."
+      ]
+     ]
+    }
+   ]
+  },
+  "deposits": [
+   {
+    "w": 34,
+    "h": 34,
+    "hp": 3,
+    "maxhp": 3,
+    "yield": 6,
+    "x": 1180,
+    "y": 426
+   },
+   {
+    "w": 34,
+    "h": 34,
+    "hp": 3,
+    "maxhp": 3,
+    "yield": 6,
+    "x": 2540,
+    "y": 426
+   },
+   {
+    "w": 34,
+    "h": 34,
+    "hp": 4,
+    "maxhp": 4,
+    "yield": 10,
+    "x": 1780,
+    "y": -59
+   },
+   {
+    "w": 34,
+    "h": 34,
+    "hp": 4,
+    "maxhp": 4,
+    "yield": 10,
+    "x": 1880,
+    "y": -59
+   },
+   {
+    "w": 34,
+    "h": 34,
+    "hp": 3,
+    "maxhp": 3,
+    "yield": 8,
+    "x": 1970,
+    "y": -59
+   },
+   {
+    "w": 34,
+    "h": 34,
+    "hp": 4,
+    "maxhp": 4,
+    "yield": 10,
+    "x": 3480,
+    "y": 168
+   },
+   {
+    "w": 34,
+    "h": 34,
+    "hp": 4,
+    "maxhp": 4,
+    "yield": 10,
+    "x": 3600,
+    "y": 168
+   },
+   {
+    "w": 34,
+    "h": 34,
+    "hp": 3,
+    "maxhp": 3,
+    "yield": 6,
+    "x": 4380,
+    "y": 426
+   },
+   {
+    "w": 34,
+    "h": 34,
+    "hp": 4,
+    "maxhp": 4,
+    "yield": 9,
+    "x": 6400,
+    "y": 296
+   },
+   {
+    "w": 34,
+    "h": 34,
+    "hp": 4,
+    "maxhp": 4,
+    "yield": 9,
+    "x": 6490,
+    "y": 296
+   },
+   {
+    "w": 34,
+    "h": 34,
+    "hp": 3,
+    "maxhp": 3,
+    "yield": 7,
+    "x": 7480,
+    "y": 196
+   },
+   {
+    "w": 34,
+    "h": 34,
+    "hp": 4,
+    "maxhp": 4,
+    "yield": 12,
+    "x": 9370,
+    "y": -142
+   },
+   {
+    "w": 34,
+    "h": 34,
+    "hp": 4,
+    "maxhp": 4,
+    "yield": 11,
+    "x": 7020,
+    "y": -1184
+   },
+   {
+    "w": 34,
+    "h": 34,
+    "hp": 4,
+    "maxhp": 4,
+    "yield": 11,
+    "x": 7320,
+    "y": -1184
+   },
+   {
+    "w": 34,
+    "h": 34,
+    "hp": 4,
+    "maxhp": 4,
+    "yield": 11,
+    "x": 8920,
+    "y": -1184
+   },
+   {
+    "w": 34,
+    "h": 34,
+    "hp": 4,
+    "maxhp": 4,
+    "yield": 11,
+    "x": 3220,
+    "y": -124
+   },
+   {
+    "w": 34,
+    "h": 34,
+    "hp": 4,
+    "maxhp": 4,
+    "yield": 11,
+    "x": 3340,
+    "y": -124
+   },
+   {
+    "w": 34,
+    "h": 34,
+    "hp": 5,
+    "maxhp": 5,
+    "yield": 13,
+    "x": 5080,
+    "y": -134
+   },
+   {
+    "w": 34,
+    "h": 34,
+    "hp": 5,
+    "maxhp": 5,
+    "yield": 13,
+    "x": 5200,
+    "y": -134
+   },
+   {
+    "w": 34,
+    "h": 34,
+    "hp": 3,
+    "maxhp": 3,
+    "yield": 8,
+    "x": 6280,
+    "y": 866
+   },
+   {
+    "w": 34,
+    "h": 34,
+    "hp": 4,
+    "maxhp": 4,
+    "yield": 10,
+    "x": 4820,
+    "y": 966
+   },
+   {
+    "w": 34,
+    "h": 34,
+    "hp": 4,
+    "maxhp": 4,
+    "yield": 10,
+    "x": 4500,
+    "y": 866
+   },
+   {
+    "w": 34,
+    "h": 34,
+    "hp": 5,
+    "maxhp": 5,
+    "yield": 14,
+    "x": 5360,
+    "y": 736
+   },
+   {
+    "w": 34,
+    "h": 34,
+    "hp": 5,
+    "maxhp": 5,
+    "yield": 14,
+    "x": 5440,
+    "y": 736
+   },
+   {
+    "w": 34,
+    "h": 34,
+    "hp": 6,
+    "maxhp": 6,
+    "yield": 18,
+    "x": 4090,
+    "y": 1326
+   },
+   {
+    "w": 34,
+    "h": 34,
+    "hp": 4,
+    "maxhp": 4,
+    "yield": 11,
+    "x": 6950,
+    "y": -1674
+   },
+   {
+    "w": 34,
+    "h": 34,
+    "hp": 4,
+    "maxhp": 4,
+    "yield": 11,
+    "x": 7450,
+    "y": -1674
+   },
+   {
+    "w": 34,
+    "h": 34,
+    "hp": 4,
+    "maxhp": 4,
+    "yield": 12,
+    "x": 7900,
+    "y": -1674
+   },
+   {
+    "w": 34,
+    "h": 34,
+    "hp": 5,
+    "maxhp": 5,
+    "yield": 14,
+    "x": 8450,
+    "y": -1674
+   },
+   {
+    "w": 34,
+    "h": 34,
+    "hp": 5,
+    "maxhp": 5,
+    "yield": 14,
+    "x": 8950,
+    "y": -1674
+   },
+   {
+    "w": 34,
+    "h": 34,
+    "hp": 5,
+    "maxhp": 5,
+    "yield": 14,
+    "x": 9280,
+    "y": -1674
+   }
+  ],
+  "townsfolk": [
+   {
+    "x": 7760,
+    "y": 208,
+    "r": 14,
+    "decay": 0,
+    "gone": 0,
+    "id": "bram",
+    "sym": "H",
+    "color": "#8fe7ff",
+    "rim": "#3c7b96",
+    "talk": [
+     [
+      "bram",
+      "Wick. Two days."
+     ],
+     [
+      "wick",
+      "I KNOW. I was fetched! An actual summons! Do you know how rare that is?"
+     ],
+     [
+      "bram",
+      "I know that somebody's washing is still in a tree."
+     ],
+     [
+      "bram",
+      "…and I know you came up the cliff face, which nobody does. Who's your friend?"
+     ],
+     [
+      "aqua",
+      "Aqua. I came out of the cave under the shelf."
+     ],
+     [
+      "bram",
+      "Nothing comes out of that cave, son. Nothing ever has."
+     ]
+    ]
+   },
+   {
+    "x": 8080,
+    "y": 212,
+    "r": 11,
+    "decay": 0,
+    "gone": 0,
+    "id": "pip",
+    "sym": "He",
+    "color": "#c9a9ff",
+    "rim": "#6f4bb8",
+    "talk": [
+     [
+      "pip",
+      "WICK! Everyone said you got taken!"
+     ],
+     [
+      "wick",
+      "I DID get taken. By him. On purpose. It was great."
+     ],
+     [
+      "pip",
+      "Can he take me?"
+     ],
+     [
+      "lume",
+      "No."
+     ],
+     [
+      "pip",
+      "…can he take me later?"
+     ]
+    ]
+   },
+   {
+    "x": 8240,
+    "y": 210,
+    "r": 13,
+    "decay": 0,
+    "gone": 0,
+    "id": "fen",
+    "sym": "He",
+    "color": "#ffd88f",
+    "rim": "#8a6a42",
+    "shop": "map"
+   },
+   {
+    "x": 8400,
+    "y": 208,
+    "r": 14,
+    "decay": 0,
+    "gone": 0,
+    "id": "marl",
+    "sym": "H",
+    "color": "#9fd8ee",
+    "rim": "#3c7b96",
+    "talk": [
+     [
+      "marl",
+      "You want to hold on to your H&#8314;, whatever else you do."
+     ],
+     [
+      "marl",
+      "Everyone round here spends theirs the day they find it. Then they wonder why nothing ever changes."
+     ],
+     [
+      "marl",
+      "Every one of those ions is somebody you haven't met yet."
+     ]
+    ]
+   }
+  ],
+  "kess": {
+   "x": 6330,
+   "y": 440,
+   "r": 17,
+   "decay": 1,
+   "gone": 0,
+   "id": "kess",
+   "sym": "K",
+   "color": "#e5b8ff",
+   "rim": "#6b4a8a"
+  },
+  "brine": {
+   "x": 8520,
+   "y": -1100,
+   "r": 16,
+   "decay": 0.5,
+   "gone": 0,
+   "id": "brine",
+   "sym": "Cl",
+   "color": "#b9e36b",
+   "rim": "#5d7a20"
+  }
  }
 }

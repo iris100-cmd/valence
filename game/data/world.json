@@ -35,7 +35,8 @@
   "MAP_CELL": 160,
   "CHAR_SHARE": 0.3,
   "EDIT_KEY": "valence.usermap.v1",
-  "SAVE_KEY": "valence.saves.v1"
+  "SAVE_KEY": "valence.saves.v1",
+  "MAP_COST": 100
  },
  "solids": [
   {

@@ -43,6 +43,13 @@ const SPOTS = [
   { name: 'map-open', x: 6300, y: -1106, who: 'aqua', camY: -1300, map: true },
   { name: 'memory', x: 4600, y: 434, who: 'aqua', camY: 0, memory: { t: 1.2, alarm: .3 } },
   { name: 'memory-her', x: 4600, y: 434, who: 'aqua', camY: 0, memory: { t: 2.6, alarm: .3 } },
+  /* stage 4: people, a lesson's edge, a pull */
+  { name: 'kess', x: 6230, y: 434, who: 'aqua', camY: 0, setup: [{e: 'npc', id: 'kess', x: 6330, y: 440, r: 17, decay: 1,
+      sym: 'K', color: '#e5b8ff', rim: '#6b4a8a'}] },
+  { name: 'firstlight-folk', x: 7740, y: 202, who: 'wick', camY: -100 },
+  { name: 'hold-edge', x: 3380, y: 434, who: 'aqua', camY: 0, setup: [{e: 'hold', x0: 2450, x1: 3420, bump: 1, side: 1, baseY: 460}] },
+  { name: 'pull-spiral', x: 180, y: 434, who: 'aqua', camY: 0, setup: [{e: 'gacha', charId: 'oxa', t: 0.9, phase: 'spiral', settled: 3}] },
+  { name: 'pull-reveal', x: 180, y: 434, who: 'aqua', camY: 0, setup: [{e: 'gacha', sym: 'Au', t: 0.6, phase: 'reveal'}] },
   /* fights: the same things, built field for field on both sides */
   { name: 'fight-cave', x: 4560, y: 434, who: 'wick', camY: 0, setup: [
       { e: 'radical', x: 4700, y: 436, phase: .7, flash: 0, face: -1, st: { burn: 2.2 } },
@@ -73,12 +80,14 @@ const POSE = s => `(() => {
   player.iframe = 0; player.swapFx = 0; player.climbing = 0; player.grounded = true;
   player.dead = 0; player.flare = null; player.charge = 0; player.dash = null; player.carry = 0;
   parts = []; cam = 0; camY = s.camY; time = s.time - ${DT}; shake = 0; shakeT = 0;
-  /* nothing alive or in flight but what the spot builds; NPCs aren't ported
-     yet (stage 4). The machinery — nodes, deposits, cutters, terminals — is
-     the sandbox's own on both sides. */
-  enemies = []; boss = null; drops = []; ions = []; npcs = []; waves = [];
+  /* nothing alive or in flight but what the spot builds. The machinery —
+     nodes, deposits, cutters, terminals — and the people are the sandbox's
+     own on both sides; a person's phase is pinned, since each game rolled
+     its own. */
+  enemies = []; boss = null; drops = []; ions = []; waves = [];
   warns.length = 0; zones.length = 0; beams.length = 0; bolts.length = 0;
   hold = null; gacha = null; nearThing = null;
+  for (const n of npcs){ n.ph = 1.3; n.near = false; }
   mapOpen = !!s.map; memory = s.memory ? Object.assign({}, s.memory) : null;
   for (const o of (s.setup || [])){
     const { e: k, ...f } = o;
@@ -95,6 +104,15 @@ const POSE = s => `(() => {
     else if (k === 'wave') waves.push(Object.assign({spd: 620, dmg: 5, hit: new Set()}, f));
     else if (k === 'drop') drops.push(Object.assign({vx: 0, vy: 0, got: false}, f));
     else if (k === 'ion') ions.push(Object.assign({got: false}, f));
+    else if (k === 'npc'){ addNpc(f); const n = npcs[npcs.length - 1]; n.ph = 1.3; Object.assign(n, f); }
+    else if (k === 'hold'){ hold = Object.assign({why: '', bump: 0, side: 1, nag: 0, armed: true, baseY: null}, f); }
+    else if (k === 'gacha'){
+      /* the electrons' paths are written into the spec: each game rolls its own */
+      startGacha(f.charId ? pullOfChar(f.charId) : pullOfElement(f.sym), null);
+      gacha.es.forEach((e, i) => { e.a0 = i * .7; e.r0 = 420 + (i * 53) % 280; e.delay = .1 + i / gacha.shown * .9 + .025;
+                                   e.spin = 2.6 * (i % 2 ? 1 : -1); });
+      Object.assign(gacha, {t: f.t, phase: f.phase, settled: f.settled || 0});
+    }
   }
   return true;
 })()`;

@@ -1,0 +1,214 @@
+{
+ "spawns": [
+  {
+   "x": 1700,
+   "y": 300,
+   "area": "THE SILENT CAVE",
+   "lvl": 1
+  },
+  {
+   "x": 1850,
+   "y": 300,
+   "area": "THE SILENT CAVE",
+   "lvl": 1
+  },
+  {
+   "x": 2050,
+   "y": 250,
+   "area": "THE SILENT CAVE",
+   "lvl": 2
+  },
+  {
+   "x": 2320,
+   "y": 200,
+   "area": "THE SILENT CAVE",
+   "lvl": 2
+  },
+  {
+   "x": 2760,
+   "y": 280,
+   "area": "THE SILENT CAVE",
+   "lvl": 3
+  },
+  {
+   "x": 2900,
+   "y": 280,
+   "area": "THE SILENT CAVE",
+   "lvl": 3
+  },
+  {
+   "x": 3040,
+   "y": 280,
+   "area": "THE SILENT CAVE",
+   "lvl": 3
+  },
+  {
+   "x": 2860,
+   "y": 200,
+   "area": "THE SILENT CAVE",
+   "lvl": 3
+  },
+  {
+   "x": 3560,
+   "y": 280,
+   "area": "THE SILENT CAVE",
+   "lvl": 3
+  },
+  {
+   "x": 3700,
+   "y": 280,
+   "area": "THE SILENT CAVE",
+   "lvl": 3
+  },
+  {
+   "x": 3840,
+   "y": 280,
+   "area": "THE SILENT CAVE",
+   "lvl": 3
+  },
+  {
+   "x": 3660,
+   "y": 210,
+   "area": "THE SILENT CAVE",
+   "lvl": 3
+  },
+  {
+   "x": 4260,
+   "y": 280,
+   "area": "THE SILENT CAVE",
+   "lvl": 4
+  },
+  {
+   "x": 4420,
+   "y": 280,
+   "area": "THE SILENT CAVE",
+   "lvl": 4
+  },
+  {
+   "x": 4560,
+   "y": 280,
+   "area": "THE SILENT CAVE",
+   "lvl": 4
+  },
+  {
+   "x": 4380,
+   "y": 210,
+   "area": "THE SILENT CAVE",
+   "lvl": 4
+  },
+  {
+   "x": 4300,
+   "y": 260,
+   "area": "THE SILENT CAVE",
+   "lvl": 4
+  },
+  {
+   "x": 4460,
+   "y": 260,
+   "area": "THE SILENT CAVE",
+   "lvl": 4
+  },
+  {
+   "x": 6620,
+   "y": 280,
+   "area": "THE OPEN ROAD",
+   "lvl": 4
+  },
+  {
+   "x": 6900,
+   "y": 280,
+   "area": "THE OPEN ROAD",
+   "lvl": 4
+  },
+  {
+   "x": 6760,
+   "y": 240,
+   "area": "THE OPEN ROAD",
+   "lvl": 4
+  },
+  {
+   "x": 7320,
+   "y": 100,
+   "area": "THE HIGH SHELF",
+   "lvl": 5
+  },
+  {
+   "x": 7420,
+   "y": 150,
+   "area": "THE HIGH SHELF",
+   "lvl": 5
+  },
+  {
+   "x": 9080,
+   "y": 100,
+   "area": "THE SPINE",
+   "lvl": 5
+  },
+  {
+   "x": 9080,
+   "y": -180,
+   "area": "THE SPINE",
+   "lvl": 5
+  },
+  {
+   "x": 9260,
+   "y": 180,
+   "area": "THE SPINE",
+   "lvl": 5
+  },
+  {
+   "x": 6180,
+   "y": 820,
+   "area": "THE SUMP",
+   "lvl": 6
+  },
+  {
+   "x": 5900,
+   "y": 760,
+   "area": "THE SUMP",
+   "lvl": 6
+  },
+  {
+   "x": 4700,
+   "y": 1040,
+   "area": "THE UNDERSIDE",
+   "lvl": 6
+  },
+  {
+   "x": 4400,
+   "y": 1040,
+   "area": "THE UNDERSIDE",
+   "lvl": 6
+  },
+  {
+   "x": 4900,
+   "y": 900,
+   "area": "THE UNDERSIDE",
+   "lvl": 6
+  },
+  {
+   "x": 3980,
+   "y": 1280,
+   "area": "THE UNDERSIDE",
+   "lvl": 6
+  },
+  {
+   "x": 8500,
+   "y": -1180,
+   "area": "THE SINK",
+   "lvl": 6
+  },
+  {
+   "x": 7000,
+   "y": -896,
+   "area": "THE HIGH ROAD",
+   "lvl": 7
+  },
+  {
+   "x": 7000,
+   "y": -1666,
+   "area": "THE TOP GALLERY",
+   "lvl": 7
+  }
+ ]
+}

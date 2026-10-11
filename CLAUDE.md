@@ -57,6 +57,12 @@ When you change combat, geometry or balance, **write the script that would catch
 
 **Drawing is the prototype's code, through a canvas stand-in.** `render/canvas2d.gd` implements the slice of CanvasRenderingContext2D the prototype uses; `render/paint/*.gd` are line-for-line ports of its draw functions, each starting by unpacking `v.c`, `v.cam`, `v.cam_y`, `v.time` … so the body reads like the original. Same camera rule: world-layer functions subtract `cam` and never `camY`. Keep `seeded()` call order exactly as the original — every tuft and crack depends on it.
 
+**Combat is held to the prototype by scenario.** `reference/combat-scenarios.json` lists fights as data; `reference/combat.js` plays them on the prototype and `game/tests/test_combat.gd` on the port, both stepping 1/60s with every random roll **pinned** (`Sim.const_random` / `constRandom`), so roll order can't matter. Add a scenario before changing combat; `SCENARIO=<name> ONLY=combat npm test` runs one. A mismatch names the first field that differs.
+
+**Gameplay randomness and paint randomness are separate in the port** — `s.rand()/rndg()/pick()` for anything that decides something, `s.rnd()/fxr()` for particles — so adding a particle can't change a fight. The prototype used one Math.random for both.
+
+**Entities are Dictionaries with the prototype's keys** (`e.hp`, `e.st`, `b.vx`). A key the prototype might read before setting is read with `.get(key, default)`, the default matching JavaScript's `undefined` at that spot. A JS `Set` of entities is an Array checked by identity (`Combat.set_has`) — Dictionaries compare by content. Never let a callback stored on an entity capture the Sim: hand it in when calling (a zone holding a lambda holding the Sim leaked).
+
 **Wider screens see more world to the sides**, at the same 540 height, up to 20:9 (1200 wide) — `main.gd` `view_size_for`. Draw with `v.W` / `v.H`, never 960 / 540, except where the prototype itself wrote 540.
 
 **Looks are measured too.** `npm run shots` poses both games identically at 15 places and compares the frames (limits: mean ≤ 1.2/255, ≤ 0.4% of pixels off). Images land in `build/shots/` — look at the `.compare.png` files, but trust the numbers. `godot --path game -- --bench` prints per-layer drawing cost.

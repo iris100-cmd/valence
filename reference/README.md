@@ -3,7 +3,7 @@
 What the Godot port is measured against. Everything here is **generated from the frozen prototype** (`prototype/valence.html`, Version 35) — never edited by hand.
 
 ```bash
-npm run reference        # extract.js (2s) then golden.js (~1 min)
+npm run reference        # extract.js (2s), golden.js (~1 min), combat.js (~4 min)
 ```
 
 | | |
@@ -15,6 +15,9 @@ npm run reference        # extract.js (2s) then golden.js (~1 min)
 | `story.json` | the 44 beats, every line of dialogue (with the source line it came from), terminal text, NPC talk, and the world at the start of a new game and after the last beat |
 | `golden.json` | **measured behaviour**: jump heights, airtime, run speed, stopping, Wick's best double jump, water — per character, in lockstep |
 | `runs/` | raw output of the prototype's real-time benches (DPS, XP walk, cutters, classes, balance, fight) |
+| `combat-scenarios.json` | 63 fights written as data — become Wick, spawn a dummy, swing, snapshot — played identically by `combat.js` here and `game/tests/test_combat.gd` in the port |
+| `combat.json` | what the prototype did in each, with every random roll pinned (see `combat.js` for why) |
+| `levels.json` | the area and level at each of the 35 points the story spawns an enemy |
 
 ## How it's read out
 
@@ -36,3 +39,12 @@ npm run reference        # extract.js (2s) then golden.js (~1 min)
 - **`balance.js` is stale.** It crashes reading `foeStats`, whose shape changed when area levels arrived in Version 34, and it reads Vesper as 0 DPS because it never aims her mouse-aimed attack. Not part of any suite; `levels.js` and `dps.js` cover the same ground now. Its output is kept as-is.
 - **`cutters.js` failed once, then passed 12/12 alone.** The first run overlapped other work on the machine; one of three walks up the top-gallery stair ended back at a stale safe spot. `runs/cutters.txt` is the clean rerun. Related, from reading the code: falling out of the bottom of the world returns you to your last safe spot however far away it is (the spike return refuses past 520px). A scan of the geometry found no bottomless column inside the world, so it can't happen in normal play — but the port should keep the 520px rule for both.
 - **The fight bot is a measuring tool, not a good player** — it loses to the Oxidizer at levels 5 and 12. Two things for stage 2: Aqua beat Brine taking **zero** blows (the handoff's "Brine is undertested"), and **Oxa did no damage to Brine at all in 100 seconds** — either the bot can't aim her, or something about oxygen against Brine.
+
+## Findings from measuring combat (`combat.js`)
+
+- **A gameplay write hides in the HUD code.** `syncHud()` copies the active character's health into the party's pool every frame, after drawing. The port does it in the simulation tick.
+- **`ensureWorld()` runs once a second** as a safety net, and puts every node and deposit back. In a bench that means a fighter healing on a node mid-fight; `combat.js` switches it off, along with the story's beats (the sandbox sits at beat 41, and a bot dodging onto the Record Floor started a conversation that froze the fight for 32 seconds).
+- **Electron drops ignore the ground.** They fall until they reach the road's height (y 454) wherever they were dropped: an Underside kill's electrons jump up to the road; an Ionworks kill's fall through the floor — Brine's 24 included. Verified by script, not just read. Kept in the port for parity, pending a decision.
+- **Brine's outer shell gap** is aimed with the camera counted twice, so it doesn't face the player. Kept, pending a decision.
+- **`fight.js` didn't wait out a death between fights**, so the next fighter respawned 1,900px from the arena. That was the whole of "Oxa does no damage to Brine". Fixed in the test.
+

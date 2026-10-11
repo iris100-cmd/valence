@@ -7,11 +7,7 @@ extends "res://tests/lib/case.gd"
 const Sim := preload("res://core/sim/sim.gd")
 const Canvas2D := preload("res://render/canvas2d.gd")
 const View := preload("res://render/view.gd")
-const Backdrop := preload("res://render/paint/backdrop.gd")
-const Town := preload("res://render/paint/town.gd")
-const Works := preload("res://render/paint/works.gd")
-const Ground := preload("res://render/paint/ground.gd")
-const Actors := preload("res://render/paint/actors.gd")
+const Frame := preload("res://render/frame.gd")
 
 ## a spread of places: the cave start, the vent, the boss cave, the road, the
 ## cliff and the seam, Firstlight, the Spine, the works floor, the top
@@ -26,18 +22,7 @@ func paint_frame(sim: Sim, node: Node2D) -> void:
 	var c := Canvas2D.new(node)
 	var v := View.new(c, sim)
 	v.frame()
-	c.save()
-	Backdrop.draw_background(v)
-	c.translate(0, -v.cam_y)
-	Ground.draw_solids(v)
-	Ground.draw_breakables(v)
-	Ground.draw_hazards(v)
-	Works.draw_works(v)
-	Town.draw_town(v)
-	Actors.draw_player(v)
-	Actors.draw_parts(v)
-	c.restore()
-	Backdrop.draw_vignette(v)
+	Frame.paint(v, Vector2.ZERO)
 
 
 func test_every_drawing_function_runs_everywhere() -> void:
@@ -60,4 +45,35 @@ func test_every_drawing_function_runs_everywhere() -> void:
 	sim.ring(sim.player.x, sim.player.y, "#4fd6e0", 6, 60, 0.4)
 	paint_frame(sim, node)
 	check(true, "painted water mid-climb with particles")
+	node.free()
+
+
+## and in the middle of a fight, with real state rather than made-up shapes:
+## each character's light and heavy against a crowd and a boss, drawn every
+## few ticks — bolts, beams, zones, waves, warnings, statuses, drops and all
+func test_fights_draw() -> void:
+	var Dev := load("res://dev/dev.gd")
+	var node := Node2D.new()
+	for boss in ["ox", "brine"]:
+		var dev = Dev.new()
+		dev.sandbox()
+		dev.sim.Foes.stock_underside(dev.sim)
+		dev.warp(7940 if boss == "brine" else 4940, -1140 if boss == "brine" else 398)
+		dev.tick(20)
+		dev.summon_boss(boss)
+		for id in dev.sim.CHARS:
+			dev.become(id)
+			dev.god()
+			dev.spawn_kind(dev.sim.player.x + 60, dev.sim.player.y - 20, "radical")
+			dev.spawn_kind(dev.sim.player.x - 80, dev.sim.player.y - 60, "drifter")
+			for a in ["light", "heavy", "light"]:
+				dev.ready_heavy()
+				dev.sim.aim = Vector2(dev.sim.boss.x, dev.sim.boss.y)
+				dev.sim.input.set_action(a, true, true)
+				dev.tick(1)
+				dev.sim.input.set_action(a, false, false)
+				for i in 6:
+					dev.tick(5)
+					paint_frame(dev.sim, node)
+		check(true, "drew every character fighting %s" % boss)
 	node.free()

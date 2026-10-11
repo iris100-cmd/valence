@@ -14,6 +14,9 @@ extends RefCounted
 const Data := preload("res://core/data.gd")
 const Player := preload("res://core/sim/player.gd")
 const SimInput := preload("res://core/sim/sim_input.gd")
+const Combat := preload("res://core/sim/combat.gd")
+const Foes := preload("res://core/sim/foes.gd")
+const Moves := preload("res://core/sim/moves.gd")
 
 # ── constants, from the prototype ────────────────────────────────────────
 var W := 960.0            # the view's width; a wider phone may change it (stage 1 decision)
@@ -35,6 +38,13 @@ var MAX_PARTY: int
 var CHARS: Dictionary
 var CMAP := {}            # compounds by key
 var AREAS: Array
+var CLASSES: Dictionary
+var STATUS: Dictionary
+var ELEMENTS: Dictionary
+var BOSS_LVL: Dictionary
+var XP_KILL: Dictionary
+var RESPAWN_SECS: float
+var MAX_ENEMIES: int
 
 # ── the world ────────────────────────────────────────────────────────────
 var solids: Array = []
@@ -76,15 +86,68 @@ var area_t := 0.0
 var area_now: Variant = null   # the area whose name is showing
 var checkpoint := {"x": 180.0, "y": 400.0}
 
+# ── fighting (stage 2) ───────────────────────────────────────────────────
+# Enemies, bosses and everything thrown are Dictionaries with the
+# prototype's own keys, so the ported code reads e.hp, e.st, b.vx as it did.
+# A key the prototype might not have set is read with .get(key, default),
+# the default chosen to behave like JavaScript's undefined in that spot.
+var enemies: Array = []
+var boss: Variant = null
+var drops: Array = []
+var ions: Array = []
+var bolts: Array = []
+var beams: Array = []
+var zones: Array = []
+var waves: Array = []
+var warns: Array = []
+var respawn_queue: Array = []
+var buffs := {"dmg": 1.0, "def": 1.0, "dmgT": 0.0, "defT": 0.0, "redirect": null, "redirectT": 0.0}
+var electrons := 0
+var hplus := 0
+var xp_tally := 0
+var kill_tally := 0
+var swing_count := 0
+var beat := 41                  # the sandbox's beat; the story arrives in stage 4
+var flare_unlocked := true
+var bond_unlocked := true
+var summon_unlocked := true
+var safe_spot: Variant = null
+## where the player is aiming, in world coordinates — the mouse on a PC,
+## a stick on a controller. Only Vesper's basic attack reads it.
+var aim := Vector2.ZERO
+
 # what the presentation layer picks up and clears: these never feed back in
 var parts: Array = []
 var toasts: Array = []
 var sounds: Array = []
 
-# gameplay randomness and cosmetic randomness are kept apart, so adding a
-# particle can never change what an enemy does
+# Gameplay randomness and cosmetic randomness are kept apart, so adding a
+# particle can never change what an enemy does. The prototype drew both from
+# one Math.random; for parity tests const_random pins every draw from both to
+# one value, exactly as reference/combat.js pins the prototype's.
 var rng := RandomNumberGenerator.new()
 var fx := RandomNumberGenerator.new()
+var const_random := -1.0
+
+
+## a gameplay roll in [0, 1) — the prototype's Math.random() where it decided something
+func rand() -> float:
+	return const_random if const_random >= 0 else rng.randf()
+
+
+## the prototype's rnd(a, b) where the result decided something
+func rndg(a: float, b: float) -> float:
+	return a + rand() * (b - a)
+
+
+## the prototype's pick(list)
+func pick(a: Array) -> Variant:
+	return a[int(rand() * a.size())]
+
+
+## a cosmetic roll — where Math.random only moved paint
+func fxr() -> float:
+	return const_random if const_random >= 0 else fx.randf()
 
 
 func _init() -> void:
@@ -108,6 +171,13 @@ func _init() -> void:
 	for cf in t.COMPOUNDS:
 		CMAP[cf.key] = cf
 	AREAS = w.AREAS
+	CLASSES = t.CLASSES
+	STATUS = t.STATUS
+	ELEMENTS = t.ELEMENTS
+	BOSS_LVL = w.BOSS_LVL
+	XP_KILL = t.XP_KILL
+	RESPAWN_SECS = c.RESPAWN_SECS
+	MAX_ENEMIES = int(c.MAX_ENEMIES)
 	# every rectangle gets every flag, so code can read s.oneway where the
 	# prototype read a property that might not be there
 	for s in w.solids:
@@ -164,6 +234,66 @@ func lvl_of(id: String) -> int:
 	return lvl_pool.get(id, 1)
 
 
+func xp_of(id: String) -> int:
+	return xp_pool.get(id, 0)
+
+
+static func xp_need(lvl: int) -> int:
+	return 20 + lvl * lvl * 6
+
+
+## damage arrives in whole points, so it steps rather than creeps
+func light_bonus(id: String) -> int:
+	var L := lvl_of(id)
+	return 4 if L >= 20 else 3 if L >= 15 else 2 if L >= 10 else 1 if L >= 5 else 0
+
+
+func heavy_bonus(id: String) -> int:
+	return int(floorf(lvl_of(id) / 4.0))
+
+
+func lb() -> int:
+	return light_bonus(char_now().id)
+
+
+func hb() -> int:
+	return heavy_bonus(char_now().id)
+
+
+## the class — the shape of the basic attack
+func class_of(id: String) -> Dictionary:
+	return CLASSES[CHARS[id].get("cls", "melee")]
+
+
+## What a level is worth. Both bases are written for level 1; health climbs
+## faster than damage does, so things take longer to put down as you go east.
+static func at_hp(base: float, lvl: int) -> int:
+	return int(maxf(1, js_round(base * (1 + 0.18 * ((lvl if lvl else 1) - 1)))))
+
+
+static func at_dmg(base: float, lvl: int) -> int:
+	return int(maxf(1, js_round(base * (1 + 0.095 * ((lvl if lvl else 1) - 1)))))
+
+
+## the level of the ground at a point. Anywhere the table does not name falls
+## back to its nearest band in x, so a stray spawn is never level 0.
+func level_at(x: float, y: float) -> int:
+	var a: Variant = area_at(x, y)
+	if a != null:
+		return int(a.lvl)
+	var near: Variant = null
+	for z in AREAS:
+		if z.has("y0"):
+			continue
+		if near == null or absf(x - (z.x0 + z.x1) / 2) < absf(x - (near.x0 + near.x1) / 2):
+			near = z
+	return int(near.lvl) if near != null else 1
+
+
+func any_left() -> bool:
+	return party.any(func(id): return hp_pool[id] > 0)
+
+
 func max_hp_of(id: String) -> float:
 	return js_round(float(CHARS[id].maxhp) * (1.0 + 0.08 * (lvl_of(id) - 1)))
 
@@ -201,17 +331,18 @@ func P(x: float, y: float, vx: float, vy: float, life: float, size: float, color
 
 func burst(x: float, y: float, n: int, color: String, spd: float, size: float, grav := 0.0) -> void:
 	for i in n:
-		var a := fx.randf_range(0, TAU)
-		var s := fx.randf_range(spd * 0.3, spd)
-		P(x, y, cos(a) * s, sin(a) * s, fx.randf_range(0.25, 0.6), fx.randf_range(size * 0.5, size), color, grav)
+		var a := rnd(0, PI * 2)
+		var s := rnd(spd * 0.3, spd)
+		P(x, y, cos(a) * s, sin(a) * s, rnd(0.25, 0.6), rnd(size * 0.5, size), color, grav)
 
 
 func ring(x: float, y: float, color: String, r0: float, r1: float, life: float) -> void:
 	parts.append({"ringed": true, "x": x, "y": y, "r": r0, "r1": r1, "life": life, "max": life, "color": color})
 
 
+## the prototype's rnd(a, b) where it only moved paint
 func rnd(a: float, b: float) -> float:
-	return fx.randf_range(a, b)
+	return a + fxr() * (b - a)
 
 
 # ═══ collision ════════════════════════════════════════════════════════════
@@ -357,7 +488,7 @@ func update_crumbles(dt: float) -> void:
 			and player.x + player.w > s.x + 2 and player.x < s.x + s.w - 2
 		if standing:
 			s.t += dt
-			if s.t > 0.18 and fx.randf() < dt * 26:
+			if s.t > 0.18 and fxr() < dt * 26:
 				P(s.x + rnd(0, s.w), s.y + 16, rnd(-24, 24), rnd(10, 70), rnd(0.4, 0.9), rnd(2, 3.4), "#5c5c66", 420)
 			if s.t > 0.55:
 				s.t = 0.0
@@ -366,7 +497,7 @@ func update_crumbles(dt: float) -> void:
 				shake_it(7, 0.22)
 				for i in 22:
 					P(s.x + rnd(0, s.w), s.y + rnd(0, 18), rnd(-90, 90), rnd(-40, 90),
-						rnd(0.6, 1.3), rnd(2, 5), "#5c5c66" if fx.randf() < 0.5 else "#3f3f48", 620)
+						rnd(0.6, 1.3), rnd(2, 5), "#5c5c66" if fxr() < 0.5 else "#3f3f48", 620)
 		else:
 			s.t = maxf(0.0, s.t - dt * 1.4)
 
@@ -390,7 +521,7 @@ func break_wall(id: String) -> bool:
 			for i in 40:
 				var a := rnd(0, TAU)
 				P(b.x + rnd(0, b.w), b.y + rnd(0, b.h), cos(a) * rnd(60, 320), rnd(-320, 40),
-					rnd(0.5, 1.2), rnd(2, 5), "#8a6a4a" if fx.randf() < 0.5 else "#c9a06a", 700)
+					rnd(0.5, 1.2), rnd(2, 5), "#8a6a4a" if fxr() < 0.5 else "#c9a06a", 700)
 			toast("the seam gives way")
 			return true
 	return false
@@ -503,7 +634,9 @@ func unbond() -> void:
 func update_player(dt: float) -> void:
 	var p := player
 	if p.dead > 0:
-		p.dead -= dt     # dying and respawning are stage 2
+		p.dead -= dt
+		if p.dead <= 0:
+			Combat.respawn(self)
 		return
 	p.phase += dt * 3.2
 	p.wobble += dt * 2.6
@@ -518,6 +651,7 @@ func update_player(dt: float) -> void:
 	p.combo_win = maxf(0.0, p.combo_win - dt)
 
 	var locked: bool = p.charge > 0 or p.dash != null or p.slam or p.flask != null
+	var mv := "" if compound_now() else String(char_now().id)    # the named move, if this one has one
 	p.lcd = maxf(0.0, p.lcd - dt)
 
 	var ch := char_now()
@@ -631,9 +765,9 @@ func update_player(dt: float) -> void:
 				p.climbing = 0
 				sfx("jump")
 				burst(p.x + 11, p.y + 20, 10, "#8ff3ff", 200, 3)
-			if fx.randf() < dt * 34:
+			if fxr() < dt * 34:
 				P(p.x + (p.w + 2 if side > 0 else -2.0), p.y + rnd(0, 26), -side * rnd(20, 70), rnd(20, 90),
-					0.5, 2.6, "#8ff3ff" if fx.randf() < 0.5 else "#eafdff", 120)
+					0.5, 2.6, "#8ff3ff" if fxr() < 0.5 else "#eafdff", 120)
 			if p.buffer > 0:          # kick off the wall
 				p.vy = jump * 0.92
 				p.vx = -side * 300.0
@@ -647,7 +781,7 @@ func update_player(dt: float) -> void:
 	var glides: bool = (cf and cf.traits.get("glide", false)) or (not cf and ch.get("glide", false))
 	if glides and not p.slam and input.held("jump") and p.vy > 130:
 		p.vy = minf(p.vy, 148.0)
-		if fx.randf() < dt * 22:
+		if fxr() < dt * 22:
 			P(p.x + 11, p.y + 24, rnd(-60, 60), rnd(-40, 10), 0.5, 2.4, ch.eshell, -40)
 	var was_air := not p.grounded
 	move_body(p, dt, true)
@@ -663,6 +797,8 @@ func update_player(dt: float) -> void:
 	if p.trail.size() > 9:
 		p.trail.pop_back()
 
+	Combat.player_attacks(self, dt, ch, cf, locked, mv)
+
 
 # ═══ the tick ═════════════════════════════════════════════════════════════
 
@@ -674,14 +810,52 @@ func step(dt: float) -> void:
 			was_paused = true
 			hitstop -= dt
 		else:
+			# the prototype's order, with the stages still to come marked where they go
 			update_player(dt)
+			Foes.update_enemies(self, dt)
+			Combat.update_statuses(self, dt)
+			Combat.update_zones(self, dt)
+			Combat.update_beams(self, dt)
+			Combat.update_buffs(self, dt)
+			Combat.update_player_status(self, dt)
+			if boss != null and boss.get("reflectT", 0.0) > 0:
+				boss.reflectT -= dt
+			for e in enemies:
+				if e.get("weak", 0.0) > 0:
+					e.weak -= dt
+			if boss != null and boss.get("weak", 0.0) > 0:
+				boss.weak -= dt
+			Foes.update_boss(self, dt)
+			for d in drops:
+				if d.got:
+					continue
+				d.age += dt
+				d.vy = minf(d.vy + 1500 * dt, 700)
+				d.x += d.vx * dt
+				d.y += d.vy * dt
+				# (the prototype bounces every drop off the road's floor, wherever
+				# it was dropped — kept, for now, as the prototype has it)
+				if d.y > FLOOR_Y - 6:
+					d.y = FLOOR_Y - 6
+					d.vy *= -0.42
+					d.vx *= 0.7
+			drops = drops.filter(func(d): return not d.got)
+			Combat.update_waves(self, dt)
+			Combat.update_bolts(self, dt)
+			# updateNodes — stage 3
 			update_area(dt)
+			# markExplored — stage 3
+			Foes.update_respawns(self, dt)
+			# updateNpcs — stage 4
 			update_crumbles(dt)
+			# updateCharge, updateDeposits — stage 3
+			Foes.update_warns(self, dt)
+			# updateCutters — stage 3; updateInteract, runBeats — stage 4
 		# particles run even in hitstop for punch
 		for p in parts:
 			p.life -= dt
-			if not p.get("ringed", false):
-				p.vy += p.grav * dt
+			if not p.get("ringed", false) and not p.get("arc", false):
+				p.vy += p.get("grav", 0.0) * dt
 				p.x += p.vx * dt
 				p.y += p.vy * dt
 		parts = parts.filter(func(q): return q.life > 0)
@@ -689,6 +863,12 @@ func step(dt: float) -> void:
 	if player.y < peak_y:
 		peak_y = player.y
 	update_camera(dt)
+	# The prototype kept the active character's health in the party's pool
+	# from inside its HUD code (syncHud, after drawing, every frame) — a
+	# gameplay write hiding in the display. It belongs here, and the parity
+	# tests found it: without it, a swap or a death banks a stale number.
+	if player.form == "H":
+		hp_pool[char_now().id] = player.hp
 	input.end_tick()
 
 
@@ -734,6 +914,8 @@ func setup_sandbox() -> void:
 	gate_closed = false
 	for d in doors:
 		d.open = true
+	electrons = 999
+	hplus = 40
 	sync_active()
 	checkpoint = {"x": 6300.0, "y": WORKS_Y - 26}
 	player.x = checkpoint.x

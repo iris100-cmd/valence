@@ -39,6 +39,12 @@ var swap_fx := 0.0
 # the redox puzzle — stage 3
 var carry := 0
 var carry_t := 0.0
+# fighting
+var hit_list: Array = []      # what this swing has already hit — by identity, see Combat.set_has
+var st := {}                  # statuses on the player: name → seconds left
+var stT := {}                 # their tick clocks
+var superfluid := 0.0         # Lume, frozen
+var aura_t := 0.0             # ammonia's aura clock
 
 
 func _init() -> void:

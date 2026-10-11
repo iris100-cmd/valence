@@ -1,0 +1,3289 @@
+[
+ {
+  "name": "aqua-light",
+  "ops": [
+   {
+    "op": "become",
+    "id": "aqua"
+   },
+   {
+    "op": "god"
+   },
+   {
+    "op": "warp",
+    "x": 4600,
+    "y": 420
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "spawn",
+    "kind": "radical",
+    "x": 4660,
+    "y": 400,
+    "frozen": true,
+    "hp": 30
+   },
+   {
+    "op": "spawn",
+    "kind": "drifter",
+    "x": 4900,
+    "y": 400,
+    "frozen": true,
+    "hp": 30
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "snap",
+    "label": "before"
+   },
+   {
+    "op": "aim",
+    "x": 4672,
+    "y": 412
+   },
+   {
+    "op": "press",
+    "action": "light"
+   },
+   {
+    "op": "tick",
+    "n": 60
+   },
+   {
+    "op": "snap",
+    "label": "after"
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "aim",
+    "x": 4672,
+    "y": 412
+   },
+   {
+    "op": "press",
+    "action": "light"
+   },
+   {
+    "op": "tick",
+    "n": 60
+   },
+   {
+    "op": "snap",
+    "label": "second"
+   }
+  ]
+ },
+ {
+  "name": "aqua-heavy",
+  "ops": [
+   {
+    "op": "become",
+    "id": "aqua"
+   },
+   {
+    "op": "god"
+   },
+   {
+    "op": "warp",
+    "x": 4600,
+    "y": 420
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "party",
+    "ids": [
+     "aqua",
+     "wick",
+     "kohl"
+    ]
+   },
+   {
+    "op": "become",
+    "id": "aqua"
+   },
+   {
+    "op": "mortal"
+   },
+   {
+    "op": "hurtAll",
+    "f": 0.5
+   },
+   {
+    "op": "warp",
+    "x": 4600,
+    "y": 420
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "spawn",
+    "kind": "radical",
+    "x": 4670,
+    "y": 400,
+    "frozen": true,
+    "hp": 30
+   },
+   {
+    "op": "spawn",
+    "kind": "radical",
+    "x": 4750,
+    "y": 400,
+    "frozen": true,
+    "hp": 30
+   },
+   {
+    "op": "spawn",
+    "kind": "radical",
+    "x": 4520,
+    "y": 400,
+    "frozen": true,
+    "hp": 30
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "readyHeavy"
+   },
+   {
+    "op": "snap",
+    "label": "before"
+   },
+   {
+    "op": "press",
+    "action": "heavy",
+    "hold": 1
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "snap",
+    "label": "half a second"
+   },
+   {
+    "op": "tick",
+    "n": 210
+   },
+   {
+    "op": "snap",
+    "label": "four seconds"
+   }
+  ]
+ },
+ {
+  "name": "wick-light",
+  "ops": [
+   {
+    "op": "become",
+    "id": "wick"
+   },
+   {
+    "op": "god"
+   },
+   {
+    "op": "warp",
+    "x": 4600,
+    "y": 420
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "spawn",
+    "kind": "radical",
+    "x": 4660,
+    "y": 400,
+    "frozen": true,
+    "hp": 30
+   },
+   {
+    "op": "spawn",
+    "kind": "drifter",
+    "x": 4900,
+    "y": 400,
+    "frozen": true,
+    "hp": 30
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "snap",
+    "label": "before"
+   },
+   {
+    "op": "aim",
+    "x": 4672,
+    "y": 412
+   },
+   {
+    "op": "press",
+    "action": "light"
+   },
+   {
+    "op": "tick",
+    "n": 60
+   },
+   {
+    "op": "snap",
+    "label": "after"
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "aim",
+    "x": 4672,
+    "y": 412
+   },
+   {
+    "op": "press",
+    "action": "light"
+   },
+   {
+    "op": "tick",
+    "n": 60
+   },
+   {
+    "op": "snap",
+    "label": "second"
+   }
+  ]
+ },
+ {
+  "name": "wick-heavy",
+  "ops": [
+   {
+    "op": "become",
+    "id": "wick"
+   },
+   {
+    "op": "god"
+   },
+   {
+    "op": "warp",
+    "x": 4600,
+    "y": 420
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "party",
+    "ids": [
+     "aqua",
+     "wick",
+     "kohl"
+    ]
+   },
+   {
+    "op": "become",
+    "id": "wick"
+   },
+   {
+    "op": "mortal"
+   },
+   {
+    "op": "hurtAll",
+    "f": 0.5
+   },
+   {
+    "op": "warp",
+    "x": 4600,
+    "y": 420
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "spawn",
+    "kind": "radical",
+    "x": 4670,
+    "y": 400,
+    "frozen": true,
+    "hp": 30
+   },
+   {
+    "op": "spawn",
+    "kind": "radical",
+    "x": 4750,
+    "y": 400,
+    "frozen": true,
+    "hp": 30
+   },
+   {
+    "op": "spawn",
+    "kind": "radical",
+    "x": 4520,
+    "y": 400,
+    "frozen": true,
+    "hp": 30
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "readyHeavy"
+   },
+   {
+    "op": "snap",
+    "label": "before"
+   },
+   {
+    "op": "press",
+    "action": "heavy",
+    "hold": 1
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "snap",
+    "label": "half a second"
+   },
+   {
+    "op": "tick",
+    "n": 210
+   },
+   {
+    "op": "snap",
+    "label": "four seconds"
+   }
+  ]
+ },
+ {
+  "name": "oxa-light",
+  "ops": [
+   {
+    "op": "become",
+    "id": "oxa"
+   },
+   {
+    "op": "god"
+   },
+   {
+    "op": "warp",
+    "x": 4600,
+    "y": 420
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "spawn",
+    "kind": "radical",
+    "x": 4660,
+    "y": 400,
+    "frozen": true,
+    "hp": 30
+   },
+   {
+    "op": "spawn",
+    "kind": "drifter",
+    "x": 4900,
+    "y": 400,
+    "frozen": true,
+    "hp": 30
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "snap",
+    "label": "before"
+   },
+   {
+    "op": "aim",
+    "x": 4672,
+    "y": 412
+   },
+   {
+    "op": "press",
+    "action": "light"
+   },
+   {
+    "op": "tick",
+    "n": 60
+   },
+   {
+    "op": "snap",
+    "label": "after"
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "aim",
+    "x": 4672,
+    "y": 412
+   },
+   {
+    "op": "press",
+    "action": "light"
+   },
+   {
+    "op": "tick",
+    "n": 60
+   },
+   {
+    "op": "snap",
+    "label": "second"
+   }
+  ]
+ },
+ {
+  "name": "oxa-heavy",
+  "ops": [
+   {
+    "op": "become",
+    "id": "oxa"
+   },
+   {
+    "op": "god"
+   },
+   {
+    "op": "warp",
+    "x": 4600,
+    "y": 420
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "party",
+    "ids": [
+     "aqua",
+     "oxa",
+     "kohl"
+    ]
+   },
+   {
+    "op": "become",
+    "id": "oxa"
+   },
+   {
+    "op": "mortal"
+   },
+   {
+    "op": "hurtAll",
+    "f": 0.5
+   },
+   {
+    "op": "warp",
+    "x": 4600,
+    "y": 420
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "spawn",
+    "kind": "radical",
+    "x": 4670,
+    "y": 400,
+    "frozen": true,
+    "hp": 30
+   },
+   {
+    "op": "spawn",
+    "kind": "radical",
+    "x": 4750,
+    "y": 400,
+    "frozen": true,
+    "hp": 30
+   },
+   {
+    "op": "spawn",
+    "kind": "radical",
+    "x": 4520,
+    "y": 400,
+    "frozen": true,
+    "hp": 30
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "readyHeavy"
+   },
+   {
+    "op": "snap",
+    "label": "before"
+   },
+   {
+    "op": "press",
+    "action": "heavy",
+    "hold": 1
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "snap",
+    "label": "half a second"
+   },
+   {
+    "op": "tick",
+    "n": 210
+   },
+   {
+    "op": "snap",
+    "label": "four seconds"
+   }
+  ]
+ },
+ {
+  "name": "lume-light",
+  "ops": [
+   {
+    "op": "become",
+    "id": "lume"
+   },
+   {
+    "op": "god"
+   },
+   {
+    "op": "warp",
+    "x": 4600,
+    "y": 420
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "spawn",
+    "kind": "radical",
+    "x": 4660,
+    "y": 400,
+    "frozen": true,
+    "hp": 30
+   },
+   {
+    "op": "spawn",
+    "kind": "drifter",
+    "x": 4900,
+    "y": 400,
+    "frozen": true,
+    "hp": 30
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "snap",
+    "label": "before"
+   },
+   {
+    "op": "aim",
+    "x": 4672,
+    "y": 412
+   },
+   {
+    "op": "press",
+    "action": "light"
+   },
+   {
+    "op": "tick",
+    "n": 60
+   },
+   {
+    "op": "snap",
+    "label": "after"
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "aim",
+    "x": 4672,
+    "y": 412
+   },
+   {
+    "op": "press",
+    "action": "light"
+   },
+   {
+    "op": "tick",
+    "n": 60
+   },
+   {
+    "op": "snap",
+    "label": "second"
+   }
+  ]
+ },
+ {
+  "name": "lume-heavy",
+  "ops": [
+   {
+    "op": "become",
+    "id": "lume"
+   },
+   {
+    "op": "god"
+   },
+   {
+    "op": "warp",
+    "x": 4600,
+    "y": 420
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "party",
+    "ids": [
+     "aqua",
+     "lume",
+     "kohl"
+    ]
+   },
+   {
+    "op": "become",
+    "id": "lume"
+   },
+   {
+    "op": "mortal"
+   },
+   {
+    "op": "hurtAll",
+    "f": 0.5
+   },
+   {
+    "op": "warp",
+    "x": 4600,
+    "y": 420
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "spawn",
+    "kind": "radical",
+    "x": 4670,
+    "y": 400,
+    "frozen": true,
+    "hp": 30
+   },
+   {
+    "op": "spawn",
+    "kind": "radical",
+    "x": 4750,
+    "y": 400,
+    "frozen": true,
+    "hp": 30
+   },
+   {
+    "op": "spawn",
+    "kind": "radical",
+    "x": 4520,
+    "y": 400,
+    "frozen": true,
+    "hp": 30
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "readyHeavy"
+   },
+   {
+    "op": "snap",
+    "label": "before"
+   },
+   {
+    "op": "press",
+    "action": "heavy",
+    "hold": 1
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "snap",
+    "label": "half a second"
+   },
+   {
+    "op": "tick",
+    "n": 210
+   },
+   {
+    "op": "snap",
+    "label": "four seconds"
+   }
+  ]
+ },
+ {
+  "name": "kohl-light",
+  "ops": [
+   {
+    "op": "become",
+    "id": "kohl"
+   },
+   {
+    "op": "god"
+   },
+   {
+    "op": "warp",
+    "x": 4600,
+    "y": 420
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "spawn",
+    "kind": "radical",
+    "x": 4660,
+    "y": 400,
+    "frozen": true,
+    "hp": 30
+   },
+   {
+    "op": "spawn",
+    "kind": "drifter",
+    "x": 4900,
+    "y": 400,
+    "frozen": true,
+    "hp": 30
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "snap",
+    "label": "before"
+   },
+   {
+    "op": "aim",
+    "x": 4672,
+    "y": 412
+   },
+   {
+    "op": "press",
+    "action": "light"
+   },
+   {
+    "op": "tick",
+    "n": 60
+   },
+   {
+    "op": "snap",
+    "label": "after"
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "aim",
+    "x": 4672,
+    "y": 412
+   },
+   {
+    "op": "press",
+    "action": "light"
+   },
+   {
+    "op": "tick",
+    "n": 60
+   },
+   {
+    "op": "snap",
+    "label": "second"
+   }
+  ]
+ },
+ {
+  "name": "kohl-heavy",
+  "ops": [
+   {
+    "op": "become",
+    "id": "kohl"
+   },
+   {
+    "op": "god"
+   },
+   {
+    "op": "warp",
+    "x": 4600,
+    "y": 420
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "party",
+    "ids": [
+     "aqua",
+     "kohl",
+     "kohl"
+    ]
+   },
+   {
+    "op": "become",
+    "id": "kohl"
+   },
+   {
+    "op": "mortal"
+   },
+   {
+    "op": "hurtAll",
+    "f": 0.5
+   },
+   {
+    "op": "warp",
+    "x": 4600,
+    "y": 420
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "spawn",
+    "kind": "radical",
+    "x": 4670,
+    "y": 400,
+    "frozen": true,
+    "hp": 30
+   },
+   {
+    "op": "spawn",
+    "kind": "radical",
+    "x": 4750,
+    "y": 400,
+    "frozen": true,
+    "hp": 30
+   },
+   {
+    "op": "spawn",
+    "kind": "radical",
+    "x": 4520,
+    "y": 400,
+    "frozen": true,
+    "hp": 30
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "readyHeavy"
+   },
+   {
+    "op": "snap",
+    "label": "before"
+   },
+   {
+    "op": "press",
+    "action": "heavy",
+    "hold": 1
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "snap",
+    "label": "half a second"
+   },
+   {
+    "op": "tick",
+    "n": 210
+   },
+   {
+    "op": "snap",
+    "label": "four seconds"
+   }
+  ]
+ },
+ {
+  "name": "rust-light",
+  "ops": [
+   {
+    "op": "become",
+    "id": "rust"
+   },
+   {
+    "op": "god"
+   },
+   {
+    "op": "warp",
+    "x": 4600,
+    "y": 420
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "spawn",
+    "kind": "radical",
+    "x": 4660,
+    "y": 400,
+    "frozen": true,
+    "hp": 30
+   },
+   {
+    "op": "spawn",
+    "kind": "drifter",
+    "x": 4900,
+    "y": 400,
+    "frozen": true,
+    "hp": 30
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "snap",
+    "label": "before"
+   },
+   {
+    "op": "aim",
+    "x": 4672,
+    "y": 412
+   },
+   {
+    "op": "press",
+    "action": "light"
+   },
+   {
+    "op": "tick",
+    "n": 60
+   },
+   {
+    "op": "snap",
+    "label": "after"
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "aim",
+    "x": 4672,
+    "y": 412
+   },
+   {
+    "op": "press",
+    "action": "light"
+   },
+   {
+    "op": "tick",
+    "n": 60
+   },
+   {
+    "op": "snap",
+    "label": "second"
+   }
+  ]
+ },
+ {
+  "name": "rust-heavy",
+  "ops": [
+   {
+    "op": "become",
+    "id": "rust"
+   },
+   {
+    "op": "god"
+   },
+   {
+    "op": "warp",
+    "x": 4600,
+    "y": 420
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "party",
+    "ids": [
+     "aqua",
+     "rust",
+     "kohl"
+    ]
+   },
+   {
+    "op": "become",
+    "id": "rust"
+   },
+   {
+    "op": "mortal"
+   },
+   {
+    "op": "hurtAll",
+    "f": 0.5
+   },
+   {
+    "op": "warp",
+    "x": 4600,
+    "y": 420
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "spawn",
+    "kind": "radical",
+    "x": 4670,
+    "y": 400,
+    "frozen": true,
+    "hp": 30
+   },
+   {
+    "op": "spawn",
+    "kind": "radical",
+    "x": 4750,
+    "y": 400,
+    "frozen": true,
+    "hp": 30
+   },
+   {
+    "op": "spawn",
+    "kind": "radical",
+    "x": 4520,
+    "y": 400,
+    "frozen": true,
+    "hp": 30
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "readyHeavy"
+   },
+   {
+    "op": "snap",
+    "label": "before"
+   },
+   {
+    "op": "press",
+    "action": "heavy",
+    "hold": 1
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "snap",
+    "label": "half a second"
+   },
+   {
+    "op": "tick",
+    "n": 210
+   },
+   {
+    "op": "snap",
+    "label": "four seconds"
+   }
+  ]
+ },
+ {
+  "name": "vesper-light",
+  "ops": [
+   {
+    "op": "become",
+    "id": "vesper"
+   },
+   {
+    "op": "god"
+   },
+   {
+    "op": "warp",
+    "x": 4600,
+    "y": 420
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "spawn",
+    "kind": "radical",
+    "x": 4660,
+    "y": 400,
+    "frozen": true,
+    "hp": 30
+   },
+   {
+    "op": "spawn",
+    "kind": "drifter",
+    "x": 4900,
+    "y": 400,
+    "frozen": true,
+    "hp": 30
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "snap",
+    "label": "before"
+   },
+   {
+    "op": "aim",
+    "x": 4672,
+    "y": 412
+   },
+   {
+    "op": "press",
+    "action": "light"
+   },
+   {
+    "op": "tick",
+    "n": 60
+   },
+   {
+    "op": "snap",
+    "label": "after"
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "aim",
+    "x": 4672,
+    "y": 412
+   },
+   {
+    "op": "press",
+    "action": "light"
+   },
+   {
+    "op": "tick",
+    "n": 60
+   },
+   {
+    "op": "snap",
+    "label": "second"
+   }
+  ]
+ },
+ {
+  "name": "vesper-heavy",
+  "ops": [
+   {
+    "op": "become",
+    "id": "vesper"
+   },
+   {
+    "op": "god"
+   },
+   {
+    "op": "warp",
+    "x": 4600,
+    "y": 420
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "party",
+    "ids": [
+     "aqua",
+     "vesper",
+     "kohl"
+    ]
+   },
+   {
+    "op": "become",
+    "id": "vesper"
+   },
+   {
+    "op": "mortal"
+   },
+   {
+    "op": "hurtAll",
+    "f": 0.5
+   },
+   {
+    "op": "warp",
+    "x": 4600,
+    "y": 420
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "spawn",
+    "kind": "radical",
+    "x": 4670,
+    "y": 400,
+    "frozen": true,
+    "hp": 30
+   },
+   {
+    "op": "spawn",
+    "kind": "radical",
+    "x": 4750,
+    "y": 400,
+    "frozen": true,
+    "hp": 30
+   },
+   {
+    "op": "spawn",
+    "kind": "radical",
+    "x": 4520,
+    "y": 400,
+    "frozen": true,
+    "hp": 30
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "readyHeavy"
+   },
+   {
+    "op": "snap",
+    "label": "before"
+   },
+   {
+    "op": "press",
+    "action": "heavy",
+    "hold": 1
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "snap",
+    "label": "half a second"
+   },
+   {
+    "op": "tick",
+    "n": 210
+   },
+   {
+    "op": "snap",
+    "label": "four seconds"
+   }
+  ]
+ },
+ {
+  "name": "tallow-light",
+  "ops": [
+   {
+    "op": "become",
+    "id": "tallow"
+   },
+   {
+    "op": "god"
+   },
+   {
+    "op": "warp",
+    "x": 4600,
+    "y": 420
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "spawn",
+    "kind": "radical",
+    "x": 4660,
+    "y": 400,
+    "frozen": true,
+    "hp": 30
+   },
+   {
+    "op": "spawn",
+    "kind": "drifter",
+    "x": 4900,
+    "y": 400,
+    "frozen": true,
+    "hp": 30
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "snap",
+    "label": "before"
+   },
+   {
+    "op": "aim",
+    "x": 4672,
+    "y": 412
+   },
+   {
+    "op": "press",
+    "action": "light"
+   },
+   {
+    "op": "tick",
+    "n": 60
+   },
+   {
+    "op": "snap",
+    "label": "after"
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "aim",
+    "x": 4672,
+    "y": 412
+   },
+   {
+    "op": "press",
+    "action": "light"
+   },
+   {
+    "op": "tick",
+    "n": 60
+   },
+   {
+    "op": "snap",
+    "label": "second"
+   }
+  ]
+ },
+ {
+  "name": "tallow-heavy",
+  "ops": [
+   {
+    "op": "become",
+    "id": "tallow"
+   },
+   {
+    "op": "god"
+   },
+   {
+    "op": "warp",
+    "x": 4600,
+    "y": 420
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "party",
+    "ids": [
+     "aqua",
+     "tallow",
+     "kohl"
+    ]
+   },
+   {
+    "op": "become",
+    "id": "tallow"
+   },
+   {
+    "op": "mortal"
+   },
+   {
+    "op": "hurtAll",
+    "f": 0.5
+   },
+   {
+    "op": "warp",
+    "x": 4600,
+    "y": 420
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "spawn",
+    "kind": "radical",
+    "x": 4670,
+    "y": 400,
+    "frozen": true,
+    "hp": 30
+   },
+   {
+    "op": "spawn",
+    "kind": "radical",
+    "x": 4750,
+    "y": 400,
+    "frozen": true,
+    "hp": 30
+   },
+   {
+    "op": "spawn",
+    "kind": "radical",
+    "x": 4520,
+    "y": 400,
+    "frozen": true,
+    "hp": 30
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "readyHeavy"
+   },
+   {
+    "op": "snap",
+    "label": "before"
+   },
+   {
+    "op": "press",
+    "action": "heavy",
+    "hold": 30
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "snap",
+    "label": "half a second"
+   },
+   {
+    "op": "tick",
+    "n": 210
+   },
+   {
+    "op": "snap",
+    "label": "four seconds"
+   }
+  ]
+ },
+ {
+  "name": "corri-light",
+  "ops": [
+   {
+    "op": "become",
+    "id": "corri"
+   },
+   {
+    "op": "god"
+   },
+   {
+    "op": "warp",
+    "x": 4600,
+    "y": 420
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "spawn",
+    "kind": "radical",
+    "x": 4660,
+    "y": 400,
+    "frozen": true,
+    "hp": 30
+   },
+   {
+    "op": "spawn",
+    "kind": "drifter",
+    "x": 4900,
+    "y": 400,
+    "frozen": true,
+    "hp": 30
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "snap",
+    "label": "before"
+   },
+   {
+    "op": "aim",
+    "x": 4672,
+    "y": 412
+   },
+   {
+    "op": "press",
+    "action": "light"
+   },
+   {
+    "op": "tick",
+    "n": 60
+   },
+   {
+    "op": "snap",
+    "label": "after"
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "aim",
+    "x": 4672,
+    "y": 412
+   },
+   {
+    "op": "press",
+    "action": "light"
+   },
+   {
+    "op": "tick",
+    "n": 60
+   },
+   {
+    "op": "snap",
+    "label": "second"
+   }
+  ]
+ },
+ {
+  "name": "corri-heavy",
+  "ops": [
+   {
+    "op": "become",
+    "id": "corri"
+   },
+   {
+    "op": "god"
+   },
+   {
+    "op": "warp",
+    "x": 4600,
+    "y": 420
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "party",
+    "ids": [
+     "aqua",
+     "corri",
+     "kohl"
+    ]
+   },
+   {
+    "op": "become",
+    "id": "corri"
+   },
+   {
+    "op": "mortal"
+   },
+   {
+    "op": "hurtAll",
+    "f": 0.5
+   },
+   {
+    "op": "warp",
+    "x": 4600,
+    "y": 420
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "spawn",
+    "kind": "radical",
+    "x": 4670,
+    "y": 400,
+    "frozen": true,
+    "hp": 30
+   },
+   {
+    "op": "spawn",
+    "kind": "radical",
+    "x": 4750,
+    "y": 400,
+    "frozen": true,
+    "hp": 30
+   },
+   {
+    "op": "spawn",
+    "kind": "radical",
+    "x": 4520,
+    "y": 400,
+    "frozen": true,
+    "hp": 30
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "readyHeavy"
+   },
+   {
+    "op": "snap",
+    "label": "before"
+   },
+   {
+    "op": "press",
+    "action": "heavy",
+    "hold": 1
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "snap",
+    "label": "half a second"
+   },
+   {
+    "op": "tick",
+    "n": 210
+   },
+   {
+    "op": "snap",
+    "label": "four seconds"
+   }
+  ]
+ },
+ {
+  "name": "aurum-light",
+  "ops": [
+   {
+    "op": "become",
+    "id": "aurum"
+   },
+   {
+    "op": "god"
+   },
+   {
+    "op": "warp",
+    "x": 4600,
+    "y": 420
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "spawn",
+    "kind": "radical",
+    "x": 4660,
+    "y": 400,
+    "frozen": true,
+    "hp": 30
+   },
+   {
+    "op": "spawn",
+    "kind": "drifter",
+    "x": 4900,
+    "y": 400,
+    "frozen": true,
+    "hp": 30
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "snap",
+    "label": "before"
+   },
+   {
+    "op": "aim",
+    "x": 4672,
+    "y": 412
+   },
+   {
+    "op": "press",
+    "action": "light"
+   },
+   {
+    "op": "tick",
+    "n": 60
+   },
+   {
+    "op": "snap",
+    "label": "after"
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "aim",
+    "x": 4672,
+    "y": 412
+   },
+   {
+    "op": "press",
+    "action": "light"
+   },
+   {
+    "op": "tick",
+    "n": 60
+   },
+   {
+    "op": "snap",
+    "label": "second"
+   }
+  ]
+ },
+ {
+  "name": "aurum-heavy",
+  "ops": [
+   {
+    "op": "become",
+    "id": "aurum"
+   },
+   {
+    "op": "god"
+   },
+   {
+    "op": "warp",
+    "x": 4600,
+    "y": 420
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "party",
+    "ids": [
+     "aqua",
+     "aurum",
+     "kohl"
+    ]
+   },
+   {
+    "op": "become",
+    "id": "aurum"
+   },
+   {
+    "op": "mortal"
+   },
+   {
+    "op": "hurtAll",
+    "f": 0.5
+   },
+   {
+    "op": "warp",
+    "x": 4600,
+    "y": 420
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "spawn",
+    "kind": "radical",
+    "x": 4670,
+    "y": 400,
+    "frozen": true,
+    "hp": 30
+   },
+   {
+    "op": "spawn",
+    "kind": "radical",
+    "x": 4750,
+    "y": 400,
+    "frozen": true,
+    "hp": 30
+   },
+   {
+    "op": "spawn",
+    "kind": "radical",
+    "x": 4520,
+    "y": 400,
+    "frozen": true,
+    "hp": 30
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "readyHeavy"
+   },
+   {
+    "op": "snap",
+    "label": "before"
+   },
+   {
+    "op": "press",
+    "action": "heavy",
+    "hold": 1
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "snap",
+    "label": "half a second"
+   },
+   {
+    "op": "tick",
+    "n": 210
+   },
+   {
+    "op": "snap",
+    "label": "four seconds"
+   }
+  ]
+ },
+ {
+  "name": "aqua-dps-1",
+  "ops": [
+   {
+    "op": "become",
+    "id": "aqua"
+   },
+   {
+    "op": "lvl",
+    "n": 1
+   },
+   {
+    "op": "dps",
+    "secs": 8
+   }
+  ]
+ },
+ {
+  "name": "aqua-dps-8",
+  "ops": [
+   {
+    "op": "become",
+    "id": "aqua"
+   },
+   {
+    "op": "lvl",
+    "n": 8
+   },
+   {
+    "op": "dps",
+    "secs": 8
+   }
+  ]
+ },
+ {
+  "name": "aqua-dps-20",
+  "ops": [
+   {
+    "op": "become",
+    "id": "aqua"
+   },
+   {
+    "op": "lvl",
+    "n": 20
+   },
+   {
+    "op": "dps",
+    "secs": 8
+   }
+  ]
+ },
+ {
+  "name": "wick-dps-1",
+  "ops": [
+   {
+    "op": "become",
+    "id": "wick"
+   },
+   {
+    "op": "lvl",
+    "n": 1
+   },
+   {
+    "op": "dps",
+    "secs": 8
+   }
+  ]
+ },
+ {
+  "name": "wick-dps-8",
+  "ops": [
+   {
+    "op": "become",
+    "id": "wick"
+   },
+   {
+    "op": "lvl",
+    "n": 8
+   },
+   {
+    "op": "dps",
+    "secs": 8
+   }
+  ]
+ },
+ {
+  "name": "wick-dps-20",
+  "ops": [
+   {
+    "op": "become",
+    "id": "wick"
+   },
+   {
+    "op": "lvl",
+    "n": 20
+   },
+   {
+    "op": "dps",
+    "secs": 8
+   }
+  ]
+ },
+ {
+  "name": "oxa-dps-1",
+  "ops": [
+   {
+    "op": "become",
+    "id": "oxa"
+   },
+   {
+    "op": "lvl",
+    "n": 1
+   },
+   {
+    "op": "dps",
+    "secs": 8
+   }
+  ]
+ },
+ {
+  "name": "oxa-dps-8",
+  "ops": [
+   {
+    "op": "become",
+    "id": "oxa"
+   },
+   {
+    "op": "lvl",
+    "n": 8
+   },
+   {
+    "op": "dps",
+    "secs": 8
+   }
+  ]
+ },
+ {
+  "name": "oxa-dps-20",
+  "ops": [
+   {
+    "op": "become",
+    "id": "oxa"
+   },
+   {
+    "op": "lvl",
+    "n": 20
+   },
+   {
+    "op": "dps",
+    "secs": 8
+   }
+  ]
+ },
+ {
+  "name": "lume-dps-1",
+  "ops": [
+   {
+    "op": "become",
+    "id": "lume"
+   },
+   {
+    "op": "lvl",
+    "n": 1
+   },
+   {
+    "op": "dps",
+    "secs": 8
+   }
+  ]
+ },
+ {
+  "name": "lume-dps-8",
+  "ops": [
+   {
+    "op": "become",
+    "id": "lume"
+   },
+   {
+    "op": "lvl",
+    "n": 8
+   },
+   {
+    "op": "dps",
+    "secs": 8
+   }
+  ]
+ },
+ {
+  "name": "lume-dps-20",
+  "ops": [
+   {
+    "op": "become",
+    "id": "lume"
+   },
+   {
+    "op": "lvl",
+    "n": 20
+   },
+   {
+    "op": "dps",
+    "secs": 8
+   }
+  ]
+ },
+ {
+  "name": "kohl-dps-1",
+  "ops": [
+   {
+    "op": "become",
+    "id": "kohl"
+   },
+   {
+    "op": "lvl",
+    "n": 1
+   },
+   {
+    "op": "dps",
+    "secs": 8
+   }
+  ]
+ },
+ {
+  "name": "kohl-dps-8",
+  "ops": [
+   {
+    "op": "become",
+    "id": "kohl"
+   },
+   {
+    "op": "lvl",
+    "n": 8
+   },
+   {
+    "op": "dps",
+    "secs": 8
+   }
+  ]
+ },
+ {
+  "name": "kohl-dps-20",
+  "ops": [
+   {
+    "op": "become",
+    "id": "kohl"
+   },
+   {
+    "op": "lvl",
+    "n": 20
+   },
+   {
+    "op": "dps",
+    "secs": 8
+   }
+  ]
+ },
+ {
+  "name": "rust-dps-1",
+  "ops": [
+   {
+    "op": "become",
+    "id": "rust"
+   },
+   {
+    "op": "lvl",
+    "n": 1
+   },
+   {
+    "op": "dps",
+    "secs": 8
+   }
+  ]
+ },
+ {
+  "name": "rust-dps-8",
+  "ops": [
+   {
+    "op": "become",
+    "id": "rust"
+   },
+   {
+    "op": "lvl",
+    "n": 8
+   },
+   {
+    "op": "dps",
+    "secs": 8
+   }
+  ]
+ },
+ {
+  "name": "rust-dps-20",
+  "ops": [
+   {
+    "op": "become",
+    "id": "rust"
+   },
+   {
+    "op": "lvl",
+    "n": 20
+   },
+   {
+    "op": "dps",
+    "secs": 8
+   }
+  ]
+ },
+ {
+  "name": "vesper-dps-1",
+  "ops": [
+   {
+    "op": "become",
+    "id": "vesper"
+   },
+   {
+    "op": "lvl",
+    "n": 1
+   },
+   {
+    "op": "dps",
+    "secs": 8
+   }
+  ]
+ },
+ {
+  "name": "vesper-dps-8",
+  "ops": [
+   {
+    "op": "become",
+    "id": "vesper"
+   },
+   {
+    "op": "lvl",
+    "n": 8
+   },
+   {
+    "op": "dps",
+    "secs": 8
+   }
+  ]
+ },
+ {
+  "name": "vesper-dps-20",
+  "ops": [
+   {
+    "op": "become",
+    "id": "vesper"
+   },
+   {
+    "op": "lvl",
+    "n": 20
+   },
+   {
+    "op": "dps",
+    "secs": 8
+   }
+  ]
+ },
+ {
+  "name": "tallow-dps-1",
+  "ops": [
+   {
+    "op": "become",
+    "id": "tallow"
+   },
+   {
+    "op": "lvl",
+    "n": 1
+   },
+   {
+    "op": "dps",
+    "secs": 8
+   }
+  ]
+ },
+ {
+  "name": "tallow-dps-8",
+  "ops": [
+   {
+    "op": "become",
+    "id": "tallow"
+   },
+   {
+    "op": "lvl",
+    "n": 8
+   },
+   {
+    "op": "dps",
+    "secs": 8
+   }
+  ]
+ },
+ {
+  "name": "tallow-dps-20",
+  "ops": [
+   {
+    "op": "become",
+    "id": "tallow"
+   },
+   {
+    "op": "lvl",
+    "n": 20
+   },
+   {
+    "op": "dps",
+    "secs": 8
+   }
+  ]
+ },
+ {
+  "name": "corri-dps-1",
+  "ops": [
+   {
+    "op": "become",
+    "id": "corri"
+   },
+   {
+    "op": "lvl",
+    "n": 1
+   },
+   {
+    "op": "dps",
+    "secs": 8
+   }
+  ]
+ },
+ {
+  "name": "corri-dps-8",
+  "ops": [
+   {
+    "op": "become",
+    "id": "corri"
+   },
+   {
+    "op": "lvl",
+    "n": 8
+   },
+   {
+    "op": "dps",
+    "secs": 8
+   }
+  ]
+ },
+ {
+  "name": "corri-dps-20",
+  "ops": [
+   {
+    "op": "become",
+    "id": "corri"
+   },
+   {
+    "op": "lvl",
+    "n": 20
+   },
+   {
+    "op": "dps",
+    "secs": 8
+   }
+  ]
+ },
+ {
+  "name": "aurum-dps-1",
+  "ops": [
+   {
+    "op": "become",
+    "id": "aurum"
+   },
+   {
+    "op": "lvl",
+    "n": 1
+   },
+   {
+    "op": "dps",
+    "secs": 8
+   }
+  ]
+ },
+ {
+  "name": "aurum-dps-8",
+  "ops": [
+   {
+    "op": "become",
+    "id": "aurum"
+   },
+   {
+    "op": "lvl",
+    "n": 8
+   },
+   {
+    "op": "dps",
+    "secs": 8
+   }
+  ]
+ },
+ {
+  "name": "aurum-dps-20",
+  "ops": [
+   {
+    "op": "become",
+    "id": "aurum"
+   },
+   {
+    "op": "lvl",
+    "n": 20
+   },
+   {
+    "op": "dps",
+    "secs": 8
+   }
+  ]
+ },
+ {
+  "name": "radical-hops",
+  "ops": [
+   {
+    "op": "become",
+    "id": "aqua"
+   },
+   {
+    "op": "god"
+   },
+   {
+    "op": "warp",
+    "x": 4600,
+    "y": 420
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "spawn",
+    "kind": "radical",
+    "x": 4820,
+    "y": 400
+   },
+   {
+    "op": "snap",
+    "label": "0"
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "snap",
+    "label": "30"
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "snap",
+    "label": "60"
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "snap",
+    "label": "90"
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "snap",
+    "label": "120"
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "snap",
+    "label": "150"
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "snap",
+    "label": "180"
+   }
+  ]
+ },
+ {
+  "name": "drifter-chase",
+  "ops": [
+   {
+    "op": "become",
+    "id": "aqua"
+   },
+   {
+    "op": "god"
+   },
+   {
+    "op": "warp",
+    "x": 4600,
+    "y": 420
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "spawn",
+    "kind": "drifter",
+    "x": 4850,
+    "y": 300
+   },
+   {
+    "op": "snap",
+    "label": "0"
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "snap",
+    "label": "30"
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "snap",
+    "label": "60"
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "snap",
+    "label": "90"
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "snap",
+    "label": "120"
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "snap",
+    "label": "150"
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "snap",
+    "label": "180"
+   }
+  ]
+ },
+ {
+  "name": "contact-and-fallback",
+  "ops": [
+   {
+    "op": "party",
+    "ids": [
+     "aqua",
+     "wick",
+     "oxa"
+    ]
+   },
+   {
+    "op": "become",
+    "id": "aqua"
+   },
+   {
+    "op": "lvl",
+    "n": 1
+   },
+   {
+    "op": "warp",
+    "x": 4600,
+    "y": 420
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "electrons",
+    "n": 5
+   },
+   {
+    "op": "spawn",
+    "kind": "radical",
+    "x": 4610,
+    "y": 410,
+    "frozen": true,
+    "hp": 30
+   },
+   {
+    "op": "tick",
+    "n": 2
+   },
+   {
+    "op": "snap",
+    "label": "touched"
+   },
+   {
+    "op": "tick",
+    "n": 300
+   },
+   {
+    "op": "snap",
+    "label": "five seconds in it"
+   }
+  ]
+ },
+ {
+  "name": "xp",
+  "ops": [
+   {
+    "op": "party",
+    "ids": [
+     "aqua",
+     "wick"
+    ]
+   },
+   {
+    "op": "become",
+    "id": "aqua"
+   },
+   {
+    "op": "lvl",
+    "n": 1
+   },
+   {
+    "op": "god"
+   },
+   {
+    "op": "warp",
+    "x": 2760,
+    "y": 400
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "spawn",
+    "kind": "radical",
+    "x": 2810,
+    "y": 380,
+    "frozen": true
+   },
+   {
+    "op": "tick",
+    "n": 10
+   },
+   {
+    "op": "snap",
+    "label": "before"
+   },
+   {
+    "op": "press",
+    "action": "light"
+   },
+   {
+    "op": "tick",
+    "n": 24
+   },
+   {
+    "op": "press",
+    "action": "light"
+   },
+   {
+    "op": "tick",
+    "n": 24
+   },
+   {
+    "op": "press",
+    "action": "light"
+   },
+   {
+    "op": "tick",
+    "n": 24
+   },
+   {
+    "op": "press",
+    "action": "light"
+   },
+   {
+    "op": "tick",
+    "n": 24
+   },
+   {
+    "op": "press",
+    "action": "light"
+   },
+   {
+    "op": "tick",
+    "n": 24
+   },
+   {
+    "op": "press",
+    "action": "light"
+   },
+   {
+    "op": "tick",
+    "n": 24
+   },
+   {
+    "op": "tick",
+    "n": 60
+   },
+   {
+    "op": "snap",
+    "label": "after"
+   }
+  ]
+ },
+ {
+  "name": "wick-light-confuse",
+  "random": 0.1,
+  "ops": [
+   {
+    "op": "become",
+    "id": "wick"
+   },
+   {
+    "op": "god"
+   },
+   {
+    "op": "warp",
+    "x": 4600,
+    "y": 420
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "spawn",
+    "kind": "radical",
+    "x": 4650,
+    "y": 400,
+    "frozen": true,
+    "hp": 30
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "press",
+    "action": "light"
+   },
+   {
+    "op": "tick",
+    "n": 40
+   },
+   {
+    "op": "snap",
+    "label": "after"
+   }
+  ]
+ },
+ {
+  "name": "bot-aqua-ox-0.1",
+  "random": 0.1,
+  "ops": [
+   {
+    "op": "become",
+    "id": "aqua"
+   },
+   {
+    "op": "lvl",
+    "n": 8
+   },
+   {
+    "op": "electrons",
+    "n": 20
+   },
+   {
+    "op": "warp",
+    "x": 4940,
+    "y": 398
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "summonBoss",
+    "who": "ox"
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "bot",
+    "secs": 40,
+    "every": 60
+   }
+  ]
+ },
+ {
+  "name": "bot-aqua-ox-0.3",
+  "random": 0.3,
+  "ops": [
+   {
+    "op": "become",
+    "id": "aqua"
+   },
+   {
+    "op": "lvl",
+    "n": 8
+   },
+   {
+    "op": "electrons",
+    "n": 20
+   },
+   {
+    "op": "warp",
+    "x": 4940,
+    "y": 398
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "summonBoss",
+    "who": "ox"
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "bot",
+    "secs": 40,
+    "every": 60
+   }
+  ]
+ },
+ {
+  "name": "bot-kohl-ox-0.6",
+  "random": 0.6,
+  "ops": [
+   {
+    "op": "become",
+    "id": "kohl"
+   },
+   {
+    "op": "lvl",
+    "n": 8
+   },
+   {
+    "op": "electrons",
+    "n": 20
+   },
+   {
+    "op": "warp",
+    "x": 4940,
+    "y": 398
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "summonBoss",
+    "who": "ox"
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "bot",
+    "secs": 40,
+    "every": 60
+   }
+  ]
+ },
+ {
+  "name": "bot-wick-ox-0.9",
+  "random": 0.9,
+  "ops": [
+   {
+    "op": "become",
+    "id": "wick"
+   },
+   {
+    "op": "lvl",
+    "n": 8
+   },
+   {
+    "op": "electrons",
+    "n": 20
+   },
+   {
+    "op": "warp",
+    "x": 4940,
+    "y": 398
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "summonBoss",
+    "who": "ox"
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "bot",
+    "secs": 40,
+    "every": 60
+   }
+  ]
+ },
+ {
+  "name": "bot-oxa-brine-0.1",
+  "random": 0.1,
+  "ops": [
+   {
+    "op": "become",
+    "id": "oxa"
+   },
+   {
+    "op": "lvl",
+    "n": 12
+   },
+   {
+    "op": "electrons",
+    "n": 20
+   },
+   {
+    "op": "warp",
+    "x": 7940,
+    "y": -1140
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "summonBoss",
+    "who": "brine"
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "bot",
+    "secs": 40,
+    "every": 60
+   }
+  ]
+ },
+ {
+  "name": "bot-oxa-brine-0.3",
+  "random": 0.3,
+  "ops": [
+   {
+    "op": "become",
+    "id": "oxa"
+   },
+   {
+    "op": "lvl",
+    "n": 12
+   },
+   {
+    "op": "electrons",
+    "n": 20
+   },
+   {
+    "op": "warp",
+    "x": 7940,
+    "y": -1140
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "summonBoss",
+    "who": "brine"
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "bot",
+    "secs": 40,
+    "every": 60
+   }
+  ]
+ },
+ {
+  "name": "bot-aqua-brine-0.6",
+  "random": 0.6,
+  "ops": [
+   {
+    "op": "become",
+    "id": "aqua"
+   },
+   {
+    "op": "lvl",
+    "n": 8
+   },
+   {
+    "op": "electrons",
+    "n": 20
+   },
+   {
+    "op": "warp",
+    "x": 7940,
+    "y": -1140
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "summonBoss",
+    "who": "brine"
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "bot",
+    "secs": 40,
+    "every": 60
+   }
+  ]
+ },
+ {
+  "name": "bot-wick-brine-0.9",
+  "random": 0.9,
+  "ops": [
+   {
+    "op": "become",
+    "id": "wick"
+   },
+   {
+    "op": "lvl",
+    "n": 8
+   },
+   {
+    "op": "electrons",
+    "n": 20
+   },
+   {
+    "op": "warp",
+    "x": 7940,
+    "y": -1140
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "summonBoss",
+    "who": "brine"
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "bot",
+    "secs": 40,
+    "every": 60
+   }
+  ]
+ }
+]

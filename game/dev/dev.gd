@@ -7,6 +7,8 @@ extends RefCounted
 ## for a sim it built itself and steps it as fast as it likes.
 
 const Sim := preload("res://core/sim/sim.gd")
+const Combat := preload("res://core/sim/combat.gd")
+const Foes := preload("res://core/sim/foes.gd")
 
 var sim: Sim
 
@@ -78,6 +80,147 @@ func become(id: String) -> bool:
 		swap(sim.party.find(id))
 		tick(20)
 	return false
+
+
+# ── fighting ─────────────────────────────────────────────────────────────
+
+func god() -> void:
+	sim.player.maxhp = 1e6
+	sim.player.hp = 1e6
+
+
+## everyone back to their real maximum, the active one included
+func mortal() -> void:
+	sim.sync_active()
+	for id in sim.roster:
+		sim.hp_pool[id] = sim.max_hp_of(id)
+	sim.player.hp = sim.hp_pool[sim.char_now().id]
+
+
+func heal_all() -> void:
+	for id in sim.roster:
+		sim.hp_pool[id] = sim.max_hp_of(id)
+	sim.player.hp = sim.player.maxhp
+
+
+func hurt_all(f: float) -> void:
+	for id in sim.roster:
+		sim.hp_pool[id] = maxf(1, sim.js_round(sim.max_hp_of(id) * f))
+	sim.player.hp = sim.hp_pool[sim.char_now().id]
+
+
+func set_lvl(n: int) -> int:
+	for id in sim.roster:
+		sim.lvl_pool[id] = clampi(n, 1, sim.MAX_LEVEL)
+		sim.xp_pool[id] = 0
+		sim.hp_pool[id] = sim.max_hp_of(id)
+	sim.sync_active()
+	sim.player.hp = sim.player.maxhp
+	return sim.lvl_of(sim.char_now().id)
+
+
+func clear() -> void:
+	for e in sim.enemies.duplicate():
+		Combat.kill_enemy(sim, e)
+	if sim.boss != null and not sim.boss.dead:
+		sim.boss.hp = 0.0
+		Combat.kill_enemy(sim, sim.boss)
+
+
+func zap() -> void:
+	sim.zones.clear()
+	sim.bolts.clear()
+	sim.beams.clear()
+	Combat.clear_buffs(sim)
+
+
+func drop_boss() -> void:
+	if sim.boss != null:
+		sim.boss.dead = true
+		sim.boss = null
+
+
+## a boss-sized target that does nothing — what a DPS bench should hit
+func boss_dummy(x: float, y: float) -> void:
+	var b: Dictionary = Foes.make_boss(sim, x, y)
+	b.inert = true
+	b.lo = x - 4
+	b.hi = x + 4
+	b.hp = 1000000.0
+	b.maxhp = 1000000.0
+	b.floorY = y + 62
+	sim.boss = b
+
+
+func summon_boss(who: String) -> Dictionary:
+	sim.boss = Foes.make_brine(sim, 8200, sim.WORKS_Y - 56) if who == "brine" else Foes.make_boss(sim, 5200, sim.FLOOR_Y - 62)
+	return {"hp": sim.boss.hp, "max": sim.boss.maxhp}
+
+
+func face_right() -> void:
+	sim.player.face = 1
+
+
+func ready_heavy() -> void:
+	sim.player.cd = 0.0
+	sim.player.lcd = 0.0
+
+
+func heavy_ready() -> bool:
+	return sim.player.cd <= 0 and sim.player.atk <= 0
+
+
+## a radical that stands there and takes it; face_away turns its back to you
+func spawn(x: float, y: float, face_away: Variant = null) -> void:
+	var e: Dictionary = Foes.make_radical(sim, x, y)
+	if face_away != null:
+		e.face = sim.player.face if face_away else -sim.player.face
+	e.frozen = true
+	sim.enemies.append(e)
+
+
+func spawn_kind(x: float, y: float, kind: String, hp := 30.0) -> Dictionary:
+	var e: Dictionary = Foes.make_drifter(sim, x, y) if kind == "drifter" else Foes.make_radical(sim, x, y)
+	e.frozen = true
+	e.hp = hp
+	e.maxhp = hp
+	sim.enemies.append(e)
+	return e
+
+
+func spawn_at(x: float, y: float) -> int:
+	var e: Dictionary = Foes.make_radical(sim, x, y)
+	e.frozen = true
+	e.under = y > 620
+	sim.enemies.append(e)
+	return e.lvl
+
+
+func enemy_hp() -> Array:
+	return sim.enemies.map(func(e): return e.hp)
+
+
+func status_of(i: int) -> Dictionary:
+	return sim.enemies[i].get("st", {}).duplicate() if i < sim.enemies.size() else {}
+
+
+func my_status() -> Dictionary:
+	return sim.player.st.duplicate()
+
+
+func burn_me() -> bool:
+	return Combat.inflict_player(sim, "burn")
+
+
+func freeze_me() -> bool:
+	return Combat.inflict_player(sim, "freeze")
+
+
+func hps() -> Dictionary:
+	var o := {}
+	for id in sim.roster:
+		o[id] = Sim.js_round(sim.hp_pool[id])
+	return o
 
 
 # ── getters ──────────────────────────────────────────────────────────────

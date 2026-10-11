@@ -185,6 +185,19 @@ function storyFromSource(src){
   await r.close();
   write('reach.json', reach);
 
+  /* every point a beat spawns an enemy at (prototype/tests/levels.js), and the
+     area and level the prototype gives it — enemies are born at the level of
+     the ground they stand on, so this is the whole of "area levels" */
+  const SPAWNS = [[1700,300],[1850,300],[2050,250],[2320,200],[2760,280],[2900,280],[3040,280],[2860,200],
+    [3560,280],[3700,280],[3840,280],[3660,210],[4260,280],[4420,280],[4560,280],[4380,210],[4300,260],[4460,260],
+    [6620,280],[6900,280],[6760,240],[7320,100],[7420,150],[9080,100],[9080,-180],[9260,180],
+    [6180,820],[5900,760],[4700,1040],[4400,1040],[4900,900],[3980,1280],[8500,-1180],[7000,-896],[7000,-1666]];
+  const lv = await open({ lockstep: true });
+  const levelsAt = [];
+  for (const [x, y] of SPAWNS) levelsAt.push({x, y, ...(await lv.ev(a => __VAL.levelAt(a[0], a[1]), [x, y]))});
+  await lv.close();
+  write('levels.json', { spawns: levelsAt });
+
   console.log('extracting from', path.relative(process.cwd(), GAME));
   write('world.json', { constants, ...world });
   write('scenery.json', scenery);

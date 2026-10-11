@@ -9,7 +9,7 @@
     "edit": "godot --path game -e",
     "shots": "node tools/shots.js",
     "data": "node tools/build-data.js",
-    "reference": "node reference/extract.js && node reference/golden.js",
+    "reference": "node reference/extract.js && node reference/golden.js && node reference/combat.js",
     "play:proto": "open prototype/valence.html",
     "test:proto": "node prototype/tests/town.js && node prototype/tests/reach.js && node prototype/tests/moves.js && node prototype/tests/levels.js",
     "test:proto:classes": "node prototype/tests/classes.js",

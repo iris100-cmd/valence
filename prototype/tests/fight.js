@@ -32,6 +32,12 @@ const { chromium } = require('playwright');
                             held = k; if (k) await page.keyboard.down(k); };
 
   const fight = async (who, lvl, which) => {
+    /* If the last fight ended in a death, the respawn is still pending: heal
+       the party now and the death still lands a moment later, putting the
+       next fighter back at the checkpoint ~1,900px from the arena. That is
+       what made Oxa "do no damage to Brine in 100s" after Aqua died to the
+       Oxidizer — alone, she wins in 25s. Wait the death out first. */
+    for (let i = 0; i < 40 && (await ev(()=>__VAL.hp)) <= 0; i++) await wait(100);
     await beWho(who);
     await ev(l=>__VAL.setLvl(l), lvl); await wait(200);
     await ev(()=>{ __VAL.clear(); __VAL.dropBoss(); __VAL.unhold(); __VAL.zap(); __VAL.healAll(); });

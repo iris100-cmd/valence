@@ -127,12 +127,30 @@ What it turned out to involve:
 
 Stage 1 dev keys, until the story and menus arrive: `[` `]` change who's in the party · `B` become water (and back) · `T` / `shift+T` jump to the next / previous named place · `H` hide the key list.
 
-### Stage 2 — fighting
+### Stage 2 — fighting ✅ *built 2026-10-11 — waiting on your fight check*
 
 - Light and heavy, the five classes, the twenty named moves, the four statuses, bolts, beams, zones and waves.
 - Radicals, drifters, the Oxidizer, Brine. XP, levels, area levels, respawns, drops, hitstop and shake.
 - **Tests:** moves (17), classes, DPS against the reference table, the fight bot against both bosses, levels.
 - **You check:** fight both bosses with each character.
+
+What it turned out to involve:
+
+- **Combat matches the prototype exactly, in 63 scenarios** (`reference/combat.js` → `game/tests/test_combat.gd`, 127 checks): every character's light and heavy, the damage bench for all ten at levels 1, 8 and 20, enemy movement, XP, contact damage and the party stepping in, and eight boss fights against a dodging bot — same result, same tick. Weakening Oxa's bonus by a quarter fails three of them.
+- **How two programs can be held to the same fight:** combat is full of chance, and two games only roll the same numbers if they draw them in the same order — they don't. So for these runs every roll is pinned to one value on both sides; then order can't matter. Different pins make each boss pick each of its moves. What a pin can't reach (Wick's 30% confuse) is tested by rate.
+- **The prototype's own tests pass on the port:** all 17 move assertions, the class checks, the level checks — and every one of the 35 spawn points in the game is born at the prototype's level.
+- **The combat drawing matches,** measured: three fight scenes photographed in both games, all under 0.1% of pixels different.
+- **The Brine puzzles from stage 0 were both the bench, not the game.** Oxa "doing no damage" happened only when the previous fight ended in a death the bot didn't wait out — she was respawned 1,900px away. Alone, she beats Brine in 25s. Brine landing no hits on a dodging bot is her design: her fight takes electrons, not health. `fight.js` now waits out a death.
+- **Things the parity tests dug out of the prototype:**
+  - a gameplay line hiding in the HUD code — the active character's health was copied into the party's pool by the display, every frame. It's in the simulation now;
+  - a once-a-second safety net that puts every node and deposit back, which had a bench healing on a node mid-fight;
+  - the story still running under the sandbox: a bot that dodged onto the Record Floor walked into a conversation that froze the fight for 32 seconds.
+- **Two prototype bugs, kept for now because the port is faithful — your call:**
+  - **Electron drops ignore the ground.** They fall until they reach the road's height, wherever they were dropped: a kill in the Underside sends its electrons *up* to the road, and in the Ionworks they fall straight through the floor — including the 24 Brine drops when she dies.
+  - **Brine's outer shell is meant to open towards you** and doesn't: the code counts the camera twice.
+- Drawing now costs up to 14.7ms a frame on this Mac with enemies on screen; the simulation 0.8ms.
+
+Stage 2 dev keys: `R` a radical, `F` a drifter, `O` fight the Oxidizer, `I` fight Brine, `C` clear, `=` / `-` the party's level, `V` invincible. The bottom-left panel is an interim HUD; the prototype's real one is stage 4.
 
 ### Stage 3 — the world's machinery
 

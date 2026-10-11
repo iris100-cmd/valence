@@ -13,11 +13,7 @@ const Dev := preload("res://dev/dev.gd")
 const Controls := preload("res://core/controls.gd")
 const Canvas2D := preload("res://render/canvas2d.gd")
 const View := preload("res://render/view.gd")
-const Backdrop := preload("res://render/paint/backdrop.gd")
-const Town := preload("res://render/paint/town.gd")
-const Works := preload("res://render/paint/works.gd")
-const Ground := preload("res://render/paint/ground.gd")
-const Actors := preload("res://render/paint/actors.gd")
+const Frame := preload("res://render/frame.gd")
 const Hud := preload("res://ui/hud.gd")
 
 var sim: Sim
@@ -27,6 +23,7 @@ var view: View
 var hud: Hud
 
 var lineup := 0          # dev: which four of the ten are fielded
+var god_mode := false    # dev: nothing lands
 var place := -1          # dev: the last place T took you
 var places: Array = []
 
@@ -36,6 +33,7 @@ func _ready() -> void:
 	sim = Sim.new()
 	dev = Dev.new(sim)
 	sim.setup_sandbox()
+	sim.Foes.stock_underside(sim)
 	canvas = Canvas2D.new(self)
 	view = View.new(canvas, sim)
 	places = dev.landmarks().filter(func(m): return not is_nan(m.x))
@@ -154,11 +152,46 @@ static func pose(sm: Sim, s: Dictionary) -> void:
 	sm.time = s.time - Dev.DT
 	sm.shake = 0.0
 	sm.shake_t = 0.0
+	# fights: the same things tools/shots.js builds on the prototype, field for field
+	sm.enemies = []
+	sm.boss = null
+	for k in ["bolts", "beams", "zones", "waves", "warns", "drops", "ions"]:
+		sm.set(k, [])
+	for o in s.get("setup", []):
+		var f: Dictionary = o.duplicate()
+		var k: String = f.e
+		f.erase("e")
+		match k:
+			"radical", "drifter":
+				var e: Dictionary = sm.Foes.make_radical(sm, f.x, f.y) if k == "radical" else sm.Foes.make_drifter(sm, f.x, f.y)
+				e.merge(f, true)
+				sm.enemies.append(e)
+			"boss":
+				var b: Dictionary = sm.Foes.make_brine(sm, f.x, f.y) if f.who == "brine" else sm.Foes.make_boss(sm, f.x, f.y)
+				b.merge(f, true)
+				sm.boss = b
+			"zone": sm.Combat.add_zone(sm, f)
+			"bolt":
+				sm.Combat.spawn_bolt(sm, f.x, f.y, signf(f.vx), 2, f.col, {"r": f.r})
+				sm.bolts[sm.bolts.size() - 1].merge(f, true)
+			"beam": sm.beams.append({"t": 0.0}.merged(f, true))
+			"warn": sm.warns.append({"dmg": 10.0, "steal": 0, "fired": 0.0}.merged(f, true))
+			"wave": sm.waves.append({"spd": 620.0, "dmg": 5.0, "hit": []}.merged(f, true))
+			"drop": sm.drops.append({"vx": 0.0, "vy": 0.0, "got": false}.merged(f, true))
+			"ion": sm.ions.append({"got": false}.merged(f, true))
 
 
 func _physics_process(delta: float) -> void:
 	for a in Controls.SIM_ACTIONS:
 		sim.input.set_action(a, Input.is_action_pressed(a), Input.is_action_just_pressed(a))
+	# a Mac trackpad has one button: ctrl+click is the right click
+	var ctrl := Input.is_key_pressed(KEY_CTRL)
+	var click_held := Input.is_action_pressed("light")
+	var click_now := Input.is_action_just_pressed("light")
+	sim.input.set_action("light", click_held and not ctrl, click_now and not ctrl)
+	sim.input.set_action("heavy", Input.is_action_pressed("heavy") or (click_held and ctrl),
+		Input.is_action_just_pressed("heavy") or (click_now and ctrl))
+	sim.aim = _aim()
 	_dev_keys()
 	sim.step(delta)
 	for t in sim.toasts:
@@ -189,28 +222,25 @@ var layer_us := {}
 
 
 func _paint() -> void:
-	view.frame()
-	var off := sim.shake_offset()
-	canvas.set_transform_identity()
-	canvas.save()
-	canvas.translate(off.x, off.y)
-	_layer("background", Backdrop.draw_background)
-	canvas.translate(0, -view.cam_y)
-	_layer("solids", Ground.draw_solids)
-	_layer("breakables", Ground.draw_breakables)
-	_layer("hazards", Ground.draw_hazards)
-	_layer("works", Works.draw_works)
-	_layer("town", Town.draw_town)
-	_layer("player", Actors.draw_player)
-	_layer("parts", Actors.draw_parts)
-	canvas.restore()
-	_layer("vignette", Backdrop.draw_vignette)
+	Frame.paint(view, sim.shake_offset(), _layer)
 
 
 func _layer(name: String, fn: Callable) -> void:
 	var t0 := Time.get_ticks_usec()
 	fn.call(view)
 	layer_us[name] = layer_us.get(name, 0) + Time.get_ticks_usec() - t0
+
+
+## where the player is aiming, in world coordinates: the mouse — or, with a
+## controller, the right stick, which wins whenever it's pushed. Only Vesper's
+## basic attack reads it (milestone 2 decides how a phone aims).
+func _aim() -> Vector2:
+	var stick := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+	var rs := Vector2(Input.get_joy_axis(0, JOY_AXIS_RIGHT_X), Input.get_joy_axis(0, JOY_AXIS_RIGHT_Y))
+	if rs.length() > 0.35:
+		return Vector2(sim.player.x + 11, sim.player.y + 13) + rs.normalized() * 300
+	var m := get_local_mouse_position()
+	return Vector2(m.x + sim.cam, m.y + sim.cam_y)
 
 
 # ── wider screens ─────────────────────────────────────────────────────────
@@ -240,11 +270,11 @@ func _fit() -> void:
 # ── stage 1 dev keys ─────────────────────────────────────────────────────
 
 const HELP := [
-	"A D / arrows  move        SPACE W  jump (hold for height)",
-	"S + SPACE  drop through a grating",
-	"1-4  swap        TAB Q E  next",
-	"[ ]  change who's in the party        B  become water / stop",
-	"T  next place    SHIFT+T  previous    H  hide this",
+	"A D / arrows  move        SPACE W  jump (hold for height)        S + SPACE  drop through a grating",
+	"CLICK J Z  attack        RIGHT-CLICK K X  heavy (ctrl+click on a trackpad)        1-4  swap   TAB Q E  next",
+	"[ ]  change who's in the party        B  become water / stop        T  next place   SHIFT+T  previous",
+	"R  radical   F  drifter   O  fight the Oxidizer   I  fight Brine   C  clear   = -  party level   V  invincible",
+	"H  hide this",
 ]
 
 
@@ -272,6 +302,39 @@ func _dev_keys() -> void:
 			sim.bond_free("water")
 		else:
 			sim.unbond()
+	# stage 2: something to fight
+	var p := sim.player
+	if Input.is_action_just_pressed("dev_radical") or Input.is_action_just_pressed("dev_drifter"):
+		var kind := "radical" if Input.is_action_just_pressed("dev_radical") else "drifter"
+		var x: float = p.x + p.face * 220
+		var e: Dictionary = sim.Foes.make_radical(sim, x, p.y - 20) if kind == "radical" else sim.Foes.make_drifter(sim, x, p.y - 60)
+		sim.enemies.append(e)
+		sim.toast("a %s, level %d" % [kind, e.lvl])
+	if Input.is_action_just_pressed("dev_oxidizer") or Input.is_action_just_pressed("dev_brine"):
+		var brine := Input.is_action_just_pressed("dev_brine")
+		dev.clear()
+		dev.drop_boss()
+		sim.unbond()
+		dev.warp(7940.0 if brine else 4940.0, -1140.0 if brine else 398.0)
+		sim.cam = clampf(p.x + 11 - sim.W / 2, 0, sim.WORLD_W - sim.W)
+		sim.cam_y = (sim.WORKS_Y - 240) if brine else 0.0
+		dev.summon_boss("brine" if brine else "ox")
+		sim.toast(("BRINE" if brine else "THE OXIDIZER") + " — level %d" % sim.boss.lvl)
+	if Input.is_action_just_pressed("dev_clear"):
+		dev.clear()
+		dev.drop_boss()
+	if Input.is_action_just_pressed("dev_lvl_up") or Input.is_action_just_pressed("dev_lvl_down"):
+		var lv := clampi(sim.lvl_of(sim.char_now().id) + (1 if Input.is_action_just_pressed("dev_lvl_up") else -1), 1, sim.MAX_LEVEL)
+		dev.set_lvl(lv)
+		sim.toast("the party is level %d" % lv)
+	if Input.is_action_just_pressed("dev_god"):
+		god_mode = not god_mode
+		sim.toast("invincible" if god_mode else "mortal again")
+		if not god_mode:
+			dev.mortal()
+	if god_mode:
+		p.iframe = maxf(p.iframe, 0.2)
+
 	if Input.is_action_just_pressed("dev_place") and places.size():
 		place = (place + (-1 if Input.is_key_pressed(KEY_SHIFT) else 1) + places.size()) % places.size()
 		var m: Dictionary = places[place]

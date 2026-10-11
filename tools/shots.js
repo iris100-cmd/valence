@@ -39,6 +39,23 @@ const SPOTS = [
   { name: 'high-road',   x: 7630, y: -898,  who: 'wick',   camY: -1100 },
   { name: 'underside',   x: 4464, y: 872,   who: 'lume',   camY: 600 },
   { name: 'sump',        x: 6000, y: 872,   who: 'kohl',   camY: 600 },
+  /* fights: the same things, built field for field on both sides */
+  { name: 'fight-cave', x: 4560, y: 434, who: 'wick', camY: 0, setup: [
+      { e: 'radical', x: 4700, y: 436, phase: .7, flash: 0, face: -1, st: { burn: 2.2 } },
+      { e: 'radical', x: 4800, y: 436, phase: 2.1, flash: .1, face: 1, st: {} },
+      { e: 'drifter', x: 4900, y: 330, phase: 1.3, bob: .4, st: { freeze: 1.5, confuse: 3 } },
+      { e: 'bolt', x: 4640, y: 447, vx: 520, vy: 0, col: '#5fe0c8', t: .1, ph: 1, r: 14 },
+      { e: 'drop', x: 4620, y: 440, ph: .3, age: 1 }, { e: 'drop', x: 4660, y: 452, ph: 2.2, age: 1 },
+      { e: 'ion', x: 4980, y: 420, ph: 1.4 } ] },
+  { name: 'fight-oxidizer', x: 5000, y: 434, who: 'aqua', camY: 0, setup: [
+      { e: 'boss', who: 'ox', x: 5240, y: 398, phase: 1.6, state: 'idle', t: 1, flash: 0, dir: -1 },
+      { e: 'warn', x: 4900, y: 360, w: 92, h: 160, t: .6, dur: 1.15, col: '#b45cff' },
+      { e: 'zone', x: 5040, y: 388, w: 200, h: 92, col: '#8ffbe0', life: 5, t: 1, arm: 0 },
+      { e: 'beam', x: 5011, y: 447, ang: -.2, len: 300, life: .15, col: '#ff9a52' } ] },
+  { name: 'fight-brine', x: 8000, y: -1106, who: 'oxa', camY: -1300, setup: [
+      { e: 'boss', who: 'brine', x: 8200, y: -1136, phase: .9, state: 'siphon', t: -.2, flash: 0, dir: -1, siphon: 1 },
+      { e: 'wave', x: 8080, y: -1093, dir: 1, big: true, life: 1, max: 1.5, h: 250 },
+      { e: 'zone', x: 7900, y: -1106, w: 260, h: 30, col: '#ff8a3d', life: 9, t: 1, arm: 1.5, armMax: 3 } ] },
 ].map(s => ({ face: 1, form: 'H', time: 3.2, phase: 1.1, ...s }))
  .filter(s => !process.env.ONLY || s.name.includes(process.env.ONLY));
 
@@ -57,6 +74,22 @@ const POSE = s => `(() => {
   deposits.length = 0; cutters.length = 0; warns.length = 0; terminals.length = 0;
   zones.length = 0; beams.length = 0; bolts.length = 0;
   hold = null; memory = null; gacha = null; nearThing = null;
+  for (const o of (s.setup || [])){
+    const { e: k, ...f } = o;
+    if (k === 'radical' || k === 'drifter'){
+      const e = (k === 'radical' ? makeRadical : makeDrifter)(f.x, f.y);
+      Object.assign(e, f); enemies.push(e);
+    } else if (k === 'boss'){
+      const b = f.who === 'brine' ? makeBrine(f.x, f.y) : makeBoss(f.x, f.y);
+      Object.assign(b, f); boss = b;
+    } else if (k === 'zone') addZone(f);
+    else if (k === 'bolt'){ spawnBolt(f.x, f.y, Math.sign(f.vx), 2, f.col, {r: f.r}); Object.assign(bolts[bolts.length - 1], f); }
+    else if (k === 'beam') beams.push(Object.assign({t: 0}, f));
+    else if (k === 'warn') warns.push(Object.assign({dmg: 10, steal: 0, fired: 0}, f));
+    else if (k === 'wave') waves.push(Object.assign({spd: 620, dmg: 5, hit: new Set()}, f));
+    else if (k === 'drop') drops.push(Object.assign({vx: 0, vy: 0, got: false}, f));
+    else if (k === 'ion') ions.push(Object.assign({got: false}, f));
+  }
   return true;
 })()`;
 

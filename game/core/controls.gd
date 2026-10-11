@@ -34,7 +34,15 @@ const ACTIONS := {
 	"editor": [KEY_QUOTELEFT, KEY_F2],
 	"confirm": [KEY_ENTER, KEY_SPACE],
 	"cancel": [KEY_ESCAPE],
-	# stage 1 dev keys
+	# dev keys, until the story, menus and HUD arrive
+	"dev_radical": [KEY_R],
+	"dev_drifter": [KEY_F],
+	"dev_oxidizer": [KEY_O],
+	"dev_brine": [KEY_I],
+	"dev_clear": [KEY_C],
+	"dev_lvl_up": [KEY_EQUAL],
+	"dev_lvl_down": [KEY_MINUS],
+	"dev_god": [KEY_V],
 	"dev_lineup_prev": [KEY_BRACKETLEFT, ["pad", JOY_BUTTON_LEFT_SHOULDER]],
 	"dev_lineup_next": [KEY_BRACKETRIGHT],
 	"dev_water": [KEY_B, ["pad", JOY_BUTTON_B]],
@@ -42,7 +50,8 @@ const ACTIONS := {
 	"dev_help": [KEY_H, ["pad", JOY_BUTTON_BACK]],
 }
 
-## the actions the simulation reads each tick
+## the actions the simulation reads each tick (light and heavy are read
+## separately in main.gd, for the trackpad's ctrl+click)
 const SIM_ACTIONS := ["left", "right", "jump", "down", "swap_1", "swap_2", "swap_3", "swap_4", "swap_next"]
 
 

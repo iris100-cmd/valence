@@ -20,6 +20,7 @@ var _toast_t := 0.0
 var _toast_a := 0.0
 var _status: Label
 var _help: Label
+var _fight: Control       # the boss bar and the interim player panel, drawn by hand
 
 
 func _ready() -> void:
@@ -64,6 +65,12 @@ func _ready() -> void:
 	_help.position = Vector2(14, 12)
 	_help.modulate.a = 0.75
 	add_child(_help)
+
+	_fight = Control.new()
+	_fight.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_fight.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_fight.draw.connect(_draw_fight)
+	add_child(_fight)
 
 
 func _label(font: Font, size: int, col: Color) -> Label:
@@ -113,3 +120,65 @@ func _process(delta: float) -> void:
 
 	_status.text = status
 	_help.text = "\n".join(help_lines) if help_on else "H  help"
+	_fight.queue_redraw()
+
+
+# ── the fight ─────────────────────────────────────────────────────────────
+# The boss bar is the prototype's (#bossbar: 420 wide, top centre, its name,
+# level and subtitle over a 6px track). The panel bottom-left is INTERIM —
+# the prototype's element tile, XP bar, move cards and party list are a
+# stage 4 port; until then this says the same things plainly.
+
+const BOSS_NAMES := {"ox": ["THE OXIDIZER", "UNPAIRED · SEEKING"], "brine": ["A SHADOWY FIGURE", "STARVING"]}
+
+
+func _draw_fight() -> void:
+	var sim = get_parent().sim
+	var vw := _fight.size.x
+	var b: Variant = sim.boss
+	if b != null and not b.dead and not b.get("inert", false):
+		var x0 := (vw - 420) / 2
+		var nm: Array = BOSS_NAMES.get(b.who, [String(b.who).to_upper(), ""])
+		var title := Fonts.face("chakra-400", 11, 0.22)
+		var sub := Fonts.face("plex-mono-400", 9, 0.12)
+		_fight.draw_string(title, Vector2(x0, 26), nm[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("#ffb4c1"))
+		var lv := "Lv %d" % b.lvl
+		var tw := title.get_string_size(nm[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
+		_fight.draw_rect(Rect2(x0 + tw + 8, 15, sub.get_string_size(lv, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x + 12, 14), Color("#ffb4c1", 0.75), false, 1)
+		_fight.draw_string(sub, Vector2(x0 + tw + 14, 26), lv, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("#ffb4c1", 0.75))
+		_fight.draw_string(sub, Vector2(x0, 26), nm[1], HORIZONTAL_ALIGNMENT_RIGHT, 420, 9, Color("#8a6a86"))
+		_fight.draw_rect(Rect2(x0, 32, 420, 6), Color(180 / 255.0, 92 / 255.0, 1.0, 0.14))
+		_fight.draw_rect(Rect2(x0, 32, 420, 6), Color(1.0, 77 / 255.0, 109 / 255.0, 0.32), false, 1)
+		var k: float = clampf(b.hp / b.maxhp, 0, 1)
+		var g := Gradient.new()
+		g.set_color(0, Color("#ff4d6d"))
+		g.set_color(1, Color("#b45cff"))
+		var steps := 24
+		for i in steps:
+			var w := 420.0 * k / steps
+			_fight.draw_rect(Rect2(x0 + i * w, 33, w + 0.5, 4), g.sample(float(i) / steps))
+
+	# interim player panel
+	var p = sim.player
+	var ch: Dictionary = sim.char_now()
+	var mono := Fonts.face("plex-mono-400", 11)
+	var head := Fonts.face("chakra-700", 13, 0.12)
+	var y0 := _fight.size.y - 78
+	var hp_k: float = clampf(p.hp / p.maxhp, 0, 1)
+	_fight.draw_rect(Rect2(10, y0 - 8, 300, 62), Color(8 / 255.0, 20 / 255.0, 30 / 255.0, 0.72))
+	_fight.draw_string(head, Vector2(18, y0 + 8), "%s  %s   Lv %d" % [ch.sym, ch.name, sim.lvl_of(ch.id)], HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(ch.color))
+	_fight.draw_rect(Rect2(18, y0 + 14, 180, 7), Color(1, 1, 1, 0.12))
+	_fight.draw_rect(Rect2(18, y0 + 14, 180 * hp_k, 7), Color("#ff4d6d").lerp(Color(ch.color), hp_k))
+	_fight.draw_string(mono, Vector2(204, y0 + 22), "%d / %d" % [int(ceil(p.hp)), int(p.maxhp)], HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("#cfe3f2"))
+	var cd_k: float = 1.0 - (p.cd / p.cd_max if p.cd_max > 0 else 0.0)
+	_fight.draw_string(mono, Vector2(18, y0 + 36), ch.heavyName, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("#cfe3f2", 0.8))
+	_fight.draw_rect(Rect2(120, y0 + 30, 78, 4), Color(1, 1, 1, 0.12))
+	_fight.draw_rect(Rect2(120, y0 + 30, 78 * cd_k, 4), Color("#8fe7ff") if cd_k >= 1 else Color("#8fe7ff", 0.5))
+	_fight.draw_string(mono, Vector2(204, y0 + 36), "e⁻ %d   H⁺ %d" % [sim.electrons, sim.hplus], HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("#8fe7ff"))
+	var x := 18.0
+	for id in sim.party:
+		var c: Dictionary = sim.CHARS[id]
+		var k2: float = clampf(sim.hp_pool[id] / sim.max_hp_of(id), 0, 1)
+		_fight.draw_rect(Rect2(x, y0 + 44, 66, 4), Color(1, 1, 1, 0.12))
+		_fight.draw_rect(Rect2(x, y0 + 44, 66 * k2, 4), Color(c.color, 0.9 if id == ch.id else 0.5))
+		x += 72

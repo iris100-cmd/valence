@@ -90,7 +90,7 @@ function sourceInfo(){
   };
 }
 
-async function open({ lockstep = true, seed = 1 } = {}){
+async function open({ lockstep = true, seed = 1, constRandom = null } = {}){
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'valence-ref-'));
   const file = path.join(dir, 'valence.html');
   fs.writeFileSync(file, patched(lockstep));
@@ -102,11 +102,13 @@ async function open({ lockstep = true, seed = 1 } = {}){
     const t = m.text();
     if (m.type() === 'error' && !t.includes('ERR_TUNNEL') && !t.includes('Failed to load resource')) errors.push(t);
   });
-  /* a seeded Math.random, so two extractions of the same file agree */
-  await page.addInitScript(s => {
+  /* a seeded Math.random, so two extractions of the same file agree — or,
+     for parity runs, every roll pinned to one value (see reference/combat.js) */
+  await page.addInitScript(([s, k]) => {
+    if (k !== null){ Math.random = () => k; return; }
     let x = s >>> 0;
     Math.random = () => { x = (x * 1664525 + 1013904223) >>> 0; return x / 4294967296; };
-  }, seed);
+  }, [seed, constRandom]);
   await page.goto('file://' + file);
   await page.waitForFunction(() => window.__REF && window.__VAL);
   const ev = (f, a) => page.evaluate(f, a);

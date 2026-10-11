@@ -225,6 +225,41 @@ func hps() -> Dictionary:
 	return o
 
 
+# ── the world's machinery ────────────────────────────────────────────────
+
+## every cutter on (or every one dark), mid-cycle
+func cutter_all(on: bool) -> void:
+	for c in sim.cutters:
+		c.t = c.period - 0.4 if on else 0.0
+		c.on = on
+		c.warn = false
+
+
+func cutter_freeze(v: bool) -> bool:
+	sim.cut_freeze = v
+	return v
+
+
+## the middle of one beam — on the line whatever angle it's at
+func cutter_mid(i := 0) -> Vector2:
+	var c: Dictionary = sim.cutters[i]
+	return Vector2(floorf((c.ax + c.bx) / 2 + 0.5), floorf((c.ay + c.by) / 2 + 0.5))
+
+
+func die() -> void:
+	for id in sim.roster:
+		sim.hp_pool[id] = 0.0
+	sim.player.hp = 0.0
+	sim.player.maxhp = sim.CHARS[sim.char_now().id].maxhp
+	sim.player.dead = 1.2
+
+
+## close any conversation, the way the prototype's closeDlg did
+func close_dlg() -> void:
+	sim.dq.clear()
+	sim.Machinery.next_line(sim)
+
+
 # ── getters ──────────────────────────────────────────────────────────────
 
 func me() -> Dictionary:

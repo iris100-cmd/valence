@@ -38,17 +38,17 @@ static func hypot(a: float, b: float) -> float:
 	return sqrt(a * a + b * b)
 
 
-## the electron deposits are stage 3; until then nothing is in the way
-static func box_deposits(_s, _box: Dictionary, _dmg: float, _dir: float) -> bool:
-	return false
+## the electron deposits live in machinery.gd; every attack reaches them through here
+static func box_deposits(s, box: Dictionary, dmg: float, dir: float) -> bool:
+	return s.Machinery.box_deposits(s, box, dmg, dir)
 
 
-static func rad_deposits(_s, _x: float, _y: float, _r: float, _dmg: float) -> void:
-	pass
+static func rad_deposits(s, x: float, y: float, r: float, dmg: float) -> void:
+	s.Machinery.rad_deposits(s, x, y, r, dmg)
 
 
-static func refill_deposits(_s) -> void:
-	pass
+static func refill_deposits(s) -> void:
+	s.Machinery.refill_deposits(s)
 
 
 # ═══ party buffs ══════════════════════════════════════════════════════════

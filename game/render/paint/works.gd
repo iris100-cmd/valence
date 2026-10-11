@@ -6,12 +6,9 @@ extends RefCounted
 ## World-layer functions: they run inside translate(0, -camY), so they
 ## subtract `cam` from x and never subtract camY.
 ##
-## The puzzle's moving parts aren't in the simulation until stage 3, so the
-## taps and coils are drawn from their layout in world.json in their resting
-## state — every coil empty — and terminals from the sim once it has them.
-## Each of those spots is marked `stage 3:`.
-
-const Data := preload("res://core/data.gd")
+## The puzzle's moving parts come from the simulation: the taps, the coils
+## with whatever charge they are holding and for how long, the shutters, and
+## the terminals with whether you have read them.
 
 ## how long a coil holds its charge (the prototype's COIL_SECS)
 const COIL_SECS := 17.0
@@ -59,13 +56,10 @@ static func draw_works(v) -> void:
 	var time: float = v.time
 	var W: float = v.W
 	var WPAL: Dictionary = v.WPAL
-	var w: Dictionary = Data.world()
-	# stage 3: taps and coils come from the simulation once the redox puzzle runs
-	var taps: Array = w.taps
-	var coils: Array = w.coils
+	var taps: Array = v.sim.taps
+	var coils: Array = v.sim.coils
 	var doors: Array = v.sim.doors
-	# stage 3: terminals are added as the story runs; the sim doesn't hold them yet
-	var terminals: Array = v.sim.terminals if "terminals" in v.sim else w.terminals
+	var terminals: Array = v.sim.terminals
 
 	# taps: a socket in the floor with a bead of current still in it
 	for t in taps:
@@ -97,9 +91,8 @@ static func draw_works(v) -> void:
 		c.fill_rect(sx - 9, coil.y - 58, 18, 58)
 		c.fill_style = WPAL.shell
 		c.fill_rect(sx - 6, coil.y - 56, 12, 54)
-		# stage 3: charge and t are the resting values from world.json (0) until the puzzle runs
-		var charge: float = coil.get("charge", 0)
-		var ct: float = coil.get("t", 0)
+		var charge: float = coil.charge
+		var ct: float = coil.t
 		var on := charge != 0
 		var col: String = WPAL.pos if charge > 0 else (WPAL.neg if charge < 0 else WPAL.dead)
 		if on:

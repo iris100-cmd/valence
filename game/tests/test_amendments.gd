@@ -192,3 +192,56 @@ func test_brines_gap_faces_you() -> void:
 				worst_proto = maxf(worst_proto, absf(angle_difference(proto, want)))
 	check(rad_to_deg(worst_fixed) < 0.01, "shipped: the gap points at you from every side (worst %.4f°)" % rad_to_deg(worst_fixed))
 	check(rad_to_deg(worst_proto) > 90, "prototype: it points somewhere else (as far off as %.0f°)" % rad_to_deg(worst_proto))
+
+
+# ── the Underside's drifters stay in the Underside ────────────────────────
+
+func test_the_undersides_drifters_stay_down_there() -> void:
+	for faithful in [true, false]:
+		var dev := world(faithful)
+		dev.warp(9000, 202)            # the player well away, on the shelf
+		dev.tick(120)
+		var drifters: Array = dev.sim.enemies.filter(func(e): return e.kind == "drifter" and e.get("under", false))
+		if not check(drifters.size() == 2, "the Underside's two drifters are there"):
+			continue
+		var ys: Array = drifters.map(func(e): return int(round(e.y)))
+		if faithful:
+			# they bob, so not exactly 434 — but above the road, which is the bug
+			check(ys.all(func(y): return y < dev.sim.FLOOR_Y), "prototype: both are up above the road, on the cave floor — %s" % [ys])
+		else:
+			check(ys.all(func(y): return y > dev.sim.FLOOR_Y + 200 and y < dev.sim.UNDER_Y), "shipped: both are under the road — %s" % [ys])
+			check(drifters.all(func(e): return dev.sim.area_at(e.x + e.w / 2, e.y + e.h / 2).key in ["under", "sump"]),
+				"and inside the Underside's areas — %s" % [drifters.map(func(e): return dev.sim.area_at(e.x + e.w / 2, e.y + e.h / 2).name)])
+
+
+# ── E is "use", not also "swap" ───────────────────────────────────────────
+
+## Oxa at a tap with Wick in the party: in the prototype, E (which was also
+## "next") swaps to Wick before the tap is used, and Wick gives instead of
+## Oxa taking. The game's own key bindings decide it, so this goes through them.
+func test_e_at_a_tap_is_oxa_taking() -> void:
+	const Controls := preload("res://core/controls.gd")
+	Controls.install()
+	var e_swaps: bool = InputMap.action_get_events("swap_next").any(func(ev): return ev is InputEventKey and ev.physical_keycode == KEY_E)
+	check(not e_swaps, "E is not bound to swapping")
+	check(InputMap.action_get_events("talk").any(func(ev): return ev is InputEventKey and ev.physical_keycode == KEY_E), "E is still 'use'")
+	for faithful in [true, false]:
+		var dev := world(faithful)
+		for d in dev.sim.doors:
+			d.open = false
+		dev.set_party(["oxa", "wick"])
+		dev.sim.active = 0
+		dev.sim.sync_active()
+		dev.warp(6489, -1110)
+		dev.tick(20)
+		# what E presses: in the prototype "talk" and "swap_next" both; in the game, "talk"
+		dev.sim.input.set_action("talk", true, true)
+		if faithful:
+			dev.sim.input.set_action("swap_next", true, true)
+		dev.tick(1)
+		dev.sim.input.release_all()
+		if faithful:
+			eq([dev.active(), dev.sim.player.carry], ["wick", 1], "prototype: E swaps to Wick, who gives one (+1)")
+		else:
+			eq([dev.active(), dev.sim.player.carry], ["oxa", -1], "shipped: Oxa takes one (-1)")
+

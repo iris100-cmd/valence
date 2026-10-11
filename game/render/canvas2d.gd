@@ -11,6 +11,7 @@ extends RefCounted
 ##   painting  fill stroke fill_rect stroke_rect fill_text, clip
 ##   state     save restore translate rotate scale, fill_style stroke_style
 ##             line_width line_cap global_alpha font text_align shadow_color shadow_blur
+##             global_composite_operation ('source-over', 'lighter', 'saturation')
 ##   gradients create_linear_gradient create_radial_gradient (add_color_stop)
 ##
 ## Semantics follow the canvas spec where it matters: path points are fixed
@@ -19,11 +20,21 @@ extends RefCounted
 ## Known differences: edges aren't antialiased, canvas shadows are a soft
 ## radial halo here rather than a true blur, and a fill with several
 ## overlapping subpaths paints the overlap twice.
+##
+## Blend modes: one canvas item can only blend one way, so changing
+## global_composite_operation moves drawing onto a fresh child item that
+## blends the new way, and changing it back moves on again (back onto the
+## node's own item would draw *under* what the child holds). Only the memory
+## uses this - 'saturation' to drain the room, 'lighter' for the light behind
+## her. begin_frame() empties the children; the node's own item Godot empties.
 
 const Gradient2D := preload("res://render/gradient2d.gd")
 
 var _item: CanvasItem
-var _rid: RID
+var _rid: RID                   # where drawing goes now
+var _base: RID                  # the node's own item
+var _layers: Array[RID] = []    # child items for composite changes, reused frame to frame
+var _layer_i := 0               # how many are in use this frame
 
 # state
 var fill_style: Variant = Color.BLACK     # Color, "#rrggbb", "rgba(...)" or a Gradient2D
@@ -35,6 +46,14 @@ var font := "10px sans-serif"
 var text_align := "left"
 var shadow_color: Variant = Color(0, 0, 0, 0)
 var shadow_blur := 0.0
+var global_composite_operation: String:
+	get:
+		return _op
+	set(v):
+		if v != _op:
+			_op = v
+			_next_layer()
+var _op := "source-over"
 var _xf := Transform2D.IDENTITY
 var _clip: PackedVector2Array = PackedVector2Array()   # device space; empty = none
 var _clip_box := Rect2()          # its bounds
@@ -47,18 +66,86 @@ var _cur: Dictionary = {}
 
 static var _colors := {}        # parsed color strings
 static var _font_cache := {}
+static var _blends := {}        # composite op -> ShaderMaterial
 
 
 func _init(item: CanvasItem) -> void:
 	_item = item
-	_rid = item.get_canvas_item()
+	_base = item.get_canvas_item()
+	_rid = _base
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE:
+		for r in _layers:
+			RenderingServer.free_rid(r)
+
+
+## start a frame: back on the node's own item, the composite children empty
+func begin_frame() -> void:
+	_op = "source-over"
+	for i in _layer_i:
+		RenderingServer.canvas_item_clear(_layers[i])
+	_layer_i = 0
+	_rid = _base
+
+
+func _next_layer() -> void:
+	if _layer_i == _layers.size():
+		var r := RenderingServer.canvas_item_create()
+		RenderingServer.canvas_item_set_parent(r, _base)
+		RenderingServer.canvas_item_set_draw_index(r, _layer_i)
+		_layers.append(r)
+	_rid = _layers[_layer_i]
+	_layer_i += 1
+	RenderingServer.canvas_item_set_material(_rid, _blend(_op))
+
+
+## the canvas spec's blends over an opaque backdrop: mix(backdrop,
+## B(backdrop, source), source alpha). 'lighter' is plain addition;
+## 'saturation' is SetLum(SetSat(backdrop, Sat(source)), Lum(backdrop)) -
+## with the grey the prototype uses, the backdrop's luminosity and no colour.
+static func _blend(op: String) -> RID:
+	if op == "source-over":
+		return RID()
+	if not _blends.has(op):
+		var code := ""
+		match op:
+			"lighter":
+				code = "shader_type canvas_item;\nrender_mode blend_add;\n"
+			"saturation":
+				code = SATURATION
+			_:
+				push_error("canvas2d: no composite op %s" % op)
+				return RID()
+		# resources rather than bare RIDs, so they're freed with the script
+		var m := ShaderMaterial.new()
+		m.shader = Shader.new()
+		m.shader.code = code
+		_blends[op] = m
+	return _blends[op].get_rid()
+
+
+const SATURATION := """shader_type canvas_item;
+uniform sampler2D screen : hint_screen_texture, filter_nearest;
+void fragment() {
+	vec3 b = texture(screen, SCREEN_UV).rgb;
+	vec3 s = COLOR.rgb;
+	float sat = max(max(s.r, s.g), s.b) - min(min(s.r, s.g), s.b);
+	float bmin = min(min(b.r, b.g), b.b);
+	float bsat = max(max(b.r, b.g), b.b) - bmin;
+	vec3 c = bsat > 0.0 ? (b - bmin) * sat / bsat : vec3(0.0);
+	c += dot(b, vec3(0.3, 0.59, 0.11)) - dot(c, vec3(0.3, 0.59, 0.11));
+	COLOR = vec4(clamp(c, 0.0, 1.0), COLOR.a);
+}
+"""
 
 
 # ═══ state ════════════════════════════════════════════════════════════════
 
 func save() -> void:
 	_stack.append([fill_style, stroke_style, line_width, line_cap, global_alpha, font, text_align,
-		shadow_color, shadow_blur, _xf, _clip, _clip_box, _clip_is_box])
+		shadow_color, shadow_blur, _xf, _clip, _clip_box, _clip_is_box, global_composite_operation])
 
 
 func restore() -> void:
@@ -68,6 +155,7 @@ func restore() -> void:
 	fill_style = s[0]; stroke_style = s[1]; line_width = s[2]; line_cap = s[3]
 	global_alpha = s[4]; font = s[5]; text_align = s[6]; shadow_color = s[7]
 	shadow_blur = s[8]; _xf = s[9]; _clip = s[10]; _clip_box = s[11]; _clip_is_box = s[12]
+	global_composite_operation = s[13]
 
 
 func translate(x: float, y: float) -> void:

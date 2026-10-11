@@ -18,7 +18,7 @@
    is ported from the source by hand and proved by the tests. */
 const fs = require('fs');
 const path = require('path');
-const { open, newGame, sourceInfo, GAME } = require('./lib/proto');
+const { open, newGame, sandbox, sourceInfo, GAME } = require('./lib/proto');
 
 const OUT = __dirname;
 const write = (name, obj) => {
@@ -197,6 +197,21 @@ function storyFromSource(src){
   for (const [x, y] of SPAWNS) levelsAt.push({x, y, ...(await lv.ev(a => __VAL.levelAt(a[0], a[1]), [x, y]))});
   await lv.close();
   write('levels.json', { spawns: levelsAt });
+
+  /* The sandbox's world, exactly as the prototype builds it: open, click
+     SANDBOX, thirty ticks — the same steps every runner here takes, so the
+     same seeded rolls land in the same places. The port's sandbox starts
+     from this, so the machinery (nodes, deposits, terminals, cutters mid-
+     cycle, coils, shutters) is the prototype's own, not a retyped copy. */
+  const sb = await open({ lockstep: true });
+  await sandbox(sb);
+  const sandboxWorld = await sb.ev(n => window.__REF.read(n),
+    ['beat', 'nodes', 'deposits', 'terminals', 'cutters', 'coils', 'taps', 'doors', 'checkpoint', 'hasMap',
+     'worksOpen', 'worksGate', 'gateClosed', 'enemies', 'respawnQueue', 'electrons', 'hplus', 'safeSpot',
+     'explored', 'exploreT', 'playerFloor', 'readLogs', 'grateHinted', 'slipT']);
+  if (sandboxWorld.missing.length) missing.sandbox = sandboxWorld.missing;
+  await sb.close();
+  write('sandbox.json', sandboxWorld.values);
 
   console.log('extracting from', path.relative(process.cwd(), GAME));
   write('world.json', { constants, ...world });

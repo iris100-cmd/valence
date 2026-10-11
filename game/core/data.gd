@@ -33,3 +33,10 @@ static func scenery() -> Dictionary:
 
 static func constant(name: String) -> float:
 	return float(world().constants[name])
+
+
+## the prototype's sandbox, as reference/extract.js found it: open, click
+## SANDBOX, thirty ticks
+static func sandbox() -> Dictionary:
+	return load_json("sandbox")
+

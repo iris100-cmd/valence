@@ -9,7 +9,7 @@ extends RefCounted
 ##   light          left click, J Z             X (west)        — stage 2
 ##   heavy          right click, K X            Y (north)       — stage 2
 ##   swap_1..4      1-4
-##   swap_next      Tab Q E                     right shoulder
+##   swap_next      Tab Q                       right shoulder   (E was here too — see below)
 ##   party P · summon G · bond B · talk E · map N · mute M · editor ` F2   — later stages
 ##
 ## Stage 1's dev keys sit alongside: [ ] lineup, B water, T / shift-T places, H help.
@@ -25,14 +25,19 @@ const ACTIONS := {
 	"swap_2": [KEY_2],
 	"swap_3": [KEY_3],
 	"swap_4": [KEY_4],
-	"swap_next": [KEY_TAB, KEY_Q, KEY_E, ["pad", JOY_BUTTON_RIGHT_SHOULDER]],
+	# AMENDMENT — E is "use", not also "swap". The prototype read E as both
+	# (K.swapNext was Tab, Q or E), and the swap came first: Oxa pressing E at
+	# a tap with Wick in the party became Wick and put a PLUS in. The parity
+	# tests still press both, as the prototype's key did (tests/lib/scenarios.gd).
+	"swap_next": [KEY_TAB, KEY_Q, ["pad", JOY_BUTTON_RIGHT_SHOULDER]],
 	"party": [KEY_P],
 	"summon": [KEY_G],
-	"talk": [KEY_E],
-	"map": [KEY_N],
+	# the prototype had no controller; these are the usual places for "use" and "map"
+	"talk": [KEY_E, ["pad", JOY_BUTTON_DPAD_UP]],
+	"map": [KEY_N, ["pad", JOY_BUTTON_BACK]],
 	"mute": [KEY_M],
 	"editor": [KEY_QUOTELEFT, KEY_F2],
-	"confirm": [KEY_ENTER, KEY_SPACE],
+	"confirm": [KEY_ENTER, KEY_SPACE, ["pad", JOY_BUTTON_A]],
 	"cancel": [KEY_ESCAPE],
 	# dev keys, until the story, menus and HUD arrive
 	"dev_radical": [KEY_R],
@@ -43,16 +48,18 @@ const ACTIONS := {
 	"dev_lvl_up": [KEY_EQUAL],
 	"dev_lvl_down": [KEY_MINUS],
 	"dev_god": [KEY_V],
+	"dev_memory": [KEY_Y],
 	"dev_lineup_prev": [KEY_BRACKETLEFT, ["pad", JOY_BUTTON_LEFT_SHOULDER]],
 	"dev_lineup_next": [KEY_BRACKETRIGHT],
 	"dev_water": [KEY_B, ["pad", JOY_BUTTON_B]],
 	"dev_place": [KEY_T, ["pad", JOY_BUTTON_START]],
-	"dev_help": [KEY_H, ["pad", JOY_BUTTON_BACK]],
+	"dev_help": [KEY_H],
 }
 
 ## the actions the simulation reads each tick (light and heavy are read
 ## separately in main.gd, for the trackpad's ctrl+click)
-const SIM_ACTIONS := ["left", "right", "jump", "down", "swap_1", "swap_2", "swap_3", "swap_4", "swap_next"]
+const SIM_ACTIONS := ["left", "right", "jump", "down", "swap_1", "swap_2", "swap_3", "swap_4", "swap_next",
+	"talk", "map", "confirm"]
 
 
 static func install() -> void:

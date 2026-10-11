@@ -130,7 +130,15 @@ static func update_enemies(s, dt: float) -> void:
 				e.vy = e.vy / sp * MX
 			e.x += e.vx * dt
 			e.y += (e.vy + sin(e.bob) * 22) * dt
-			e.y = clampf(e.y, 100, s.FLOOR_Y - e.h - 4)
+			if s.faithful or not e.get("under", false):
+				e.y = clampf(e.y, 100, s.FLOOR_Y - e.h - 4)
+			else:
+				# AMENDMENT — a drifter that lives under the road stays under it. The
+				# prototype clamped every drifter to the band above the road, so the
+				# Underside's two were pulled up through it on their first frame and
+				# spent the game as level-6 drifters on the cave floor — one in the
+				# Oxidizer's arena, one at the cave mouth — respawning there when killed.
+				e.y = clampf(e.y, s.FLOOR_Y + 220, s.UNDER_Y - e.h - 4)
 			e.x = clampf(e.x, 10, s.WORLD_W - e.w - 10)
 
 		# belt and braces: anything that belongs on the surface and has ended up

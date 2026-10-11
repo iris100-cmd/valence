@@ -77,3 +77,15 @@ func test_keys_reach_the_game() -> void:
 
 	main.queue_free()
 	await frames(2)
+
+
+## stage 5 drives the phones with a controller, so everything you do in play
+## has to be on one — swept over the actions the game reads, not listed by hand.
+## (The numbered swaps are keyboard shortcuts for "next", which is on the pad.)
+func test_everything_you_do_is_on_a_controller() -> void:
+	const Controls := preload("res://core/controls.gd")
+	Controls.install()
+	var needed: Array = Controls.SIM_ACTIONS.filter(func(a): return not a.begins_with("swap_") or a == "swap_next") + ["light", "heavy"]
+	var missing: Array = needed.filter(func(a): return not InputMap.action_get_events(a).any(
+		func(ev): return ev is InputEventJoypadButton or ev is InputEventJoypadMotion))
+	eq(missing, [], "actions with no controller button (of %d)" % needed.size())

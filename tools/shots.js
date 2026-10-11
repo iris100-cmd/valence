@@ -39,6 +39,10 @@ const SPOTS = [
   { name: 'high-road',   x: 7630, y: -898,  who: 'wick',   camY: -1100 },
   { name: 'underside',   x: 4464, y: 872,   who: 'lume',   camY: 600 },
   { name: 'sump',        x: 6000, y: 872,   who: 'kohl',   camY: 600 },
+  /* stage 3: the map, and the memory */
+  { name: 'map-open', x: 6300, y: -1106, who: 'aqua', camY: -1300, map: true },
+  { name: 'memory', x: 4600, y: 434, who: 'aqua', camY: 0, memory: { t: 1.2, alarm: .3 } },
+  { name: 'memory-her', x: 4600, y: 434, who: 'aqua', camY: 0, memory: { t: 2.6, alarm: .3 } },
   /* fights: the same things, built field for field on both sides */
   { name: 'fight-cave', x: 4560, y: 434, who: 'wick', camY: 0, setup: [
       { e: 'radical', x: 4700, y: 436, phase: .7, flash: 0, face: -1, st: { burn: 2.2 } },
@@ -69,11 +73,13 @@ const POSE = s => `(() => {
   player.iframe = 0; player.swapFx = 0; player.climbing = 0; player.grounded = true;
   player.dead = 0; player.flare = null; player.charge = 0; player.dash = null; player.carry = 0;
   parts = []; cam = 0; camY = s.camY; time = s.time - ${DT}; shake = 0; shakeT = 0;
-  /* not ported yet: off the canvas, so the comparison is of what exists */
-  enemies = []; boss = null; drops = []; ions = []; nodes = []; npcs = []; waves = [];
-  deposits.length = 0; cutters.length = 0; warns.length = 0; terminals.length = 0;
-  zones.length = 0; beams.length = 0; bolts.length = 0;
-  hold = null; memory = null; gacha = null; nearThing = null;
+  /* nothing alive or in flight but what the spot builds; NPCs aren't ported
+     yet (stage 4). The machinery — nodes, deposits, cutters, terminals — is
+     the sandbox's own on both sides. */
+  enemies = []; boss = null; drops = []; ions = []; npcs = []; waves = [];
+  warns.length = 0; zones.length = 0; beams.length = 0; bolts.length = 0;
+  hold = null; gacha = null; nearThing = null;
+  mapOpen = !!s.map; memory = s.memory ? Object.assign({}, s.memory) : null;
   for (const o of (s.setup || [])){
     const { e: k, ...f } = o;
     if (k === 'radical' || k === 'drifter'){

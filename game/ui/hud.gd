@@ -123,6 +123,31 @@ func _process(delta: float) -> void:
 	_fight.queue_redraw()
 
 
+# ── talking — INTERIM ─────────────────────────────────────────────────────
+# The prototype's #dlg box (speaker badge, name, typed body) is a stage 4
+# port; until then the same words, typed at the same pace, in a plain box.
+
+func _draw_dialogue(sim) -> void:
+	if not sim.dlg_active or sim.d_line == null:
+		return
+	var vw := _fight.size.x
+	var speakers: Dictionary = sim.Data.tables().SPEAKERS
+	var sp: Dictionary = speakers.get(sim.d_line[0], speakers.narr)
+	var r := Rect2((vw - 640) / 2, 380, 640, 120)
+	_fight.draw_rect(r, Color(3 / 255.0, 6 / 255.0, 12 / 255.0, 0.9))
+	_fight.draw_rect(r, Color(sp.color, 0.5), false, 1)
+	if sp.name != "":
+		_fight.draw_string(Fonts.face("chakra-700", 12, 0.18), r.position + Vector2(18, 24), sp.name,
+			HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(sp.color))
+	var text: String = String(sim.d_line[1]).left(sim.d_chars)
+	var body := Fonts.face("plex-sans", 14, 0.0, 400)
+	_fight.draw_multiline_string(body, r.position + Vector2(18, 50), text, HORIZONTAL_ALIGNMENT_LEFT, 604, 14,
+		-1, Color("#cfe3f2") if sim.d_line[0] != "narr" else Color("#9fb3c8"))
+	if sim.d_done:
+		_fight.draw_string(Fonts.face("plex-mono-400", 10), r.position + Vector2(560, 108), "SPACE ▸",
+			HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("#6f8399"))
+
+
 # ── the fight ─────────────────────────────────────────────────────────────
 # The boss bar is the prototype's (#bossbar: 420 wide, top centre, its name,
 # level and subtitle over a 6px track). The panel bottom-left is INTERIM —
@@ -134,6 +159,7 @@ const BOSS_NAMES := {"ox": ["THE OXIDIZER", "UNPAIRED · SEEKING"], "brine": ["A
 
 func _draw_fight() -> void:
 	var sim = get_parent().sim
+	_draw_dialogue(sim)
 	var vw := _fight.size.x
 	var b: Variant = sim.boss
 	if b != null and not b.dead and not b.get("inert", false):

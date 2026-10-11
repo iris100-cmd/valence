@@ -59,6 +59,8 @@ When you change combat, geometry or balance, **write the script that would catch
 
 **Combat is held to the prototype by scenario.** `reference/combat-scenarios.json` lists fights as data; `reference/combat.js` plays them on the prototype and `game/tests/test_combat.gd` on the port, both stepping 1/60s with every random roll **pinned** (`Sim.const_random` / `constRandom`), so roll order can't matter. Add a scenario before changing combat; `SCENARIO=<name> ONLY=combat npm test` runs one. A mismatch names the first field that differs.
 
+**The world's machinery is held the same way** — `reference/machinery.js` → `game/tests/test_machinery.gd`: spikes, cutters, the redox puzzle, deposits, nodes and dying, terminals, the map. These scenarios set `world: true`, which keeps the machinery in place, and their snapshots carry a `world` section. Both suites play through **one shared runner per side** — `reference/lib/scenarios.js` and `game/tests/lib/scenarios.gd` — so a new op goes in both runners, never in a test file. The runners always stub the prototype's `ensureWorld` and `runBeats`: its once-a-second restock and the story running underneath both interfered with measurement (a node healed a bench mid-fight; a conversation froze a fight for 32 seconds).
+
 **Gameplay randomness and paint randomness are separate in the port** — `s.rand()/rndg()/pick()` for anything that decides something, `s.rnd()/fxr()` for particles — so adding a particle can't change a fight. The prototype used one Math.random for both.
 
 **Entities are Dictionaries with the prototype's keys** (`e.hp`, `e.st`, `b.vx`). A key the prototype might read before setting is read with `.get(key, default)`, the default matching JavaScript's `undefined` at that spot. A JS `Set` of entities is an Array checked by identity (`Combat.set_has`) — Dictionaries compare by content. Never let a callback stored on an entity capture the Sim: hand it in when calling (a zone holding a lambda holding the Sim leaked).
@@ -71,7 +73,9 @@ When you change combat, geometry or balance, **write the script that would catch
 
 **Wider screens see more world to the sides**, at the same 540 height, up to 20:9 (1200 wide) — `main.gd` `view_size_for`. Draw with `v.W` / `v.H`, never 960 / 540, except where the prototype itself wrote 540.
 
-**Looks are measured too.** `npm run shots` poses both games identically at 15 places and compares the frames (limits: mean ≤ 1.2/255, ≤ 0.4% of pixels off). Images land in `build/shots/` — look at the `.compare.png` files, but trust the numbers. `godot --path game -- --bench` prints per-layer drawing cost.
+**Blend modes are child canvas items.** Setting `c.global_composite_operation` moves drawing onto a fresh child item that blends that way (`lighter` adds; `saturation` reads the screen), and setting it back moves on to *another*, so order holds. Only the memory uses them. `begin_frame()` empties the children; `Frame.paint` calls it.
+
+**Looks are measured too.** `npm run shots` poses both games identically at 21 scenes (15 places, the open map, the memory twice, three fights) and compares the frames (limits: mean ≤ 1.2/255, ≤ 0.4% of pixels off). Images land in `build/shots/` — look at the `.compare.png` files, but trust the numbers. `godot --path game -- --bench` prints per-layer drawing cost.
 
 ---
 

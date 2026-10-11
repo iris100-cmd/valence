@@ -3,7 +3,7 @@
 What the Godot port is measured against. Everything here is **generated from the frozen prototype** (`prototype/valence.html`, Version 35) — never edited by hand.
 
 ```bash
-npm run reference        # extract.js (2s), golden.js (~1 min), combat.js (~4 min)
+npm run reference        # extract.js (2s), golden.js (~1 min), combat.js (~5 min), machinery.js
 ```
 
 | | |
@@ -18,6 +18,9 @@ npm run reference        # extract.js (2s), golden.js (~1 min), combat.js (~4 mi
 | `combat-scenarios.json` | 63 fights written as data — become Wick, spawn a dummy, swing, snapshot — played identically by `combat.js` here and `game/tests/test_combat.gd` in the port |
 | `combat.json` | what the prototype did in each, with every random roll pinned (see `combat.js` for why) |
 | `levels.json` | the area and level at each of the 35 points the story spawns an enemy |
+| `sandbox.json` | the world as the SANDBOX profile finds it — nodes, deposits, terminals, cutters, taps, coils, doors, the checkpoint, the enemies and respawn queue, what's explored and read — which the port's `setup_sandbox` builds from |
+| `machinery-scenarios.json` | 15 runs through the world's machinery — spikes, cutters, the redox puzzle, deposits, nodes and dying, terminals, the map — played by `machinery.js` here and `game/tests/test_machinery.gd` in the port |
+| `machinery.json` | what the prototype did in each, rolls pinned as in `combat.json`, each snapshot with a `world` section |
 
 ## How it's read out
 
@@ -49,3 +52,9 @@ npm run reference        # extract.js (2s), golden.js (~1 min), combat.js (~4 mi
 - **The summit's east end is a soft-lock** (found by the user playing): the drop lands on the ground east of the Spine, which nothing can climb out of. `reach.js` can't see it — the road is one surface to it even where the shelf stands on it, and it ignores drops over 900px. Fixed in the port with a crag; `game/tests/lib/falls.gd` finds the trap here and not there.
 - **`fight.js` didn't wait out a death between fights**, so the next fighter respawned 1,900px from the arena. That was the whole of "Oxa does no damage to Brine". Fixed in the test.
 
+## Findings from measuring the machinery (`machinery.js`)
+
+- **The Underside's two drifters never lived in the Underside.** Every drifter is clamped to the band above the road, so these two were pulled up through it on their first frame and spent the game as level-6 drifters on the cave floor — one in the Oxidizer's arena, one at the cave mouth — and respawned there. It only showed once the scenarios kept the world's enemies in place. Fixed in the port as a deliberate difference.
+- **E was both "use" and "next character",** and the swap is read first. With two in the party, Oxa pressing E at a tap became Wick, who put a plus in instead of her taking one. Kept in the parity runs (the runner presses both, as the key did); fixed in the port by making E only "use".
+- **The memory is the one place the prototype uses canvas blend modes** (`saturation` to drain the room, `lighter` behind her). The port's canvas stand-in does both now; the shot that compares them read 10/255 off before and 0.64 after.
+- Moving `combat.js` onto the shared runner (`lib/scenarios.js`) changed `combat.json` by zero bytes.

@@ -126,3 +126,30 @@ func test_every_call_draws() -> void:
 	c.stroke_rect(0, 0, 5, 5)
 	check(c._stack.is_empty(), "save and restore balance")
 	node.free()
+
+
+## a blend change moves drawing onto a child item that blends that way, and
+## back to normal moves on again rather than under it; save/restore covers the
+## blend; the children are reused frame to frame, not piled up
+func test_blends_layer_in_order_and_are_reused() -> void:
+	var node := Node2D.new()
+	var c := Canvas2D.new(node)
+	for frame in 3:
+		c.begin_frame()
+		check(c._rid == c._base, "frame %d starts on the node's own item" % frame)
+		c.fill_rect(0, 0, 10, 10)
+		c.global_composite_operation = "saturation"
+		var sat := c._rid
+		check(sat != c._base, "saturation draws on a child")
+		c.fill_rect(0, 0, 10, 10)
+		c.save()
+		c.global_composite_operation = "lighter"
+		check(c._rid != sat, "lighter on another")
+		c.restore()
+		eq(c.global_composite_operation, "saturation", "restore brings the blend back")
+		check(c._rid != sat and c._rid != c._base, "and goes on to a fresh item, above both")
+		c.global_composite_operation = "saturation"
+		c.global_composite_operation = "saturation"
+		eq(c._layer_i, 3, "setting the same blend twice doesn't start a layer")
+	eq(c._layers.size(), 3, "three frames, the same three child items")
+	node.free()

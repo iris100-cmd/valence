@@ -1,0 +1,1018 @@
+[
+ {
+  "name": "spikes-put-you-back",
+  "world": true,
+  "ops": [
+   {
+    "op": "party",
+    "ids": [
+     "aqua"
+    ]
+   },
+   {
+    "op": "mortal"
+   },
+   {
+    "op": "warp",
+    "x": 8700,
+    "y": 190
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "snap",
+    "label": "before"
+   },
+   {
+    "op": "hold",
+    "action": "right"
+   },
+   {
+    "op": "tick",
+    "n": 40
+   },
+   {
+    "op": "release",
+    "action": "right"
+   },
+   {
+    "op": "snap",
+    "label": "bitten"
+   },
+   {
+    "op": "tick",
+    "n": 70
+   },
+   {
+    "op": "snap",
+    "label": "after"
+   }
+  ]
+ },
+ {
+  "name": "spikes-far-from-safety",
+  "world": true,
+  "ops": [
+   {
+    "op": "party",
+    "ids": [
+     "aqua"
+    ]
+   },
+   {
+    "op": "mortal"
+   },
+   {
+    "op": "warp",
+    "x": 8850,
+    "y": 150
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "snap",
+    "label": "landed on them"
+   },
+   {
+    "op": "tick",
+    "n": 60
+   },
+   {
+    "op": "snap",
+    "label": "after"
+   }
+  ]
+ },
+ {
+  "name": "underside-spikes-bite-a-quarter",
+  "world": true,
+  "ops": [
+   {
+    "op": "party",
+    "ids": [
+     "kohl"
+    ]
+   },
+   {
+    "op": "mortal"
+   },
+   {
+    "op": "warp",
+    "x": 4250,
+    "y": 1080
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "hold",
+    "action": "right"
+   },
+   {
+    "op": "tick",
+    "n": 40
+   },
+   {
+    "op": "release",
+    "action": "right"
+   },
+   {
+    "op": "snap",
+    "label": "bitten"
+   }
+  ]
+ },
+ {
+  "name": "cutters-standing-in-one",
+  "world": true,
+  "ops": [
+   {
+    "op": "party",
+    "ids": [
+     "aqua"
+    ]
+   },
+   {
+    "op": "mortal"
+   },
+   {
+    "op": "warp",
+    "x": 6400,
+    "y": -900
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "snap",
+    "label": "30"
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "snap",
+    "label": "60"
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "snap",
+    "label": "90"
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "snap",
+    "label": "120"
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "snap",
+    "label": "150"
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "snap",
+    "label": "180"
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "snap",
+    "label": "210"
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "snap",
+    "label": "240"
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "snap",
+    "label": "270"
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "snap",
+    "label": "300"
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "snap",
+    "label": "330"
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "snap",
+    "label": "360"
+   }
+  ]
+ },
+ {
+  "name": "cutters-read-the-beams",
+  "world": true,
+  "ops": [
+   {
+    "op": "party",
+    "ids": [
+     "aqua",
+     "kohl"
+    ]
+   },
+   {
+    "op": "mortal"
+   },
+   {
+    "op": "warp",
+    "x": 5900,
+    "y": -900
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "roadbot",
+    "goal": 9450,
+    "secs": 90,
+    "every": 300
+   }
+  ]
+ },
+ {
+  "name": "cutters-walk-blind",
+  "world": true,
+  "ops": [
+   {
+    "op": "party",
+    "ids": [
+     "aqua",
+     "kohl"
+    ]
+   },
+   {
+    "op": "mortal"
+   },
+   {
+    "op": "warp",
+    "x": 5900,
+    "y": -900
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "roadbot",
+    "goal": 9450,
+    "secs": 20,
+    "every": 60,
+    "blind": true
+   }
+  ]
+ },
+ {
+  "name": "redox-solve-every-door",
+  "world": true,
+  "ops": [
+   {
+    "op": "shutDoors"
+   },
+   {
+    "op": "party",
+    "ids": [
+     "oxa"
+    ]
+   },
+   {
+    "op": "warp",
+    "x": 6489,
+    "y": -1110
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "interact"
+   },
+   {
+    "op": "snap",
+    "label": "oxa takes one"
+   },
+   {
+    "op": "warp",
+    "x": 6689,
+    "y": -1110
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "interact"
+   },
+   {
+    "op": "tick",
+    "n": 10
+   },
+   {
+    "op": "snap",
+    "label": "c1 — d1 opens for a minus"
+   },
+   {
+    "op": "party",
+    "ids": [
+     "wick"
+    ]
+   },
+   {
+    "op": "warp",
+    "x": 7269,
+    "y": -1110
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "interact"
+   },
+   {
+    "op": "snap",
+    "label": "wick gives one"
+   },
+   {
+    "op": "warp",
+    "x": 7449,
+    "y": -1110
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "interact"
+   },
+   {
+    "op": "tick",
+    "n": 10
+   },
+   {
+    "op": "snap",
+    "label": "c2 — d2 opens for a plus"
+   },
+   {
+    "op": "party",
+    "ids": [
+     "oxa"
+    ]
+   },
+   {
+    "op": "warp",
+    "x": 8169,
+    "y": -1110
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "interact"
+   },
+   {
+    "op": "warp",
+    "x": 8269,
+    "y": -1110
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "interact"
+   },
+   {
+    "op": "party",
+    "ids": [
+     "wick"
+    ]
+   },
+   {
+    "op": "warp",
+    "x": 8169,
+    "y": -1110
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "interact"
+   },
+   {
+    "op": "warp",
+    "x": 8539,
+    "y": -1110
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "interact"
+   },
+   {
+    "op": "tick",
+    "n": 10
+   },
+   {
+    "op": "snap",
+    "label": "c3 and c4 opposite — d3 opens"
+   }
+  ]
+ },
+ {
+  "name": "redox-e-also-swaps",
+  "world": true,
+  "ops": [
+   {
+    "op": "shutDoors"
+   },
+   {
+    "op": "party",
+    "ids": [
+     "oxa",
+     "wick"
+    ]
+   },
+   {
+    "op": "warp",
+    "x": 6489,
+    "y": -1110
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "snap",
+    "label": "oxa at the tap"
+   },
+   {
+    "op": "interact"
+   },
+   {
+    "op": "tick",
+    "n": 5
+   },
+   {
+    "op": "snap",
+    "label": "after E"
+   }
+  ]
+ },
+ {
+  "name": "redox-lume-will-not",
+  "world": true,
+  "ops": [
+   {
+    "op": "shutDoors"
+   },
+   {
+    "op": "party",
+    "ids": [
+     "lume"
+    ]
+   },
+   {
+    "op": "warp",
+    "x": 6489,
+    "y": -1110
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "interact"
+   },
+   {
+    "op": "snap",
+    "label": "she says no"
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "snap",
+    "label": "typing"
+   },
+   {
+    "op": "advance"
+   },
+   {
+    "op": "snap",
+    "label": "skipped to the end"
+   },
+   {
+    "op": "tick",
+    "n": 5
+   },
+   {
+    "op": "advance"
+   },
+   {
+    "op": "tick",
+    "n": 5
+   },
+   {
+    "op": "snap",
+    "label": "done talking"
+   }
+  ]
+ },
+ {
+  "name": "redox-it-slips-away",
+  "world": true,
+  "ops": [
+   {
+    "op": "shutDoors"
+   },
+   {
+    "op": "party",
+    "ids": [
+     "oxa"
+    ]
+   },
+   {
+    "op": "warp",
+    "x": 6489,
+    "y": -1110
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "interact"
+   },
+   {
+    "op": "tick",
+    "n": 870
+   },
+   {
+    "op": "snap",
+    "label": "still holding"
+   },
+   {
+    "op": "tick",
+    "n": 60
+   },
+   {
+    "op": "snap",
+    "label": "gone"
+   }
+  ]
+ },
+ {
+  "name": "redox-coils-drain-doors-stay",
+  "world": true,
+  "ops": [
+   {
+    "op": "shutDoors"
+   },
+   {
+    "op": "party",
+    "ids": [
+     "oxa"
+    ]
+   },
+   {
+    "op": "warp",
+    "x": 6489,
+    "y": -1110
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "interact"
+   },
+   {
+    "op": "warp",
+    "x": 6689,
+    "y": -1110
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "interact"
+   },
+   {
+    "op": "tick",
+    "n": 1030
+   },
+   {
+    "op": "snap",
+    "label": "seventeen seconds on"
+   }
+  ]
+ },
+ {
+  "name": "deposit-crack-collect-refill",
+  "world": true,
+  "ops": [
+   {
+    "op": "party",
+    "ids": [
+     "aqua"
+    ]
+   },
+   {
+    "op": "lvl",
+    "n": 1
+   },
+   {
+    "op": "warp",
+    "x": 1140,
+    "y": 420
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "face",
+    "d": 1
+   },
+   {
+    "op": "snap",
+    "label": "before"
+   },
+   {
+    "op": "press",
+    "action": "light"
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "press",
+    "action": "light"
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "press",
+    "action": "light"
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "press",
+    "action": "light"
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "snap",
+    "label": "cracked open"
+   },
+   {
+    "op": "hold",
+    "action": "right"
+   },
+   {
+    "op": "tick",
+    "n": 50
+   },
+   {
+    "op": "release",
+    "action": "right"
+   },
+   {
+    "op": "tick",
+    "n": 60
+   },
+   {
+    "op": "snap",
+    "label": "collected"
+   },
+   {
+    "op": "hurtAll",
+    "f": 0.5
+   },
+   {
+    "op": "warp",
+    "x": 2389,
+    "y": 400
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "snap",
+    "label": "rested at a node"
+   }
+  ]
+ },
+ {
+  "name": "node-heals-and-you-come-back-to-it",
+  "world": true,
+  "ops": [
+   {
+    "op": "party",
+    "ids": [
+     "aqua",
+     "wick"
+    ]
+   },
+   {
+    "op": "hurtAll",
+    "f": 0.5
+   },
+   {
+    "op": "warp",
+    "x": 4989,
+    "y": 400
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "snap",
+    "label": "at the node"
+   },
+   {
+    "op": "warp",
+    "x": 3000,
+    "y": 400
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "die"
+   },
+   {
+    "op": "tick",
+    "n": 10
+   },
+   {
+    "op": "snap",
+    "label": "dying"
+   },
+   {
+    "op": "tick",
+    "n": 100
+   },
+   {
+    "op": "snap",
+    "label": "back at the node"
+   }
+  ]
+ },
+ {
+  "name": "terminal-read-it-through",
+  "world": true,
+  "ops": [
+   {
+    "op": "party",
+    "ids": [
+     "aqua"
+    ]
+   },
+   {
+    "op": "warp",
+    "x": 1760,
+    "y": -70
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "snap",
+    "label": "beside it"
+   },
+   {
+    "op": "interact"
+   },
+   {
+    "op": "tick",
+    "n": 10
+   },
+   {
+    "op": "snap",
+    "label": "reading"
+   },
+   {
+    "op": "advance"
+   },
+   {
+    "op": "tick",
+    "n": 6
+   },
+   {
+    "op": "advance"
+   },
+   {
+    "op": "tick",
+    "n": 6
+   },
+   {
+    "op": "advance"
+   },
+   {
+    "op": "tick",
+    "n": 6
+   },
+   {
+    "op": "advance"
+   },
+   {
+    "op": "tick",
+    "n": 6
+   },
+   {
+    "op": "advance"
+   },
+   {
+    "op": "tick",
+    "n": 6
+   },
+   {
+    "op": "advance"
+   },
+   {
+    "op": "tick",
+    "n": 6
+   },
+   {
+    "op": "advance"
+   },
+   {
+    "op": "tick",
+    "n": 6
+   },
+   {
+    "op": "advance"
+   },
+   {
+    "op": "tick",
+    "n": 6
+   },
+   {
+    "op": "advance"
+   },
+   {
+    "op": "tick",
+    "n": 6
+   },
+   {
+    "op": "advance"
+   },
+   {
+    "op": "tick",
+    "n": 6
+   },
+   {
+    "op": "advance"
+   },
+   {
+    "op": "tick",
+    "n": 6
+   },
+   {
+    "op": "advance"
+   },
+   {
+    "op": "tick",
+    "n": 6
+   },
+   {
+    "op": "tick",
+    "n": 10
+   },
+   {
+    "op": "snap",
+    "label": "read"
+   }
+  ]
+ },
+ {
+  "name": "the-map-fills-in",
+  "world": true,
+  "ops": [
+   {
+    "op": "party",
+    "ids": [
+     "wick"
+    ]
+   },
+   {
+    "op": "warp",
+    "x": 300,
+    "y": 400
+   },
+   {
+    "op": "tick",
+    "n": 20
+   },
+   {
+    "op": "snap",
+    "label": "start"
+   },
+   {
+    "op": "hold",
+    "action": "right"
+   },
+   {
+    "op": "tick",
+    "n": 240
+   },
+   {
+    "op": "release",
+    "action": "right"
+   },
+   {
+    "op": "snap",
+    "label": "four seconds east"
+   }
+  ]
+ }
+]

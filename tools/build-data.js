@@ -11,7 +11,7 @@ const path = require('path');
 
 const REF = path.resolve(__dirname, '..', 'reference');
 const OUT = path.resolve(__dirname, '..', 'game', 'data');
-const FILES = ['world.json', 'tables.json', 'scenery.json'];
+const FILES = ['world.json', 'tables.json', 'scenery.json', 'sandbox.json'];
 
 fs.mkdirSync(OUT, { recursive: true });
 for (const f of FILES){

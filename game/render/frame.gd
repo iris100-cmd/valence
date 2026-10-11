@@ -14,6 +14,8 @@ const Ground := preload("res://render/paint/ground.gd")
 const Actors := preload("res://render/paint/actors.gd")
 const Foes := preload("res://render/paint/foes.gd")
 const Effects := preload("res://render/paint/effects.gd")
+const Machinery := preload("res://render/paint/machinery.gd")
+const Overlays := preload("res://render/paint/overlays.gd")
 
 
 ## layer_timer, if given, is called as layer_timer.call(name, fn) and must call
@@ -26,6 +28,7 @@ static func paint(v: View, shake: Vector2, layer_timer: Variant = null) -> void:
 		else:
 			fn.call(v)
 	v.frame()
+	c.begin_frame()
 	c.set_transform_identity()
 	c.save()
 	c.translate(shake.x, shake.y)
@@ -35,18 +38,21 @@ static func paint(v: View, shake: Vector2, layer_timer: Variant = null) -> void:
 	run.call("breakables", Ground.draw_breakables)
 	run.call("hazards", Ground.draw_hazards)
 	run.call("works", Works.draw_works)
-	# drawDeposits — stage 3
+	run.call("deposits", Machinery.draw_deposits)
 	run.call("town", Town.draw_town)
-	# drawNodes — stage 3; drawNpcs — stage 4
+	run.call("nodes", Machinery.draw_nodes)
+	# drawNpcs — stage 4
 	run.call("ions", Foes.draw_ions)
 	run.call("drops", Foes.draw_drops)
 	run.call("enemies", Foes.draw_enemies)
 	run.call("boss", Foes.draw_boss)
-	# drawCutters — stage 3
+	run.call("cutters", Machinery.draw_cutters)
 	run.call("warns", Effects.draw_warns)
 	# drawEditor — stage 4
 	run.call("player", Actors.draw_player)
-	# drawCarry, drawInteractHint, drawHold — stages 3 and 4
+	run.call("carry", Machinery.draw_carry)
+	run.call("interact", Machinery.draw_interact_hint)
+	# drawHold — stage 4
 	run.call("zones", Effects.draw_zones)
 	run.call("beams", Effects.draw_beams)
 	run.call("statuses", Effects.draw_statuses)
@@ -54,6 +60,8 @@ static func paint(v: View, shake: Vector2, layer_timer: Variant = null) -> void:
 	run.call("waves", Effects.draw_waves)
 	run.call("parts", Actors.draw_parts)
 	c.restore()
-	# drawMap, drawMemory — stages 3 and 4
+	if v.sim.map_open:
+		run.call("map", Overlays.draw_map)
+	run.call("memory", Overlays.draw_memory)
 	run.call("vignette", Backdrop.draw_vignette)
 	# drawGacha — stage 4

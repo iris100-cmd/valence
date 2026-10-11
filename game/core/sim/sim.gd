@@ -17,6 +17,7 @@ const SimInput := preload("res://core/sim/sim_input.gd")
 const Combat := preload("res://core/sim/combat.gd")
 const Foes := preload("res://core/sim/foes.gd")
 const Moves := preload("res://core/sim/moves.gd")
+const Machinery := preload("res://core/sim/machinery.gd")
 
 # ── constants, from the prototype ────────────────────────────────────────
 var W := 960.0            # the view's width; a wider phone may change it (stage 1 decision)
@@ -45,6 +46,9 @@ var BOSS_LVL: Dictionary
 var XP_KILL: Dictionary
 var RESPAWN_SECS: float
 var MAX_ENEMIES: int
+var CARRY_SECS: float
+var MAP_CELL: float
+var UNDER_Y: float
 
 # ── the world ────────────────────────────────────────────────────────────
 var solids: Array = []
@@ -116,6 +120,32 @@ var safe_spot: Variant = null
 ## a stick on a controller. Only Vesper's basic attack reads it.
 var aim := Vector2.ZERO
 
+# ── the world's machinery (stage 3) ─────────────────────────────────────
+var deposits: Array = []
+var nodes: Array = []
+var cutters: Array = []
+var taps: Array = []
+var coils: Array = []
+var terminals: Array = []
+var read_logs := {}
+var near_thing: Variant = null      # what E would act on, if anything
+var explored := {}                  # "c,r" map cells you've been near
+var explore_t := 0.0
+var has_map := false
+var map_open := false
+var memory: Variant = null          # {t, alarm} while the memory is playing
+var works_open := false
+var cut_freeze := false             # dev only: hold the cutters' cycle for a measurement
+var player_floor := 0.0
+var loading := false
+# talking — the prototype's dq / dLine / dChars / dTimer / dDone
+var dq: Array = []
+var dq_after: Variant = null
+var d_line: Variant = null
+var d_chars := 0
+var d_timer := 0.0
+var d_done := false
+
 # what the presentation layer picks up and clears: these never feed back in
 var parts: Array = []
 var toasts: Array = []
@@ -185,6 +215,16 @@ func _init(faithful_ := false) -> void:
 	XP_KILL = t.XP_KILL
 	RESPAWN_SECS = c.RESPAWN_SECS
 	MAX_ENEMIES = int(c.MAX_ENEMIES)
+	CARRY_SECS = c.CARRY_SECS
+	UNDER_Y = c.UNDER_Y
+	MAP_CELL = c.MAP_CELL
+	# the machinery the world is built with; the sandbox and the story fill the rest
+	for cu in w.cutters:
+		cutters.append(cu.duplicate(true))
+	for tp in w.taps:
+		taps.append(tp.duplicate(true))
+	for co in w.coils:
+		coils.append(co.duplicate(true))
 	# every rectangle gets every flag, so code can read s.oneway where the
 	# prototype read a property that might not be there
 	for s in w.solids:
@@ -813,7 +853,8 @@ func update_player(dt: float) -> void:
 			P(p.x + 11, p.y + 24, rnd(-60, 60), rnd(-40, 10), 0.5, 2.4, ch.eshell, -40)
 	var was_air := not p.grounded
 	move_body(p, dt, true)
-	# applyHold — stage 4; touchHazards — stage 3
+	# applyHold — stage 4
+	Machinery.touch_hazards(self)
 	if p.grounded and was_air and p.vy == 0:
 		p.sq = 0.74
 		for i in 6:
@@ -849,59 +890,79 @@ func _land_drop(d: Dictionary, prev_y: float) -> void:
 
 # ═══ the tick ═════════════════════════════════════════════════════════════
 
+## everything that moves when nothing is paused, in the prototype's order
+func _world_tick(dt: float) -> void:
+	# the prototype's order, with the stages still to come marked where they go
+	update_player(dt)
+	Foes.update_enemies(self, dt)
+	Combat.update_statuses(self, dt)
+	Combat.update_zones(self, dt)
+	Combat.update_beams(self, dt)
+	Combat.update_buffs(self, dt)
+	Combat.update_player_status(self, dt)
+	if boss != null and boss.get("reflectT", 0.0) > 0:
+		boss.reflectT -= dt
+	for e in enemies:
+		if e.get("weak", 0.0) > 0:
+			e.weak -= dt
+	if boss != null and boss.get("weak", 0.0) > 0:
+		boss.weak -= dt
+	Foes.update_boss(self, dt)
+	for d in drops:
+		if d.got:
+			continue
+		d.age += dt
+		d.vy = minf(d.vy + 1500 * dt, 700)
+		var prev_y: float = d.y
+		d.x += d.vx * dt
+		d.y += d.vy * dt
+		if faithful:
+			# the prototype: every drop bounces off the ROAD's floor, wherever
+			# it was dropped
+			if d.y > FLOOR_Y - 6:
+				d.y = FLOOR_Y - 6
+				d.vy *= -0.42
+				d.vx *= 0.7
+		else:
+			_land_drop(d, prev_y)
+	drops = drops.filter(func(d): return not d.got)
+	Combat.update_waves(self, dt)
+	Combat.update_bolts(self, dt)
+	Machinery.update_nodes(self, dt)
+	update_area(dt)
+	Machinery.mark_explored(self, dt)
+	Foes.update_respawns(self, dt)
+	# updateNpcs — stage 4
+	update_crumbles(dt)
+	Machinery.update_charge(self, dt)
+	Machinery.update_deposits(self, dt)
+	Foes.update_warns(self, dt)
+	Machinery.update_cutters(self, dt)
+	Machinery.update_interact(self)
+
+
 func step(dt: float) -> void:
 	dt = minf(dt, 1.0 / 30)
 	time += dt
+	if input.just("map") and has_map and state == "play" and not dlg_active and memory == null:
+		map_open = not map_open
+		sfx("map_open" if map_open else "map_close")
+	if (not has_map or state != "play") and map_open:
+		map_open = false
 	if state == "play":
-		if hitstop > 0:
+		if map_open:
+			was_paused = true             # crumbling ledges must not bank the time
+		elif hitstop > 0:
 			was_paused = true
 			hitstop -= dt
 		else:
-			# the prototype's order, with the stages still to come marked where they go
-			update_player(dt)
-			Foes.update_enemies(self, dt)
-			Combat.update_statuses(self, dt)
-			Combat.update_zones(self, dt)
-			Combat.update_beams(self, dt)
-			Combat.update_buffs(self, dt)
-			Combat.update_player_status(self, dt)
-			if boss != null and boss.get("reflectT", 0.0) > 0:
-				boss.reflectT -= dt
-			for e in enemies:
-				if e.get("weak", 0.0) > 0:
-					e.weak -= dt
-			if boss != null and boss.get("weak", 0.0) > 0:
-				boss.weak -= dt
-			Foes.update_boss(self, dt)
-			for d in drops:
-				if d.got:
-					continue
-				d.age += dt
-				d.vy = minf(d.vy + 1500 * dt, 700)
-				var prev_y: float = d.y
-				d.x += d.vx * dt
-				d.y += d.vy * dt
-				if faithful:
-					# the prototype: every drop bounces off the ROAD's floor, wherever
-					# it was dropped
-					if d.y > FLOOR_Y - 6:
-						d.y = FLOOR_Y - 6
-						d.vy *= -0.42
-						d.vx *= 0.7
-				else:
-					_land_drop(d, prev_y)
-			drops = drops.filter(func(d): return not d.got)
-			Combat.update_waves(self, dt)
-			Combat.update_bolts(self, dt)
-			# updateNodes — stage 3
-			update_area(dt)
-			# markExplored — stage 3
-			Foes.update_respawns(self, dt)
-			# updateNpcs — stage 4
-			update_crumbles(dt)
-			# updateCharge, updateDeposits — stage 3
-			Foes.update_warns(self, dt)
-			# updateCutters — stage 3; updateInteract, runBeats — stage 4
+			Machinery.update_dialogue(self, dt)
+			Machinery.update_memory(self, dt)
+			if dlg_active:
+				was_paused = true
+			if not dlg_active:
+				_world_tick(dt)
+			# runBeats — stage 4
 		# particles run even in hitstop for punch
 		for p in parts:
 			p.life -= dt
@@ -961,16 +1022,54 @@ func setup_sandbox() -> void:
 		lvl_pool[id] = 8
 		xp_pool[id] = 0
 		hp_pool[id] = max_hp_of(id)
-	works_gate = false
-	gate_closed = false
+	# the world the prototype's sandbox stands up — nodes, deposits, terminals,
+	# cutters mid-cycle, coils, shutters, the Underside's six — as
+	# reference/extract.js read it out of the running prototype
+	var sb: Dictionary = Data.sandbox()
+	nodes = sb.nodes.map(func(n): return n.duplicate(true))
+	deposits = sb.deposits.map(func(d): return d.duplicate(true))
+	terminals = []
+	for t in sb.terminals:
+		var tt: Dictionary = t.duplicate(true)
+		if tt.get("after") is Dictionary:
+			tt.erase("after")           # a callback the story attaches; stage 4
+		terminals.append(tt)
+	cutters = sb.cutters.map(func(c): return c.duplicate(true))
+	coils = sb.coils.map(func(c): return c.duplicate(true))
+	taps = sb.taps.map(func(t): return t.duplicate(true))
 	for d in doors:
-		d.open = true
-	electrons = 999
-	hplus = 40
+		for want in sb.doors:
+			if want.id == d.id:
+				d.open = want.open
+	enemies = []
+	for e in sb.enemies:
+		var ee: Dictionary = e.duplicate(true)
+		ee.drop_t = 0.0
+		if not faithful and ee.kind == "drifter" and ee.get("under", false):
+			ee.y = ee.home.y          # the prototype had already pulled them up through the road
+		enemies.append(ee)
+	respawn_queue = sb.respawnQueue.map(func(q): return q.duplicate(true))
+	has_map = sb.hasMap
+	works_open = sb.worksOpen
+	works_gate = sb.worksGate
+	gate_closed = sb.gateClosed
+	electrons = int(sb.electrons)
+	hplus = int(sb.hplus)
+	explored = {}
+	for k in sb.explored["$set"]:
+		explored[k] = true
+	explore_t = sb.exploreT
+	player_floor = sb.playerFloor
+	read_logs = {}
+	for k in sb.readLogs["$set"]:
+		read_logs[k] = true
+	safe_spot = {"x": float(sb.safeSpot.x), "y": float(sb.safeSpot.y)} if sb.safeSpot != null else null
+	grate_hinted = sb.grateHinted
+	slip_t = sb.slipT
 	sync_active()
-	checkpoint = {"x": 6300.0, "y": WORKS_Y - 26}
-	player.x = checkpoint.x
-	player.y = checkpoint.y
+	player.x = 6300.0
+	player.y = WORKS_Y - 26
+	checkpoint = {"x": float(sb.checkpoint.x), "y": float(sb.checkpoint.y)}
 	player.vx = 0.0
 	player.vy = 0.0
 	player.form = "H"

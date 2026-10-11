@@ -7,7 +7,7 @@ const Data := preload("res://core/data.gd")
 
 
 func test_game_data_is_the_reference() -> void:
-	for name in ["world", "tables", "scenery"]:
+	for name in ["world", "tables", "scenery", "sandbox"]:
 		var ours: Variant = Data.load_json(name)
 		var theirs: Variant = Ref.json(name + ".json")
 		if not check(ours != null and theirs != null, "%s.json reads on both sides" % name):

@@ -33,7 +33,6 @@ func _ready() -> void:
 	sim = Sim.new()
 	dev = Dev.new(sim)
 	sim.setup_sandbox()
-	sim.Foes.stock_underside(sim)
 	canvas = Canvas2D.new(self)
 	view = View.new(canvas, sim)
 	places = dev.landmarks().filter(func(m): return not is_nan(m.x))
@@ -158,6 +157,10 @@ static func pose(sm: Sim, s: Dictionary) -> void:
 	sm.time = s.time - Dev.DT
 	sm.shake = 0.0
 	sm.shake_t = 0.0
+	p.carry = 0
+	sm.near_thing = null
+	sm.map_open = s.get("map", false)
+	sm.memory = s.memory.duplicate() if s.get("memory") is Dictionary else null
 	# fights: the same things tools/shots.js builds on the prototype, field for field
 	sm.enemies = []
 	sm.boss = null
@@ -277,10 +280,10 @@ func _fit() -> void:
 
 const HELP := [
 	"A D / arrows  move        SPACE W  jump (hold for height)        S + SPACE  drop through a grating",
-	"CLICK J Z  attack        RIGHT-CLICK K X  heavy (ctrl+click on a trackpad)        1-4  swap   TAB Q E  next",
+	"CLICK J Z  attack        RIGHT-CLICK K X  heavy (ctrl+click on a trackpad)        1-4  swap   TAB Q  next",
 	"[ ]  change who's in the party        B  become water / stop        T  next place   SHIFT+T  previous",
 	"R  radical   F  drifter   O  fight the Oxidizer   I  fight Brine   C  clear   = -  party level   V  invincible",
-	"H  hide this",
+	"E  use / read        N  map        Y  the memory (its story trigger is stage 4)        H  hide this",
 ]
 
 
@@ -326,6 +329,11 @@ func _dev_keys() -> void:
 		sim.cam_y = (sim.WORKS_Y - 240) if brine else 0.0
 		dev.summon_boss("brine" if brine else "ox")
 		sim.toast(("BRINE" if brine else "THE OXIDIZER") + " — level %d" % sim.boss.lvl)
+	if Input.is_action_just_pressed("dev_memory"):
+		if sim.memory == null:
+			sim.Machinery.start_memory(sim)
+		else:
+			sim.Machinery.end_memory(sim)
 	if Input.is_action_just_pressed("dev_clear"):
 		dev.clear()
 		dev.drop_boss()

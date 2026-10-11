@@ -150,11 +150,25 @@ What it turned out to involve:
 
 Stage 2 dev keys: `R` a radical, `F` a drifter, `O` fight the Oxidizer, `I` fight Brine, `C` clear, `=` / `-` the party's level, `V` invincible. The bottom-left panel is an interim HUD; the prototype's real one is stage 4.
 
-### Stage 3 — the world's machinery
+### Stage 3 — the world's machinery ✅ *built 2026-10-11 — waiting for you to play it*
 
 - Spikes, the cutters and their warnings, the redox puzzle (taps, coils, doors, charge), deposits.
 - Stable nodes and checkpoints, terminals and logs, the map and exploration, the memory sequence.
 - **Tests:** cutters, reach with doors in play, checkpoints and respawn.
+- **You check:** cross the High Road, solve the three shutters, read a terminal, open the map, die and come back at a node.
+
+What it turned out to involve:
+
+- **The machinery matches the prototype exactly, in 15 scenarios** (`reference/machinery.js` → `game/tests/test_machinery.gd`, 31 checks): spikes biting and putting you back, the Underside's quarter-bite, standing in a cutter for six seconds, a bot that reads the beams and one that walks blind, every shutter solved in order, Lume refusing, the charge slipping away after fifteen seconds, a deposit cracked and collected, dying and coming back at the last node, a terminal read through, the map filling in. Each snapshot compares the player, the fight *and* the world — carry, coils, doors, nodes, deposits, what's been read, what's been surveyed, who's talking.
+- **One scenario runner per side, shared.** Combat and machinery now play their lists through the same runner (`reference/lib/scenarios.js`, `game/tests/lib/scenarios.gd`). Moving combat onto it changed its reference output by zero bytes.
+- **The prototype's own cutter tests pass on the port** (`test_cutters.gd`, 8): the beams cycle on their own clocks and are never all live at once, a beam bites exactly a spike's half, a careful walker crosses with health to spare, barging through hurts, the top gallery's stair is walkable three times running, its three plates read.
+- **The puzzle still can't be walked around** with the doors in play, and both trap searches still find nothing in our world.
+- **It looks the same, measured:** the shots now keep the nodes, deposits, cutters and terminals on both sides, and add the open map and two moments of the memory — 21 scenes, all under 1 of 255 and 0.21% of pixels.
+- **The memory needed blend modes.** The prototype drains the room's colour with the canvas's `saturation` blend and lights the space behind her with `lighter`; the stand-in had neither, and the memory read 10 of 255 off. The canvas stand-in now does both (a child canvas item per blend change; `saturation` reads the screen). 0.64 now. Taking out `lighter` fails the shot at 3.4.
+- **Two more prototype bugs, fixed on purpose** — see "Deliberate differences" below.
+- **Drawing is now 16.6ms a frame at worst** on this Mac (the Open Road, with its enemies, deposits and breakables), up from 14.7 — right at the edge of 60fps here, on a laptop. Stage 5's cache is no longer optional.
+
+Stage 3 keys: `E` use a tap, a coil or a terminal · `N` the map · `Y` play the memory (dev; the story triggers it in stage 4). Talking is the interim box at the bottom; `Space`, `Enter` or an attack moves it on. On a controller: D-pad up is use, Back is the map — and a test now sweeps every action the game reads for a controller button, ready for stage 5.
 
 ### Stage 4 — everything around the fighting
 
@@ -186,6 +200,8 @@ Milestone 1 is a faithful port, so every difference is on purpose, listed here, 
 |---|---|---|---|
 | **Electron drops** | fall until they reach the road's height, wherever they were dropped: an Underside kill's electrons jump *up* to the road; an Ionworks kill's fall through the floor — Brine's 24 included | reading the port of the drop code, then a script on the prototype | land on whatever is under them, and can be picked up there |
 | **Brine's shell** | the gap meant to face you points elsewhere — the camera counted twice, and the shell's spin never taken off | the helper porting her drawing | faces you from every side, to the hundredth of a degree |
+| **The Underside's drifters** | are clamped to the band above the road like every other drifter, so the Underside's two are pulled up through it on their first frame and spend the game as level-6 drifters on the cave floor — one in the Oxidizer's arena, one at the cave mouth, respawning there when killed | the machinery parity tests, which kept the world's enemies in place | stay under the road, in the Underside, at its level |
+| **E at a tap** | E is both "use" and "next character", so with more than one in the party, E at a tap swaps first and the *new* character uses it: Oxa walks up to take a charge, and Wick gives one instead | porting the input map, then a scenario on the prototype | E is only "use". Next character is `Tab` or `Q` (and the controller's right shoulder) |
 | **The summit's east end** | walk off it and you fall 1,060px to the ground east of the Spine, walled in by faces nobody can climb — a soft-lock | **you**, playing stage 2 | a rock crag at the end of the summit, 360 tall, too smooth to climb. The land below is King Mercury's (planned); when it's built, this comes out and a way down goes in |
 
 The summit trap was invisible to the prototype's own trap search (`reach.js`): it treats the road as one surface even where the shelf sits on it, and ignores any drop over 900px. A new, more physical search (`game/tests/lib/falls.gd`) finds exactly that one trap in the prototype's world and none in ours.

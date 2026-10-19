@@ -3,7 +3,8 @@
 What the Godot port is measured against. Everything here is **generated from the frozen prototype** (`prototype/valence.html`, Version 35) — never edited by hand.
 
 ```bash
-npm run reference        # extract.js (2s), golden.js (~1 min), combat.js (~5 min), machinery.js
+npm run reference        # extract.js (2s), golden.js (~1 min), combat.js (~5 min), machinery.js (40s),
+                         # story.js (~6 min), ui.js (1 min), editor.js (5s)
 ```
 
 | | |
@@ -21,6 +22,12 @@ npm run reference        # extract.js (2s), golden.js (~1 min), combat.js (~5 mi
 | `sandbox.json` | the world as the SANDBOX profile finds it — nodes, deposits, terminals, cutters, taps, coils, doors, the checkpoint, the enemies and respawn queue, what's explored and read — which the port's `setup_sandbox` builds from |
 | `machinery-scenarios.json` | 15 runs through the world's machinery — spikes, cutters, the redox puzzle, deposits, nodes and dying, terminals, the map — played by `machinery.js` here and `game/tests/test_machinery.gd` in the port |
 | `machinery.json` | what the prototype did in each, rolls pinned as in `combat.json`, each snapshot with a `world` section |
+| `story-scenarios.json` / `story-runs.json` | 20 runs through the story from a NEW GAME with nothing stubbed — the whole playthrough by the prototype's own bot, every beat entered, the lesson holds pushed from both sides, the townsfolk, Kess, pulls, the menus, a save and a load, the end — each snapshot with a `story` section; `game/tests/test_story.gd` |
+| `ui-scenarios.json` / `ui-runs.json` | 13 states of the interface (the HUD, talking, the menus, the map, the editor, the title and end cards) and every visible element in each: box, real opacity, own text, colour, font, at 960×540; `game/tests/test_ui.gd`, and `tools/ui-shots.js` for the pictures |
+| `editor-scenarios.json` / `editor-runs.json` | 4 runs through the map editor — every brush, the built-in map rubbed out and put back, panning, the grid, COPY THE MAP — each snapshot with an `editor` section; `game/tests/test_editor.gd` |
+| `glyphs.json` | the browser's advance and line box for every character outside plain ASCII the interface shows, in every face — Google Fonts serves the faces in subsets, so ◀, a subscript or H⁺'s plus came from a system font with its own width |
+
+**Every sound and every white flash is in the snapshots.** From the moment a scenario starts, `lib/proto.js` replaces the prototype's `blip()` and `noise()` with a log of the exact arguments and the tick, and wraps `flashScreen`; each snapshot carries the `sounds` and `flashes` since the last. The port's sounds are names (`s.sfx("jump")`) that `game/core/sounds.gd` expands into the same calls, so a missing, extra, mistimed or mistuned sound fails a parity test at the tick it happened. (Regenerating the four references with the log added changed nothing else in them, to the byte.)
 
 ## How it's read out
 
@@ -58,3 +65,16 @@ npm run reference        # extract.js (2s), golden.js (~1 min), combat.js (~5 mi
 - **E was both "use" and "next character",** and the swap is read first. With two in the party, Oxa pressing E at a tap became Wick, who put a plus in instead of her taking one. Kept in the parity runs (the runner presses both, as the key did); fixed in the port by making E only "use".
 - **The memory is the one place the prototype uses canvas blend modes** (`saturation` to drain the room, `lighter` behind her). The port's canvas stand-in does both now; the shot that compares them read 10/255 off before and 0.64 after.
 - Moving `combat.js` onto the shared runner (`lib/scenarios.js`) changed `combat.json` by zero bytes.
+
+## Findings from measuring the story, the interface, the sounds and the editor
+
+- **The record floor could never be finished.** Beat 41 waited for *every* terminal in the world to be read — the four logs it asks for and the seventeen marks scratched into rock everywhere else, one behind spikes in the flooded pocket. The prototype's own playthrough test never noticed: it called `readAll()`. Fixed in the port (it asks for the four).
+- **Six lines of dialogue showed `H&#8314;`** — the HTML code for a superscript plus — because the dialogue box set its text as plain text. Fixed in the port.
+- **A click on the interface was also a click in the game.** The page's mousedown handler only ignored the editor's panel, so every button press reached the game as an attack: browsing the bond menu's arrows bonded you into whatever was showing, and clicking SANDBOX made Aqua lunge 1.58px on the first tick (the faithful runner replays that click). Fixed in the port: what the interface takes, the game doesn't see.
+- **The map editor's camera wouldn't stay panned.** The camera followed the player every frame, editing or not, so two seconds of D moved the view 105px of the 1,400 asked for, and let go, it drifted home. Measured by `editor.js`'s scenarios. Fixed in the port.
+- **The map editor drew a camera-height away.** `drawEditor` ran inside the world's `translate(0, -camY)` and subtracted `camY` again: 62px out on the cave floor, and at the sandbox (camY −1320) entirely off the screen — opening the editor there changed 2,271 pixels, the same as a frame of ordinary animation; on the cave floor, 50,744. Fixed in the port.
+- **The brush in your hand looked like the rest.** `.ed-brushes button.sel` is outranked by `#edit button` (an id beats any number of classes); the UI dump reads the selected brush's background as the same `#132433` as the others. Fixed in the port.
+- **The real-time XP walk's 884 is noise.** In lockstep, every run of the playthrough pays 880 XP over 64 kills and ends with Aqua on level 6.
+- **`joinChar()` is never called** — characters join through the gacha's `grantPull` — so its sound and its toast never happen.
+- **The title card overflows a 960×540 page**: the atom mark is cut off at the top and NEW FILE wraps. The port reproduces it.
+- **Two level-ups on one tick are two white flashes**, and the second of each level-up's two notes comes 120ms later on a `setTimeout` — both only visible once the sounds and flashes were logged per tick.

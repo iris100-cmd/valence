@@ -40,6 +40,22 @@ const ACTIONS := {
 	"editor": [KEY_QUOTELEFT, KEY_F2],
 	"confirm": [KEY_ENTER, KEY_SPACE, ["pad", JOY_BUTTON_A]],
 	"cancel": [KEY_ESCAPE, ["pad", JOY_BUTTON_B]],
+	# the map editor's own (core/sim/editor.gd): the prototype read the keys
+	# themselves while it was open — W pans up where Space would jump, the
+	# digits pick brushes, [ ] the grid, and only the mouse draws (not J)
+	"ed_up": [KEY_W, KEY_UP],
+	"ed_1": [KEY_1],
+	"ed_2": [KEY_2],
+	"ed_3": [KEY_3],
+	"ed_4": [KEY_4],
+	"ed_5": [KEY_5],
+	"ed_6": [KEY_6],
+	"ed_7": [KEY_7],
+	"ed_8": [KEY_8],
+	"ed_grid_down": [KEY_BRACKETLEFT],
+	"ed_grid_up": [KEY_BRACKETRIGHT],
+	"ed_draw": [["mouse", MOUSE_BUTTON_LEFT]],
+	"ed_erase": [["mouse", MOUSE_BUTTON_RIGHT]],
 	# dev keys, until the story, menus and HUD arrive
 	"dev_radical": [KEY_R],
 	"dev_drifter": [KEY_F],
@@ -56,10 +72,12 @@ const ACTIONS := {
 	"dev_help": [KEY_H],
 }
 
-## the actions the simulation reads each tick (light and heavy are read
-## separately in main.gd, for the trackpad's ctrl+click)
+## the actions the simulation reads each tick (light and heavy, and the
+## editor's draw and erase, are read separately in main.gd, for the
+## trackpad's ctrl+click)
 const SIM_ACTIONS := ["left", "right", "jump", "down", "swap_1", "swap_2", "swap_3", "swap_4", "swap_next",
-	"talk", "map", "confirm", "bond", "party", "summon", "cancel", "mute", "editor"]
+	"talk", "map", "confirm", "bond", "party", "summon", "cancel", "mute", "editor",
+	"ed_up", "ed_1", "ed_2", "ed_3", "ed_4", "ed_5", "ed_6", "ed_7", "ed_8", "ed_grid_down", "ed_grid_up"]
 
 
 static func install() -> void:

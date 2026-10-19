@@ -61,6 +61,12 @@ When you change combat, geometry or balance, **write the script that would catch
 
 **The world's machinery is held the same way** — `reference/machinery.js` → `game/tests/test_machinery.gd`: spikes, cutters, the redox puzzle, deposits, nodes and dying, terminals, the map. These scenarios set `world: true`, which keeps the machinery in place, and their snapshots carry a `world` section. Both suites play through **one shared runner per side** — `reference/lib/scenarios.js` and `game/tests/lib/scenarios.gd` — so a new op goes in both runners, never in a test file. The runners always stub the prototype's `ensureWorld` and `runBeats`: its once-a-second restock and the story running underneath both interfered with measurement (a node healed a bench mid-fight; a conversation froze a fight for 32 seconds).
 
+**The story, the interface and the editor are held the same way.** `reference/story.js` → `test_story.gd` starts from a NEW GAME with nothing stubbed (`story: true`; snapshots carry a `story` section); `reference/editor.js` → `test_editor.gd` from the SANDBOX button (`editor: true`). In lockstep the prototype's `setTimeout` runs on the game clock (`proto.js`'s CLOCK; the port's `Sim.later`), so a delayed toast or sound lands on the same tick. The story's beats are `enter_N` / `check_N` in `core/sim/story.gd`; a dialogue `after` callback takes the Sim as a parameter, never captures it. The faithful runners replay what the prototype's page did that the game didn't ask for — the SANDBOX click also swinging, the pointer left over the button.
+
+**Every sound and flash is compared, tick by tick.** The sim never plays anything: `s.sfx("name")` says what happened, `core/sounds.gd` turns a name into the prototype's exact `blip()` / `noise()` calls, and every parity snapshot carries the `sounds` and `flashes` since the last, logged on the prototype's side by `proto.js`. A new sound is a new table entry, and `test_sounds.gd` fails on a name the table hasn't got or an entry nothing uses. `audio/synth.gd` renders the calls as Web Audio did (measured off the samples in `test_sounds.gd`); `audio/sfx.gd` plays them.
+
+**The interface is the prototype's HTML and CSS, laid out by hand** (`ui/`: `screen.gd` paints `hud_view`, `menus_view`, `cards_view`, `editor_view` through the canvas stand-in, with `css.gd` for line boxes, text, borders and shadows). Every element is recorded under the prototype's DOM key (`#id`, or parent `>` first class `[n]`), and `test_ui.gd` holds its box, opacity, text, colour and font to what the prototype's browser reported (`reference/ui.js`, 13 states, 1px). A new element is a new key in both. Parts that rarely change are drawn once and kept (`Screen.block(key, sig, fn)`): **everything the part shows goes in `sig`**, or it goes stale — `test_kept_drawing_never_goes_stale` exists because that happened. A click the interface takes never reaches the game (`main.gd` `_ui_click_frame`).
+
 **Gameplay randomness and paint randomness are separate in the port** — `s.rand()/rndg()/pick()` for anything that decides something, `s.rnd()/fxr()` for particles — so adding a particle can't change a fight. The prototype used one Math.random for both.
 
 **Entities are Dictionaries with the prototype's keys** (`e.hp`, `e.st`, `b.vx`). A key the prototype might read before setting is read with `.get(key, default)`, the default matching JavaScript's `undefined` at that spot. A JS `Set` of entities is an Array checked by identity (`Combat.set_has`) — Dictionaries compare by content. Never let a callback stored on an entity capture the Sim: hand it in when calling (a zone holding a lambda holding the Sim leaked).
@@ -75,7 +81,9 @@ When you change combat, geometry or balance, **write the script that would catch
 
 **Blend modes are child canvas items.** Setting `c.global_composite_operation` moves drawing onto a fresh child item that blends that way (`lighter` adds; `saturation` reads the screen), and setting it back moves on to *another*, so order holds. Only the memory uses them. `begin_frame()` empties the children; `Frame.paint` calls it.
 
-**Looks are measured too.** `npm run shots` poses both games identically at 21 scenes (15 places, the open map, the memory twice, three fights) and compares the frames (limits: mean ≤ 1.2/255, ≤ 0.4% of pixels off). Images land in `build/shots/` — look at the `.compare.png` files, but trust the numbers. `godot --path game -- --bench` prints per-layer drawing cost.
+**Looks are measured too.** `npm run shots` poses both games identically at 28 scenes (15 places, the open map, the memory twice, Kess, the townsfolk, a lesson hold, two moments of a pull, three fights, the editor twice) and compares the frames (limits: mean ≤ 1.2/255, ≤ 0.4% of pixels off). `npm run ui-shots` does the same for the interface in reference/ui.js's 20 moments (limits 2.5/255, 2%). Images land in `build/shots/` and `build/ui/` — look at the `.compare.png` files, but trust the numbers. `godot --path game -- --bench` prints per-layer drawing cost.
+
+**The canvas stand-in covers pixels the way the browser does where it shows**: rectangle outlines and straight horizontal or vertical lines are drawn as exact pixel coverage (a 1px line on a whole coordinate is two half-bright pixels), not as Godot polylines. `c.trace = []` makes it record the device-space bounds of every fill and stroke, for a test that needs to know where something landed.
 
 ---
 
@@ -122,10 +130,11 @@ Anything over 84px is a gate, not scenery, and should be gated on the *cast* —
 
 ```bash
 npm install && npx playwright install chromium     # once; Godot 4.7: brew install --cask godot
-npm test                  # the Godot tests, headless (~6s)
+npm test                  # the Godot tests, headless (~4 min; the story and the playthrough are most of it)
 ONLY=<text> npm test      # just the tests whose file::name contains <text>
 npm run game              # play the port; npm run edit opens the Godot editor
 npm run shots             # does it look like the prototype? (opens a Godot window briefly)
+npm run ui-shots          # does the interface? (the same, for the HUD, menus and cards)
 WIDE=1 npm run shots      # does the drawing cover a phone-width view?
 npm run data              # copy reference/ tables into game/data/
 npm run test:proto        # the prototype: town + reach + moves + levels (~3 min)

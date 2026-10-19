@@ -170,12 +170,25 @@ What it turned out to involve:
 
 Stage 3 keys: `E` use a tap, a coil or a terminal · `N` the map · `Y` play the memory (dev; the story triggers it in stage 4). Talking is the interim box at the bottom; `Space`, `Enter` or an attack moves it on. On a controller: D-pad up is use, Back is the map — and a test now sweeps every action the game reads for a controller button, ready for stage 5.
 
-### Stage 4 — everything around the fighting
+### Stage 4 — everything around the fighting ✅ *built 2026-10-18 — waiting for you to play it*
 
 - HUD; the gacha (rates, the pull animation, forced pulls, named-vs-loose); summon, bond and party screens; the seven compounds; both currencies.
 - Dialogue, toasts, prompts, lesson holds, all 44 beats, the NPCs, saves and profiles, the sandbox, title and ending, sounds, fonts, the level editor.
 - **Tests:** full playthrough reaches the end; XP walk matches 884 / 64 / level 6; save → reload keeps the town; trying to run out of every lesson fails; the sandbox opens.
 - **You check:** a full playthrough on PC.
+
+What it turned out to involve:
+
+- **The story matches the prototype tick for tick, in 20 scenarios from a new game** (`reference/story.js` → `game/tests/test_story.gd`): the whole playthrough by the prototype's own bot (lockstep `town.js`), every one of the 44 beats entered as a save load enters it, the lesson holds pushed from both sides, the townsfolk and Fen's map, Kess, pulls under five pinned rolls, the bond and party menus clicked through, a file saved and loaded, the end. Every line of dialogue in the port is held to the prototype's text, in order.
+- **The XP walk:** in lockstep the playthrough pays **880 XP over 64 kills and ends on level 6** — every run. The 884 above was the real-time bench's noise (see stage 0's note); the test states 880.
+- **The interface is laid out from the prototype's CSS by hand and measured**, not eyeballed: `reference/ui.js` read every visible element's box, opacity, text, colour and font out of the browser in 13 states, and `game/tests/test_ui.gd` holds the port's to within a pixel — HUD, dialogue, prompts, toasts, boss bar, the three menus, the map, the editor, the title and end cards. `npm run ui-shots` compares the pictures (20 moments, all within 2.5 of 255 and 2% of pixels). Text needed the browser's own numbers: line boxes from the fonts' hhea tables, widths measured at 1000px, the glyphs Google Fonts' subsets didn't have taken from the system font the browser used (`reference/glyphs.json`), LayoutUnit rounding for baselines.
+- **The interface is drawn once and kept** while nothing it shows changes (`Screen.block`): 0.05–0.6ms a frame, where drawing it fresh cost up to 14ms. A test runs one interface through a long sequence of states and checks that kept drawing is never stale.
+- **Every sound is the prototype's, at the tick the prototype made it.** The prototype's synth calls are logged per tick in every reference run (4,500 of them across combat, machinery and the story) and the port's named sounds expand through `game/core/sounds.gd` into the same calls; the parity tests compare them. The white flash is logged the same way — which found the port missing it on level-ups, the flare and nodes. The synth renders Web Audio's oscillators and envelopes into buffers (`game/audio/synth.gd`), band-limited like the browser's; `test_sounds.gd` measures pitch, envelope, filter and aliasing off the samples.
+- **The map editor** (F2 or `) is the prototype's: brushes, the eraser and its ghosts, the grid, COPY THE MAP, a map that persists apart from the save files. Four scenarios hold it to the prototype (`reference/editor.js` → `test_editor.gd`), the camera's behaviour included, and its panel and its drawing pass both screenshot comparisons.
+- **Six more prototype bugs, fixed on purpose** — the record floor, H⁺, clicks on the interface, and three in the editor. See "Deliberate differences" below.
+- **Drawing is 16.9ms a frame at worst** on this Mac (the Open Road), about where stage 3 left it; the simulation is 1.1ms.
+
+Playing it: the title card is the prototype's — type a name and NEW FILE (or ENTER), SANDBOX for everything unlocked, or click a saved file. `E` talks, uses and reads; `B` bond, `P` party, `G` summon, `N` map once you have it, `M` mute, `ESC` closes a menu, `F2` or `` ` `` the map editor. On a controller: `B` bond, left shoulder party, Start summon. `H` lists the dev keys, which are still there.
 
 ### Stage 5 — phones
 
@@ -202,6 +215,12 @@ Milestone 1 is a faithful port, so every difference is on purpose, listed here, 
 | **Brine's shell** | the gap meant to face you points elsewhere — the camera counted twice, and the shell's spin never taken off | the helper porting her drawing | faces you from every side, to the hundredth of a degree |
 | **The Underside's drifters** | are clamped to the band above the road like every other drifter, so the Underside's two are pulled up through it on their first frame and spend the game as level-6 drifters on the cave floor — one in the Oxidizer's arena, one at the cave mouth, respawning there when killed | the machinery parity tests, which kept the world's enemies in place | stay under the road, in the Underside, at its level |
 | **E at a tap** | E is both "use" and "next character", so with more than one in the party, E at a tap swaps first and the *new* character uses it: Oxa walks up to take a charge, and Wick gives one instead | porting the input map, then a scenario on the prototype | E is only "use". Next character is `Tab` or `Q` (and the controller's right shoulder) |
+| **The record floor** | waits for *every* terminal in the world to be read — the four logs beat 41 asks for and the seventeen marks in the rock everywhere else, one behind spikes in the flooded pocket — so reading the four stops the story for good | porting beat 41's check | asks for the four records |
+| **H⁺ in dialogue** | six lines say `H&#8314;` on screen: the dialogue box set the HTML code for a superscript plus as plain text | the dialogue parity test, which compares the text | `H⁺` |
+| **A click on the interface** | also reaches the game as an attack: browsing the bond menu's ◀ ▶ bonded you into whatever was showing, and clicking SANDBOX makes Aqua lunge | trying the bond menu with a real mouse; the editor's parity runs, for SANDBOX | what the interface takes, the game doesn't see |
+| **The map editor's camera** | follows the player all the while you pan: two seconds of D moves the view 105px of the 1,400 asked for, and it drifts home when you let go | the editor's parity scenarios, then a script on the prototype | stays where you pan it; leaving the editor brings it back to you |
+| **The map editor's drawing** | subtracts the camera's height twice: 62px out on the cave floor, entirely off screen at the sandbox — no grid, no cursor, none of your pieces | reading the port of `drawEditor`, then counting the prototype's pixels | drawn where the world is |
+| **The brush in your hand** | looks like the other seven: `#edit button` outranks `.ed-brushes button.sel` | the interface measurement, which read the same background off both | lit |
 | **The summit's east end** | walk off it and you fall 1,060px to the ground east of the Spine, walled in by faces nobody can climb — a soft-lock | **you**, playing stage 2 | a rock crag at the end of the summit, 360 tall, too smooth to climb. The land below is King Mercury's (planned); when it's built, this comes out and a way down goes in |
 
 The summit trap was invisible to the prototype's own trap search (`reach.js`): it treats the road as one surface even where the shelf sits on it, and ignores any drop over 900px. A new, more physical search (`game/tests/lib/falls.gd`) finds exactly that one trap in the prototype's world and none in ours.

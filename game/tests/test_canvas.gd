@@ -153,3 +153,43 @@ func test_blends_layer_in_order_and_are_reused() -> void:
 		eq(c._layer_i, 3, "setting the same blend twice doesn't start a layer")
 	eq(c._layers.size(), 3, "three frames, the same three child items")
 	node.free()
+
+
+## setLineDash: on and off along the line, the pattern running on round
+## corners, an odd list used twice over, [] back to solid
+func test_dashes_fall_where_the_canvas_puts_them() -> void:
+	var node := Node2D.new()
+	var c := Canvas2D.new(node)
+	c.stroke_style = "#ffffff"
+	c.line_width = 1
+	c.set_line_dash([5, 4])
+	c.trace = []
+	c.begin_path()
+	c.move_to(0, 0)
+	c.line_to(100, 0)
+	c.stroke()
+	var xs: Array = c.trace.map(func(t): return [t[1].position.x, t[1].end.x])
+	eq(xs.size(), 12, "a 100px line in 5-on 4-off is twelve dashes")
+	eq(xs[0], [0.0, 5.0], "the first starts where the line does")
+	eq(xs[1], [9.0, 14.0], "the next after the gap")
+	eq(xs[-1], [99.0, 100.0], "and the last is the line's last pixel")
+	# round a corner: a 10 x 10 square's edges are 40px of pattern in one go
+	c.trace = []
+	c.stroke_rect(0, 0, 10, 10)
+	eq(c.trace[0][1], Rect2(0, 0, 5, 0), "the first dash along the top")
+	eq(c.trace[1][1], Rect2(9, 0, 1, 4), "the next turns the corner: 1px along, the other 4 down the side")
+	c.trace = []
+	c.set_line_dash([3])
+	c.begin_path()
+	c.move_to(0, 0)
+	c.line_to(12, 0)
+	c.stroke()
+	eq(c.trace.map(func(t): return [t[1].position.x, t[1].end.x]), [[0.0, 3.0], [6.0, 9.0]], "[3] is 3 on, 3 off")
+	c.set_line_dash([])
+	c.trace = []
+	c.begin_path()
+	c.move_to(0, 0)
+	c.line_to(12, 0)
+	c.stroke()
+	eq(c.trace.size(), 1, "and [] is a solid line again")
+	node.free()

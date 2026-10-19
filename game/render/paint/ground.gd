@@ -419,7 +419,7 @@ static func draw_hazards(v: View) -> void:
 	var W := v.W
 	for hz in v.sim.hazards:
 		var sx: float = hz.x - cam
-		if sx > W + 60 or sx + hz.w < -60:
+		if sx > W + 60 or sx + hz.w < -60 or v.sim.erased(hz):
 			continue
 		var n := maxi(2, int(floorf(hz.w / 17.0 + 0.5)))
 		var step: float = hz.w / n

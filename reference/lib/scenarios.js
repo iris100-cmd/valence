@@ -9,7 +9,11 @@ const { open, sandbox, newGame } = require('./proto');
 
 const KEY = { light: 'Mouse0', heavy: 'Mouse2', jump: 'Space', left: 'KeyA', right: 'KeyD',
               down: 'KeyS', talk: 'KeyE', confirm: 'Enter', map: 'KeyN',
-              bond: 'KeyB', party: 'KeyP', summon: 'KeyG', cancel: 'Escape' };
+              bond: 'KeyB', party: 'KeyP', summon: 'KeyG', cancel: 'Escape',
+              /* the map editor's: the port names them, the prototype read the keys */
+              ed_up: 'KeyW', ed_grid_down: 'BracketLeft', ed_grid_up: 'BracketRight', ed_draw: 'Mouse0', ed_erase: 'Mouse2',
+              ed_1: 'Digit1', ed_2: 'Digit2', ed_3: 'Digit3', ed_4: 'Digit4',
+              ed_5: 'Digit5', ed_6: 'Digit6', ed_7: 'Digit7', ed_8: 'Digit8' };
 
 /* ticks for a wait the prototype's real-time tests wrote in milliseconds */
 const ms = n => Math.round(n * 60 / 1000);
@@ -78,13 +82,22 @@ async function run(sc){
   /* a combat scenario is a fight and only a fight; a world scenario keeps the
      machinery — nodes, deposits, cutters, terminals — the port now has too */
   if (!sc.world && !sc.story) await R(`(nodes = [], deposits.length = 0, cutters.length = 0, 0)`);
+  /* the click that started it left the pointer over the title's button, and
+     the editor draws where the pointer is: both start it at the corner */
+  if (sc.editor) await R(`(mouse.sx = 0, mouse.sy = 0, 0)`);
+  /* from here on, every sound is logged against the scenario's own ticks */
+  await R(`(window.__REF.listen(), window.__REF.sounds.length = 0, window.__REF.flashes.length = 0,
+            window.__REF.frame = 0, 0)`);
   let ticks = 0;
   const tick = async n => { await p.tick(n); ticks += n; };
   const key = async (a, down) => R(`(window.__REF.keys['${KEY[a]}'] = ${down}, ${down ? `window.__REF.pressed['${KEY[a]}'] = true` : 0}, 0)`);
   const snap = label => R(`(() => {
     const r2 = v => Math.round(v * 100) / 100;
     const st = o => { const q = {}; for (const k in (o||{})) if (o[k] > 0) q[k] = Math.round(o[k] * 1000) / 1000; return q; };
+    const r4 = v => typeof v === 'number' ? Math.round(v * 1e4) / 1e4 : v;
     return {label: ${JSON.stringify(label)}, t: ${ticks},
+      sounds: window.__REF.sounds.splice(0).map(e => e.map(r4)),
+      flashes: window.__REF.flashes.splice(0).map(e => e.map(r4)),
       player: {x: r2(player.x), y: r2(player.y), vx: r2(player.vx), vy: r2(player.vy), hp: r2(player.hp),
                maxhp: player.maxhp, face: player.face, form: player.form, dead: player.dead > 0,
                st: st(player.st), who: party[active]},
@@ -122,6 +135,15 @@ async function run(sc){
         memory: !!memory, read: terminals.filter(t => t.read).map(t => t.id), terminals: terminals.length,
         dlg: dlgActive, line: dlgActive && dLine ? dLine[0] + ':' + dChars : null,
         swaps: swapCount, moved: Math.round(movedDist), cp: [r2(checkpoint.x), r2(checkpoint.y)]},` : ''}
+      ${sc.editor ? `editor: {editing, brush: edBrush, grid, drag: edDrag ? [edDrag.x0, edDrag.y0] : null,
+        map: userMap.map(m => [m.t, m.x, m.y, m.w, m.h]), erased: Array.from(eraseKeys),
+        solids: allSolids().length, user: userSolids.map(s => [s.x, s.y, s.w, s.h, !!s.oneway, !!s.rock, !!s.works, !!s.crumble]),
+        hazards: HAZARDS.filter(h => !erased(h)).length, deposits: deposits.length,
+        pos: document.getElementById('edPos').textContent.replace(/\\s+/g, ' '),
+        count: document.getElementById('edCount').textContent,
+        out: document.getElementById('edOut').classList.contains('on') ? document.getElementById('edOut').value : null,
+        stored: JSON.parse(localStorage.getItem(EDIT_KEY) || '[]').length,
+        cam: r2(cam), camY: r2(camY)},` : ''}
     };
   })()`);
   const out = [];
@@ -363,6 +385,12 @@ async function run(sc){
         break;
       }
       case 'load': await p.ev(n => __VAL.load(n), o.name || 'REF'); break;
+      /* the map editor */
+      case 'editor': await R(`(toggleEditor(${o.on === undefined ? 'undefined' : !!o.on}), 0)`); break;
+      case 'mouse': await R(`(mouse.sx = ${o.x}, mouse.sy = ${o.y}, 0)`); break;
+      case 'mouseWorld': await R(`(mouse.sx = ${o.x} - cam, mouse.sy = ${o.y} - camY, 0)`); break;
+      case 'edCopy': await R(`(document.getElementById('edCopy').click(), 0)`); break;
+      case 'edClear': await R(`(document.getElementById('edClear').click(), 0)`); break;
       case 'storybot': out.push(...await storybot(o)); break;
       case 'ui': {
         await p.page.waitForTimeout(1300);          // CSS transitions run on the wall clock

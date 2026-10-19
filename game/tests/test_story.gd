@@ -29,6 +29,16 @@ func test_every_scenario_tells_it_like_the_prototype() -> void:
 		var got: Array = Scenarios.new().run(sc)
 		var d: String = Scenarios.diff(got, golden.results[sc.name], sc.name)
 		check(d == "", d)
+		if sc.name == "playthrough" and not got.is_empty():
+			# the XP walk (prototype/tests/xpwalk.js), which set the area
+			# levels: a playthrough pays 880 XP over 64 kills and ends on
+			# level 6. (The handoff's 884 was the real-time bench's noise;
+			# in lockstep the prototype pays 880, every run.)
+			var last: Dictionary = got[-1]
+			eq(last.get("story", {}).get("state"), "end", "the playthrough reaches the end")
+			eq(last.xp, 880, "the XP walk: 880 XP")
+			eq(last.kills, 64, "over 64 kills")
+			eq(String(last.lvls.aqua).split(":")[0], "6", "and Aqua ends on level 6")
 
 
 ## Every line in story.gd, in order, is the prototype's — the say() calls

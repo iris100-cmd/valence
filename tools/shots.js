@@ -63,6 +63,13 @@ const SPOTS = [
       { e: 'warn', x: 4900, y: 360, w: 92, h: 160, t: .6, dur: 1.15, col: '#b45cff' },
       { e: 'zone', x: 5040, y: 388, w: 200, h: 92, col: '#8ffbe0', life: 5, t: 1, arm: 0 },
       { e: 'beam', x: 5011, y: 447, ang: -.2, len: 300, life: .15, col: '#ff9a52' } ] },
+  /* the map editor, in the cave — the prototype drew it a camera-height out
+     (a deliberate difference), which is nothing where the camera sits at 0 */
+  { name: 'editor', x: 1700, y: 434, who: 'wick', camY: 0, setup: [{e: 'editor', brush: 'rock', mouse: [612, 236], drag: null,
+      map: [{t: 'rock', x: 1500, y: 300, w: 80, h: 40}, {t: 'oneway', x: 1620, y: 320, w: 100, h: 20},
+            {t: 'spike', x: 1760, y: 420, w: 60, h: 40}, {t: 'erase', x: 2170, y: 295, w: 140, h: 18}]}] },
+  { name: 'editor-drag', x: 1700, y: 434, who: 'wick', camY: 0, setup: [{e: 'editor', brush: 'crumble', mouse: [742, 318],
+      drag: [1880, 240], map: [{t: 'erase', x: 1960, y: 365, w: 150, h: 18}]}] },
   { name: 'fight-brine', x: 8000, y: -1106, who: 'oxa', camY: -1300, setup: [
       { e: 'boss', who: 'brine', x: 8200, y: -1136, phase: .9, state: 'siphon', t: -.2, flash: 0, dir: -1, siphon: 1 },
       { e: 'wave', x: 8080, y: -1093, dir: 1, big: true, life: 1, max: 1.5, h: 250 },
@@ -87,6 +94,7 @@ const POSE = s => `(() => {
   enemies = []; boss = null; drops = []; ions = []; waves = [];
   warns.length = 0; zones.length = 0; beams.length = 0; bolts.length = 0;
   hold = null; gacha = null; nearThing = null;
+  editing = false; edDrag = null; grid = 20; userMap = []; applyUserMap();
   for (const n of npcs){ n.ph = 1.3; n.near = false; }
   mapOpen = !!s.map; memory = s.memory ? Object.assign({}, s.memory) : null;
   for (const o of (s.setup || [])){
@@ -106,6 +114,11 @@ const POSE = s => `(() => {
     else if (k === 'ion') ions.push(Object.assign({got: false}, f));
     else if (k === 'npc'){ addNpc(f); const n = npcs[npcs.length - 1]; n.ph = 1.3; Object.assign(n, f); }
     else if (k === 'hold'){ hold = Object.assign({why: '', bump: 0, side: 1, nag: 0, armed: true, baseY: null}, f); }
+    else if (k === 'editor'){
+      editing = true; edBrush = f.brush; mouse.sx = f.mouse[0]; mouse.sy = f.mouse[1];
+      edDrag = f.drag ? {x0: f.drag[0], y0: f.drag[1]} : null;
+      userMap = f.map.map(m => Object.assign({}, m)); applyUserMap();
+    }
     else if (k === 'gacha'){
       /* the electrons' paths are written into the spec: each game rolls its own */
       startGacha(f.charId ? pullOfChar(f.charId) : pullOfElement(f.sym), null);

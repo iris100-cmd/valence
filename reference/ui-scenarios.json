@@ -420,6 +420,73 @@
   "start": "sandbox"
  },
  {
+  "name": "editor",
+  "story": true,
+  "ui": true,
+  "shots": "/Users/iris/Workspace/valence/build/ui",
+  "ops": [
+   {
+    "op": "editor",
+    "on": true
+   },
+   {
+    "op": "tick",
+    "n": 2
+   },
+   {
+    "op": "press",
+    "action": "ed_3"
+   },
+   {
+    "op": "mouseWorld",
+    "x": 6020,
+    "y": -1300
+   },
+   {
+    "op": "hold",
+    "action": "ed_draw"
+   },
+   {
+    "op": "tick",
+    "n": 1
+   },
+   {
+    "op": "mouseWorld",
+    "x": 6120,
+    "y": -1260
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "release",
+    "action": "ed_draw"
+   },
+   {
+    "op": "tick",
+    "n": 2
+   },
+   {
+    "op": "ui",
+    "label": "open, a stone drawn"
+   },
+   {
+    "op": "edCopy"
+   },
+   {
+    "op": "tick",
+    "n": 1
+   },
+   {
+    "op": "ui",
+    "label": "copied"
+   }
+  ],
+  "start": "sandbox",
+  "editor": true
+ },
+ {
   "name": "end",
   "story": true,
   "ui": true,
@@ -450,6 +517,10 @@
   "ui": true,
   "shots": "/Users/iris/Workspace/valence/build/ui",
   "ops": [
+   {
+    "op": "tick",
+    "n": 2
+   },
    {
     "op": "ui",
     "label": "two files"

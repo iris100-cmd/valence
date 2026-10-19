@@ -198,6 +198,45 @@ function storyFromSource(src){
     sayCalls: fromSrc.says.length, sayLines: fromSrc.says.reduce((a, s) => a + s.lines.length, 0)
   };
 
+  /* What the browser's text is made of. Google Fonts serves the three faces
+     in subsets, and a character outside its subset — subscript digits, an
+     arrow, a superscript plus — comes from a system font instead, with that
+     font's width and, for some, a taller line. The port lays text out with
+     the prototype's own widths for every character outside plain ASCII, so
+     these are measured here: the advance in em at 100px for each face and
+     weight, and the line box when the character stands alone (the face's
+     own line is 1.3em). The character set is every non-ASCII character in the
+     source, entities included. */
+  const glyphChars = Array.from(new Set([...src].filter(ch => ch.codePointAt(0) > 127)
+    .concat([...src.matchAll(/&#(\d+);/g)].map(m => String.fromCodePoint(Number(m[1]))))
+    .concat(['←', '→', '—', '–', '·', '×', '…', ' ', ' ', '◀', '▶', '⁺', '⁻']))).sort()
+    /* and a space straight after a character from a fallback font, which the
+       browser sets in that font too ("◀ ▶" in the menus' feet) */
+    .concat(['◀ ']);
+  const glyphs = await p.ev(async chars => {
+    /* faces load on first use: load every one measured, with the characters in question */
+    for (const f of ['400 10px "Chakra Petch"', '600 10px "Chakra Petch"', '700 10px "Chakra Petch"',
+                     '400 10px "IBM Plex Mono"', '600 10px "IBM Plex Mono"', '400 10px "IBM Plex Sans"',
+                     '500 10px "IBM Plex Sans"', '600 10px "IBM Plex Sans"'])
+      await document.fonts.load(f, 'H ' + chars.join(''));
+    await document.fonts.ready;
+    const out = {};
+    const fams = [['chakra', 'Chakra Petch', [400, 600, 700]], ['plex-mono', 'IBM Plex Mono', [400, 600, 700]],
+                  ['plex-sans', 'IBM Plex Sans', [400, 500, 600, 700]]];
+    const stage = document.getElementById('stage');
+    const k = stage.getBoundingClientRect().width / 960;     // the stage is scaled to the window
+    for (const [key, fam, ws] of fams) for (const w of ws) for (const it of [false, true]) for (const ch of chars){
+      const d = document.createElement('span');
+      d.setAttribute('style', `position:absolute;left:0;top:0;white-space:pre;font-family:"${fam}";font-size:100px;` +
+        `font-weight:${w};font-style:${it ? 'italic' : 'normal'};line-height:normal`);
+      d.textContent = ch; stage.appendChild(d);
+      const r = d.getBoundingClientRect();
+      out[`${key}|${w}|${it ? 'i' : 'n'}|${ch}`] = [Math.round(r.width / k * 100) / 10000, Math.round(r.height / k * 100) / 10000];
+      d.remove();
+    }
+    return out;
+  }, glyphChars);
+
   /* the world exactly as prototype/tests/reach.js sees it: a fresh game,
      fast-forwarded to beat 41, with every solid in play — shut doors and
      unbroken walls included. The port's world has to produce this same set
@@ -240,7 +279,7 @@ function storyFromSource(src){
   const sandboxWorld = await sb.ev(n => window.__REF.read(n),
     ['beat', 'nodes', 'deposits', 'terminals', 'cutters', 'coils', 'taps', 'doors', 'checkpoint', 'hasMap',
      'worksOpen', 'worksGate', 'gateClosed', 'enemies', 'respawnQueue', 'electrons', 'hplus', 'safeSpot',
-     'explored', 'exploreT', 'playerFloor', 'readLogs', 'grateHinted', 'slipT']);
+     'explored', 'exploreT', 'playerFloor', 'readLogs', 'grateHinted', 'slipT', 'areaKey', 'areaT']);
   if (sandboxWorld.missing.length) missing.sandbox = sandboxWorld.missing;
   await sb.close();
   write('sandbox.json', sandboxWorld.values);
@@ -251,6 +290,7 @@ function storyFromSource(src){
   write('tables.json', { ...tables, levels });
   write('story.json', { beats: fromSrc.beats, says: fromSrc.says, terminals: terminalsText, npcTalk,
                         world: { atStart, atEnd }, content });
+  write('glyphs.json', { method: 'the advance and lone line box of each character, in em, measured at 100px', chars: glyphChars.join(''), glyphs });
   write('manifest.json', { source: sourceInfo(), extracted: new Date().toISOString().slice(0, 10),
                            counts, missing, pageErrors: p.errors });
 

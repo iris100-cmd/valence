@@ -634,7 +634,9 @@ static func on_level_up(s, id: String) -> void:
 		s.ring(p.x + 11, p.y + 13, c.color, 10, 130, 0.6)
 		s.ring(p.x + 11, p.y + 13, "#ffffff", 4, 80, 0.45)
 		s.burst(p.x + 11, p.y + 13, 34, c.color, 340, 5)
+		s.flash_screen(0.22)
 	s.sfx("level_up")
+	s.later(0.12, func(s2): s2.sfx("level_up2"))
 	s.toast(c.name + "  reached  LEVEL " + str(s.lvl_of(id)))
 
 
@@ -774,6 +776,7 @@ static func fire_flare(s, kind := "") -> void:
 		s.shake_it(16, 0.55)
 		s.hitstop = 0.09
 		s.sfx("combust")
+		s.flash_screen(0.3)
 	else:
 		s.ring(p.x + 11, p.y + 13, "#eafdff", 20, 190, 0.45)
 		s.ring(p.x + 11, p.y + 13, "#ff7a59", 10, 150, 0.55)
@@ -782,6 +785,7 @@ static func fire_flare(s, kind := "") -> void:
 		s.shake_it(20, 0.5)
 		s.hitstop = 0.1
 		s.sfx("flare")
+		s.flash_screen(0.5)
 
 
 # ═══ the player's half of a fight, each tick ══════════════════════════════
@@ -852,7 +856,7 @@ static func player_attacks(s, dt: float, ch: Dictionary, cf: Variant, locked: bo
 						p.hp = s.hp_pool[worst]
 					for i in 6:
 						s.P(p.x + 11 + s.rnd(-14, 14), p.y + 13, s.rnd(-40, 40), s.rnd(-120, -40), 0.6, 2.4, "#8fe7ff", 200)
-					s.sfx("heal")
+					s.sfx("pulse_heal")
 		if p.atk <= 0 and p.combo == 1:
 			p.combo_win = 0.28
 

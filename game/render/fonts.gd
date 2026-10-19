@@ -15,9 +15,11 @@ const FILES := {
 }
 
 
-## a face at a size, with CSS-style letter-spacing in em
-static func face(name: String, size: float, spacing_em := 0.0, weight := 400) -> Font:
-	var key := "%s|%s|%s|%s" % [name, size, spacing_em, weight]
+## a face at a size, with CSS-style letter-spacing in em. `italic` slants it
+## the way the browser does when a page asks for italic and has no italic
+## face (the prototype loads none): a quarter of the height, leaning right.
+static func face(name: String, size: float, spacing_em := 0.0, weight := 400, italic := false) -> Font:
+	var key := "%s|%s|%s|%s|%s" % [name, size, spacing_em, weight, italic]
 	if _cache.has(key):
 		return _cache[key]
 	var base: Font = ResourceLoader.load(FILES[name]) if ResourceLoader.exists(FILES[name]) else null
@@ -34,5 +36,8 @@ static func face(name: String, size: float, spacing_em := 0.0, weight := 400) ->
 	v.spacing_glyph = int(round(spacing_em * size))
 	if name == "plex-sans":
 		v.variation_opentype = {TextServerManager.get_primary_interface().name_to_tag("wght"): weight}
+	# (italic: ui/css.gd slants each glyph as it draws it — a slant set on the
+	# face itself mangled glyphs drawn one at a time, and the browser's
+	# synthetic italic is a skew of the drawn glyph anyway)
 	_cache[key] = v
 	return v

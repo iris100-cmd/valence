@@ -51,10 +51,17 @@ U('summon', [{op: 'skipTo', n: 21}, {op: 'giveIons', n: 13}, tick(4), {op: 'open
   {op: 'pull', n: 10}, tick(10), ui('ten at once')], {random: 0.3});
 /* the sandbox: four in the party, everything unlocked, the map */
 U('sandbox', [tick(4), ui('start'), press('map'), tick(10), ui('the map')], {start: 'sandbox'});
+/* the map editor: its panel, a piece drawn, and the map copied out */
+U('editor', [{op: 'editor', on: true}, tick(2), press('ed_3'), {op: 'mouseWorld', x: 6020, y: -1300},
+  {op: 'hold', action: 'ed_draw'}, tick(1), {op: 'mouseWorld', x: 6120, y: -1260}, tick(3),
+  {op: 'release', action: 'ed_draw'}, tick(2), ui('open, a stone drawn'), {op: 'edCopy'}, tick(1), ui('copied')],
+  {start: 'sandbox', editor: true});
 /* the end */
 U('end', [{op: 'skipTo', n: 43}, {op: 'warp', x: 9700, y: -1106}, tick(60), ui('the end card')]);
 /* the title, with two files on it */
-U('title', [ui('two files')], {start: 'title', files: {
+/* (two ticks first: the page's per-frame HUD sync runs at the title too, and
+   the tile's colours are its) */
+U('title', [tick(2), ui('two files')], {start: 'title', files: {
   'TOWN': {v: 1, beat: 26, roster: ['aqua', 'wick', 'oxa', 'lume', 'kohl'], ts: 1760000000000},
   'AQUA': {v: 1, beat: 9, roster: ['aqua'], ts: 1750000000000}}});
 

@@ -244,7 +244,7 @@ static func heavy(s, id: String) -> bool:
 				"status": "burn", "weaken": true, "pool": 0.0,
 				# the sim is handed in when these are called, never captured: a
 				# zone the sim holds, holding the sim, is a cycle nothing frees
-				"onArm": func(s2, _z): s2.shake_it(10, 0.3); s2.toast("it goes up"),
+				"onArm": func(s2, _z): s2.shake_it(10, 0.3); s2.sfx("runaway_arm"); s2.toast("it goes up"),
 				"onPartyIn": func(s2, z):
 					if z.get("paid", false) or z.pool <= 0:
 						return

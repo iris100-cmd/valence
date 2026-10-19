@@ -19,6 +19,7 @@ const Machinery := preload("res://render/paint/machinery.gd")
 const Overlays := preload("res://render/paint/overlays.gd")
 const Story := preload("res://render/paint/story.gd")
 const Gacha := preload("res://render/paint/gacha.gd")
+const EditorPaint := preload("res://render/paint/editor.gd")
 
 
 ## layer_timer, if given, is called as layer_timer.call(name, fn) and must call
@@ -51,7 +52,7 @@ static func paint(v: View, shake: Vector2, layer_timer: Variant = null) -> void:
 	run.call("boss", Foes.draw_boss)
 	run.call("cutters", Machinery.draw_cutters)
 	run.call("warns", Effects.draw_warns)
-	# drawEditor — stage 4
+	run.call("editor", EditorPaint.draw_editor)
 	run.call("player", Actors.draw_player)
 	run.call("carry", Machinery.draw_carry)
 	run.call("interact", Machinery.draw_interact_hint)

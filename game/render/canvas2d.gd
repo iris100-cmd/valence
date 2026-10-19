@@ -36,6 +36,7 @@ var _rid: RID                   # where drawing goes now
 var _base: RID                  # the node's own item
 var _layers: Array[RID] = []    # child items for composite changes, reused frame to frame
 var _layer_i := 0               # how many are in use this frame
+var order := 0                  # the next child item's place in the drawing order, this frame
 
 # state
 var fill_style: Variant = Color.BLACK     # Color, "#rrggbb", "rgba(...)" or a Gradient2D
@@ -43,6 +44,9 @@ var stroke_style: Variant = Color.BLACK
 var line_width := 1.0
 var line_cap := "butt"
 var global_alpha := 1.0
+var _dash: Array = []          # setLineDash: on, off, on, off … in user units
+## a test's probe: when an Array, every fill and stroke adds [what, device-space bounds]
+var trace: Variant = null
 var font := "10px sans-serif"
 var text_align := "left"
 var shadow_color: Variant = Color(0, 0, 0, 0)
@@ -87,19 +91,26 @@ func _notification(what: int) -> void:
 ## start a frame: back on the node's own item, the composite children empty
 func begin_frame() -> void:
 	_op = "source-over"
+	order = 0
 	for i in _layer_i:
 		RenderingServer.canvas_item_clear(_layers[i])
 	_layer_i = 0
 	_rid = _base
 
 
+## carry on drawing in a fresh child item, after whatever was just placed
+func next_layer() -> void:
+	_next_layer()
+
+
 func _next_layer() -> void:
 	if _layer_i == _layers.size():
 		var r := RenderingServer.canvas_item_create()
 		RenderingServer.canvas_item_set_parent(r, _base)
-		RenderingServer.canvas_item_set_draw_index(r, _layer_i)
 		_layers.append(r)
 	_rid = _layers[_layer_i]
+	RenderingServer.canvas_item_set_draw_index(_rid, order)
+	order += 1
 	_layer_i += 1
 	RenderingServer.canvas_item_set_material(_rid, _blend(_op))
 
@@ -149,7 +160,7 @@ void fragment() {
 func save() -> void:
 	_stack.append([fill_style, stroke_style, line_width, line_cap, global_alpha, font, text_align,
 		shadow_color, shadow_blur, _xf, _clip, _clip_box, _clip_is_box, global_composite_operation,
-		shadow_offset_x, shadow_offset_y])
+		shadow_offset_x, shadow_offset_y, _dash])
 
 
 func restore() -> void:
@@ -162,6 +173,17 @@ func restore() -> void:
 	global_composite_operation = s[13]
 	shadow_offset_x = s[14]
 	shadow_offset_y = s[15]
+	_dash = s[16]
+
+
+## the canvas's setLineDash: an odd list is used twice over, as the spec says
+func set_line_dash(segments: Array) -> void:
+	for v in segments:
+		if v < 0 or is_nan(v) or is_inf(v):
+			return                  # the spec ignores the whole call
+	_dash = segments + segments if segments.size() % 2 else segments.duplicate()
+	if _dash.reduce(func(a, b): return a + b, 0.0) <= 0:
+		_dash = []
 
 
 func translate(x: float, y: float) -> void:
@@ -328,7 +350,7 @@ func stroke_rect(x: float, y: float, w: float, h: float) -> void:
 	# axis-aligned and unclipped, the way every card and panel is: four bands,
 	# each drawn with the canvas's exact pixel coverage (a 2.2px line on a
 	# half-pixel is one solid pixel and two faint ones, not three solid)
-	if _clip.is_empty() and _xf.x.y == 0 and _xf.y.x == 0 and not (stroke_style is Gradient2D):
+	if _dash.is_empty() and _clip.is_empty() and _xf.x.y == 0 and _xf.y.x == 0 and not (stroke_style is Gradient2D):
 		var col := _style_color(stroke_style)
 		if col.a <= 0.0:
 			return
@@ -337,6 +359,8 @@ func stroke_rect(x: float, y: float, w: float, h: float) -> void:
 		var lo := a.min(b)
 		var hi := a.max(b)
 		var hw := line_width * absf(_xf.x.x) / 2
+		if trace != null:
+			trace.append(["stroke", Rect2(lo, hi - lo)])
 		_cover_rect(lo.x - hw, lo.y - hw, hi.x + hw, lo.y + hw, col)          # top
 		_cover_rect(lo.x - hw, hi.y - hw, hi.x + hw, hi.y + hw, col)          # bottom
 		_cover_rect(lo.x - hw, lo.y + hw, lo.x + hw, hi.y - hw, col)          # left
@@ -530,6 +554,8 @@ func _style_color(style: Variant) -> Color:
 
 
 func _fill_poly(poly: PackedVector2Array, style: Variant, convex_quad := false) -> void:
+	if trace != null:
+		trace.append(["fill", _bounds(poly)])
 	var polys: Array = [poly]
 	if not _clip.is_empty():
 		var box := _bounds(poly)
@@ -574,7 +600,43 @@ func _stroke_pts(pts: PackedVector2Array, closed: bool) -> void:
 	var c := _style_color(stroke_style)
 	if c.a <= 0.0:
 		return
+	if trace != null and _dash.is_empty():
+		trace.append(["stroke", _bounds(pts)])
 	var w := line_width * sqrt(absf(_xf.determinant()))
+	if not _dash.is_empty():
+		# each dash is a line of its own, butt-ended; the pattern runs on
+		# round corners and starts again with every subpath
+		var parts := _dashes(pts, sqrt(absf(_xf.determinant())))
+		var keep := _dash
+		_dash = []
+		for part in parts:
+			_stroke_pts(part, false)
+		_dash = keep
+		return
+	# a straight line along x or y, the way the canvas covers pixels: a 1px
+	# line on a whole coordinate is two pixels at half, not one solid (the
+	# editor's grid came out a different picture until this)
+	if pts.size() == 2 and _clip.is_empty() and not (stroke_style is Gradient2D) and pts[0] != pts[1] \
+			and (pts[0].x == pts[1].x or pts[0].y == pts[1].y):
+		var lo: Vector2 = pts[0].min(pts[1])
+		var hi: Vector2 = pts[0].max(pts[1])
+		var hw: float = w / 2
+		var ext: float = hw if line_cap == "square" else 0.0
+		if pts[0].x == pts[1].x:
+			_cover_rect(lo.x - hw, lo.y - ext, lo.x + hw, hi.y + ext, c)
+		else:
+			_cover_rect(lo.x - ext, lo.y - hw, hi.x + ext, lo.y + hw, c)
+		if line_cap == "round":
+			# a half-disc beyond each end (a whole one would cover the line's
+			# last half-width twice)
+			var dir := (hi - lo).normalized()
+			for end in [[lo, -dir], [hi, dir]]:
+				var cap := PackedVector2Array()
+				var a0: float = (end[1] as Vector2).angle() - PI / 2
+				for i in 9:
+					cap.append(end[0] + Vector2.from_angle(a0 + PI * i / 8.0) * hw)
+				_fill_poly(cap, stroke_style)
+		return
 	if not _clip.is_empty():
 		for part in Geometry2D.intersect_polyline_with_polygon(pts, _clip):
 			RenderingServer.canvas_item_add_polyline(_rid, part, PackedColorArray([c]), w)
@@ -583,6 +645,38 @@ func _stroke_pts(pts: PackedVector2Array, closed: bool) -> void:
 	if line_cap == "round" and not closed:
 		RenderingServer.canvas_item_add_circle(_rid, pts[0], w / 2, c)
 		RenderingServer.canvas_item_add_circle(_rid, pts[pts.size() - 1], w / 2, c)
+
+
+## a polyline cut into its dashes (device space; the pattern scaled with it)
+func _dashes(pts: PackedVector2Array, k: float) -> Array:
+	var out: Array = []
+	var i := 0                       # which entry of the pattern
+	var left: float = _dash[0] * k   # how much of it remains
+	var on := true
+	var cur := PackedVector2Array([pts[0]])
+	for j in range(1, pts.size()):
+		var a := pts[j - 1]
+		var b := pts[j]
+		var seg := a.distance_to(b)
+		var t := 0.0
+		while seg - t > left:
+			t += left
+			var p := a.lerp(b, t / seg)
+			if on:
+				cur.append(p)
+				out.append(cur)
+			cur = PackedVector2Array([p])
+			on = not on
+			i = (i + 1) % _dash.size()
+			left = _dash[i] * k
+		left -= seg - t
+		if on:
+			cur.append(b)
+		else:
+			cur = PackedVector2Array([b])
+	if on and cur.size() >= 2:
+		out.append(cur)
+	return out
 
 
 ## A canvas shadow is the shape blurred by a Gaussian with σ = shadowBlur / 2.

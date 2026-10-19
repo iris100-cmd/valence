@@ -1,0 +1,9454 @@
+{
+ "source": {
+  "file": "prototype/valence.html",
+  "sha256": "a326b6accbd4ca5c7db9ca9416fc2cbeb61aef4b41812fefd8b0722979d33a71",
+  "bytes": 386565,
+  "lines": 8651
+ },
+ "method": "lockstep, 1/60s per tick, every random roll pinned, the SANDBOX button with the story running",
+ "results": {
+  "draw-every-brush": [
+   {
+    "label": "open",
+    "t": 2,
+    "sounds": [
+     [
+      0,
+      "blip",
+      620,
+      0.12,
+      "sine",
+      0.05
+     ]
+    ],
+    "flashes": [],
+    "player": {
+     "x": 6301.58,
+     "y": -1106,
+     "vx": 0,
+     "vy": 0,
+     "hp": 156,
+     "maxhp": 156,
+     "face": 1,
+     "form": "H",
+     "dead": false,
+     "st": {},
+     "who": "aqua"
+    },
+    "hps": {
+     "aqua": 156,
+     "wick": 109,
+     "oxa": 215,
+     "lume": 109
+    },
+    "lvls": {
+     "aqua": "8:0",
+     "wick": "8:0",
+     "oxa": "8:0",
+     "lume": "8:0"
+    },
+    "xp": 0,
+    "kills": 0,
+    "electrons": 999,
+    "hplus": 40,
+    "enemies": [
+     {
+      "kind": "radical",
+      "x": 6180,
+      "y": 876,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 5900,
+      "y": 427.93,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4700,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4400,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 4900,
+      "y": 427.93,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 3980,
+      "y": 1336,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     }
+    ],
+    "boss": null,
+    "buffs": {
+     "dmg": 1,
+     "def": 1,
+     "redirect": null
+    },
+    "zones": 0,
+    "bolts": 0,
+    "beams": 0,
+    "warns": 0,
+    "drops": 0,
+    "ions": 0,
+    "story": {
+     "state": "play",
+     "beat": 41,
+     "hold": null,
+     "prompt": null,
+     "toast": "STABLE NODE — party restored · saved",
+     "npcs": [
+      [
+       "brine",
+       8520,
+       false,
+       false,
+       false
+      ],
+      [
+       "bram",
+       7760,
+       false,
+       false,
+       false
+      ],
+      [
+       "pip",
+       8080,
+       false,
+       false,
+       false
+      ],
+      [
+       "fen",
+       8240,
+       false,
+       false,
+       false
+      ],
+      [
+       "marl",
+       8400,
+       false,
+       false,
+       false
+      ]
+     ],
+     "ions": [],
+     "nodes": [
+      [
+       8780,
+       -1080,
+       false
+      ],
+      [
+       6300,
+       -1080,
+       true
+      ],
+      [
+       2400,
+       460,
+       false
+      ],
+      [
+       5000,
+       460,
+       false
+      ],
+      [
+       8000,
+       -1080,
+       false
+      ]
+     ],
+     "roster": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume",
+      "kohl",
+      "rust",
+      "vesper",
+      "tallow",
+      "corri",
+      "aurum"
+     ],
+     "party": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume"
+     ],
+     "stock": {
+      "H": 4,
+      "He": 4,
+      "C": 4,
+      "N": 4,
+      "O": 4,
+      "Ne": 4,
+      "Mg": 4,
+      "Si": 4,
+      "S": 4,
+      "Fe": 4,
+      "Na": 4,
+      "Al": 4,
+      "P": 4,
+      "Cl": 4,
+      "Ar": 4,
+      "K": 4,
+      "Ca": 4,
+      "Cu": 4,
+      "Zn": 4,
+      "Ag": 4,
+      "Sn": 4,
+      "Pt": 4,
+      "Au": 4,
+      "Hg": 4,
+      "Pb": 4,
+      "U": 4
+     },
+     "discovered": [
+      "water",
+      "dioxygen",
+      "methane",
+      "ammonia",
+      "carbonDioxide",
+      "salt",
+      "caffeine"
+     ],
+     "pulls": 0,
+     "forced": [],
+     "flags": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true
+     ],
+     "menus": [
+      false,
+      false,
+      false,
+      0,
+      null,
+      null
+     ],
+     "bossbar": [
+      false,
+      "THE OXIDIZER",
+      "UNPAIRED · SEEKING",
+      "Lv 4"
+     ],
+     "memory": false,
+     "read": [],
+     "terminals": 21,
+     "dlg": false,
+     "line": null,
+     "swaps": 0,
+     "moved": 2,
+     "cp": [
+      6289,
+      -1140
+     ]
+    },
+    "editor": {
+     "editing": true,
+     "brush": "solid",
+     "grid": 20,
+     "drag": null,
+     "map": [],
+     "erased": [],
+     "solids": 129,
+     "user": [],
+     "hazards": 14,
+     "deposits": 31,
+     "pos": "x 5871 y -1320 grid 20",
+     "count": "0 pieces",
+     "out": null,
+     "stored": 0,
+     "cam": 5870.88,
+     "camY": -1320
+    }
+   },
+   {
+    "label": "ground",
+    "t": 9,
+    "sounds": [
+     [
+      8,
+      "blip",
+      520,
+      0.08,
+      "sine",
+      0.04,
+      700
+     ]
+    ],
+    "flashes": [],
+    "player": {
+     "x": 6301.58,
+     "y": -1106,
+     "vx": 0,
+     "vy": 0,
+     "hp": 156,
+     "maxhp": 156,
+     "face": 1,
+     "form": "H",
+     "dead": false,
+     "st": {},
+     "who": "aqua"
+    },
+    "hps": {
+     "aqua": 156,
+     "wick": 109,
+     "oxa": 215,
+     "lume": 109
+    },
+    "lvls": {
+     "aqua": "8:0",
+     "wick": "8:0",
+     "oxa": "8:0",
+     "lume": "8:0"
+    },
+    "xp": 0,
+    "kills": 0,
+    "electrons": 999,
+    "hplus": 40,
+    "enemies": [
+     {
+      "kind": "radical",
+      "x": 6180,
+      "y": 876,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 5900,
+      "y": 427.93,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4700,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4400,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 4900,
+      "y": 427.93,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 3980,
+      "y": 1336,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     }
+    ],
+    "boss": null,
+    "buffs": {
+     "dmg": 1,
+     "def": 1,
+     "redirect": null
+    },
+    "zones": 0,
+    "bolts": 0,
+    "beams": 0,
+    "warns": 0,
+    "drops": 0,
+    "ions": 0,
+    "story": {
+     "state": "play",
+     "beat": 41,
+     "hold": null,
+     "prompt": null,
+     "toast": "STABLE NODE — party restored · saved",
+     "npcs": [
+      [
+       "brine",
+       8520,
+       false,
+       false,
+       false
+      ],
+      [
+       "bram",
+       7760,
+       false,
+       false,
+       false
+      ],
+      [
+       "pip",
+       8080,
+       false,
+       false,
+       false
+      ],
+      [
+       "fen",
+       8240,
+       false,
+       false,
+       false
+      ],
+      [
+       "marl",
+       8400,
+       false,
+       false,
+       false
+      ]
+     ],
+     "ions": [],
+     "nodes": [
+      [
+       8780,
+       -1080,
+       false
+      ],
+      [
+       6300,
+       -1080,
+       true
+      ],
+      [
+       2400,
+       460,
+       false
+      ],
+      [
+       5000,
+       460,
+       false
+      ],
+      [
+       8000,
+       -1080,
+       false
+      ]
+     ],
+     "roster": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume",
+      "kohl",
+      "rust",
+      "vesper",
+      "tallow",
+      "corri",
+      "aurum"
+     ],
+     "party": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume"
+     ],
+     "stock": {
+      "H": 4,
+      "He": 4,
+      "C": 4,
+      "N": 4,
+      "O": 4,
+      "Ne": 4,
+      "Mg": 4,
+      "Si": 4,
+      "S": 4,
+      "Fe": 4,
+      "Na": 4,
+      "Al": 4,
+      "P": 4,
+      "Cl": 4,
+      "Ar": 4,
+      "K": 4,
+      "Ca": 4,
+      "Cu": 4,
+      "Zn": 4,
+      "Ag": 4,
+      "Sn": 4,
+      "Pt": 4,
+      "Au": 4,
+      "Hg": 4,
+      "Pb": 4,
+      "U": 4
+     },
+     "discovered": [
+      "water",
+      "dioxygen",
+      "methane",
+      "ammonia",
+      "carbonDioxide",
+      "salt",
+      "caffeine"
+     ],
+     "pulls": 0,
+     "forced": [],
+     "flags": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true
+     ],
+     "menus": [
+      false,
+      false,
+      false,
+      0,
+      null,
+      null
+     ],
+     "bossbar": [
+      false,
+      "THE OXIDIZER",
+      "UNPAIRED · SEEKING",
+      "Lv 4"
+     ],
+     "memory": false,
+     "read": [],
+     "terminals": 21,
+     "dlg": false,
+     "line": null,
+     "swaps": 0,
+     "moved": 2,
+     "cp": [
+      6289,
+      -1140
+     ]
+    },
+    "editor": {
+     "editing": true,
+     "brush": "solid",
+     "grid": 20,
+     "drag": null,
+     "map": [
+      [
+       "solid",
+       5900,
+       -1300,
+       100,
+       40
+      ]
+     ],
+     "erased": [],
+     "solids": 130,
+     "user": [
+      [
+       5900,
+       -1300,
+       100,
+       40,
+       false,
+       false,
+       false,
+       false
+      ]
+     ],
+     "hazards": 14,
+     "deposits": 31,
+     "pos": "x 6000 y -1260 grid 20",
+     "count": "1 piece",
+     "out": null,
+     "stored": 1,
+     "cam": 5871.78,
+     "camY": -1320
+    }
+   },
+   {
+    "label": "platform",
+    "t": 16,
+    "sounds": [
+     [
+      15,
+      "blip",
+      520,
+      0.08,
+      "sine",
+      0.04,
+      700
+     ]
+    ],
+    "flashes": [],
+    "player": {
+     "x": 6301.58,
+     "y": -1106,
+     "vx": 0,
+     "vy": 0,
+     "hp": 156,
+     "maxhp": 156,
+     "face": 1,
+     "form": "H",
+     "dead": false,
+     "st": {},
+     "who": "aqua"
+    },
+    "hps": {
+     "aqua": 156,
+     "wick": 109,
+     "oxa": 215,
+     "lume": 109
+    },
+    "lvls": {
+     "aqua": "8:0",
+     "wick": "8:0",
+     "oxa": "8:0",
+     "lume": "8:0"
+    },
+    "xp": 0,
+    "kills": 0,
+    "electrons": 999,
+    "hplus": 40,
+    "enemies": [
+     {
+      "kind": "radical",
+      "x": 6180,
+      "y": 876,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 5900,
+      "y": 427.93,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4700,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4400,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 4900,
+      "y": 427.93,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 3980,
+      "y": 1336,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     }
+    ],
+    "boss": null,
+    "buffs": {
+     "dmg": 1,
+     "def": 1,
+     "redirect": null
+    },
+    "zones": 0,
+    "bolts": 0,
+    "beams": 0,
+    "warns": 0,
+    "drops": 0,
+    "ions": 0,
+    "story": {
+     "state": "play",
+     "beat": 41,
+     "hold": null,
+     "prompt": null,
+     "toast": "STABLE NODE — party restored · saved",
+     "npcs": [
+      [
+       "brine",
+       8520,
+       false,
+       false,
+       false
+      ],
+      [
+       "bram",
+       7760,
+       false,
+       false,
+       false
+      ],
+      [
+       "pip",
+       8080,
+       false,
+       false,
+       false
+      ],
+      [
+       "fen",
+       8240,
+       false,
+       false,
+       false
+      ],
+      [
+       "marl",
+       8400,
+       false,
+       false,
+       false
+      ]
+     ],
+     "ions": [],
+     "nodes": [
+      [
+       8780,
+       -1080,
+       false
+      ],
+      [
+       6300,
+       -1080,
+       true
+      ],
+      [
+       2400,
+       460,
+       false
+      ],
+      [
+       5000,
+       460,
+       false
+      ],
+      [
+       8000,
+       -1080,
+       false
+      ]
+     ],
+     "roster": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume",
+      "kohl",
+      "rust",
+      "vesper",
+      "tallow",
+      "corri",
+      "aurum"
+     ],
+     "party": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume"
+     ],
+     "stock": {
+      "H": 4,
+      "He": 4,
+      "C": 4,
+      "N": 4,
+      "O": 4,
+      "Ne": 4,
+      "Mg": 4,
+      "Si": 4,
+      "S": 4,
+      "Fe": 4,
+      "Na": 4,
+      "Al": 4,
+      "P": 4,
+      "Cl": 4,
+      "Ar": 4,
+      "K": 4,
+      "Ca": 4,
+      "Cu": 4,
+      "Zn": 4,
+      "Ag": 4,
+      "Sn": 4,
+      "Pt": 4,
+      "Au": 4,
+      "Hg": 4,
+      "Pb": 4,
+      "U": 4
+     },
+     "discovered": [
+      "water",
+      "dioxygen",
+      "methane",
+      "ammonia",
+      "carbonDioxide",
+      "salt",
+      "caffeine"
+     ],
+     "pulls": 0,
+     "forced": [],
+     "flags": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true
+     ],
+     "menus": [
+      false,
+      false,
+      false,
+      0,
+      null,
+      null
+     ],
+     "bossbar": [
+      false,
+      "THE OXIDIZER",
+      "UNPAIRED · SEEKING",
+      "Lv 4"
+     ],
+     "memory": false,
+     "read": [],
+     "terminals": 21,
+     "dlg": false,
+     "line": null,
+     "swaps": 0,
+     "moved": 2,
+     "cp": [
+      6289,
+      -1140
+     ]
+    },
+    "editor": {
+     "editing": true,
+     "brush": "oneway",
+     "grid": 20,
+     "drag": null,
+     "map": [
+      [
+       "solid",
+       5900,
+       -1300,
+       100,
+       40
+      ],
+      [
+       "oneway",
+       6020,
+       -1300,
+       100,
+       20
+      ]
+     ],
+     "erased": [],
+     "solids": 131,
+     "user": [
+      [
+       5900,
+       -1300,
+       100,
+       40,
+       false,
+       false,
+       false,
+       false
+      ],
+      [
+       6020,
+       -1300,
+       100,
+       20,
+       true,
+       false,
+       false,
+       false
+      ]
+     ],
+     "hazards": 14,
+     "deposits": 31,
+     "pos": "x 6120 y -1280 grid 20",
+     "count": "2 pieces",
+     "out": null,
+     "stored": 2,
+     "cam": 5872.2,
+     "camY": -1320
+    }
+   },
+   {
+    "label": "stone",
+    "t": 23,
+    "sounds": [
+     [
+      22,
+      "blip",
+      520,
+      0.08,
+      "sine",
+      0.04,
+      700
+     ]
+    ],
+    "flashes": [],
+    "player": {
+     "x": 6301.58,
+     "y": -1106,
+     "vx": 0,
+     "vy": 0,
+     "hp": 156,
+     "maxhp": 156,
+     "face": 1,
+     "form": "H",
+     "dead": false,
+     "st": {},
+     "who": "aqua"
+    },
+    "hps": {
+     "aqua": 156,
+     "wick": 109,
+     "oxa": 215,
+     "lume": 109
+    },
+    "lvls": {
+     "aqua": "8:0",
+     "wick": "8:0",
+     "oxa": "8:0",
+     "lume": "8:0"
+    },
+    "xp": 0,
+    "kills": 0,
+    "electrons": 999,
+    "hplus": 40,
+    "enemies": [
+     {
+      "kind": "radical",
+      "x": 6180,
+      "y": 876,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 5900,
+      "y": 427.93,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4700,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4400,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 4900,
+      "y": 427.93,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 3980,
+      "y": 1336,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     }
+    ],
+    "boss": null,
+    "buffs": {
+     "dmg": 1,
+     "def": 1,
+     "redirect": null
+    },
+    "zones": 0,
+    "bolts": 0,
+    "beams": 0,
+    "warns": 0,
+    "drops": 0,
+    "ions": 0,
+    "story": {
+     "state": "play",
+     "beat": 41,
+     "hold": null,
+     "prompt": null,
+     "toast": "STABLE NODE — party restored · saved",
+     "npcs": [
+      [
+       "brine",
+       8520,
+       false,
+       false,
+       false
+      ],
+      [
+       "bram",
+       7760,
+       false,
+       false,
+       false
+      ],
+      [
+       "pip",
+       8080,
+       false,
+       false,
+       false
+      ],
+      [
+       "fen",
+       8240,
+       false,
+       false,
+       false
+      ],
+      [
+       "marl",
+       8400,
+       false,
+       false,
+       false
+      ]
+     ],
+     "ions": [],
+     "nodes": [
+      [
+       8780,
+       -1080,
+       false
+      ],
+      [
+       6300,
+       -1080,
+       true
+      ],
+      [
+       2400,
+       460,
+       false
+      ],
+      [
+       5000,
+       460,
+       false
+      ],
+      [
+       8000,
+       -1080,
+       false
+      ]
+     ],
+     "roster": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume",
+      "kohl",
+      "rust",
+      "vesper",
+      "tallow",
+      "corri",
+      "aurum"
+     ],
+     "party": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume"
+     ],
+     "stock": {
+      "H": 4,
+      "He": 4,
+      "C": 4,
+      "N": 4,
+      "O": 4,
+      "Ne": 4,
+      "Mg": 4,
+      "Si": 4,
+      "S": 4,
+      "Fe": 4,
+      "Na": 4,
+      "Al": 4,
+      "P": 4,
+      "Cl": 4,
+      "Ar": 4,
+      "K": 4,
+      "Ca": 4,
+      "Cu": 4,
+      "Zn": 4,
+      "Ag": 4,
+      "Sn": 4,
+      "Pt": 4,
+      "Au": 4,
+      "Hg": 4,
+      "Pb": 4,
+      "U": 4
+     },
+     "discovered": [
+      "water",
+      "dioxygen",
+      "methane",
+      "ammonia",
+      "carbonDioxide",
+      "salt",
+      "caffeine"
+     ],
+     "pulls": 0,
+     "forced": [],
+     "flags": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true
+     ],
+     "menus": [
+      false,
+      false,
+      false,
+      0,
+      null,
+      null
+     ],
+     "bossbar": [
+      false,
+      "THE OXIDIZER",
+      "UNPAIRED · SEEKING",
+      "Lv 4"
+     ],
+     "memory": false,
+     "read": [],
+     "terminals": 21,
+     "dlg": false,
+     "line": null,
+     "swaps": 0,
+     "moved": 2,
+     "cp": [
+      6289,
+      -1140
+     ]
+    },
+    "editor": {
+     "editing": true,
+     "brush": "rock",
+     "grid": 20,
+     "drag": null,
+     "map": [
+      [
+       "solid",
+       5900,
+       -1300,
+       100,
+       40
+      ],
+      [
+       "oneway",
+       6020,
+       -1300,
+       100,
+       20
+      ],
+      [
+       "rock",
+       6140,
+       -1300,
+       60,
+       60
+      ]
+     ],
+     "erased": [],
+     "solids": 132,
+     "user": [
+      [
+       5900,
+       -1300,
+       100,
+       40,
+       false,
+       false,
+       false,
+       false
+      ],
+      [
+       6020,
+       -1300,
+       100,
+       20,
+       true,
+       false,
+       false,
+       false
+      ],
+      [
+       6140,
+       -1300,
+       60,
+       60,
+       false,
+       true,
+       false,
+       false
+      ]
+     ],
+     "hazards": 14,
+     "deposits": 31,
+     "pos": "x 6200 y -1240 grid 20",
+     "count": "3 pieces",
+     "out": null,
+     "stored": 3,
+     "cam": 5872.4,
+     "camY": -1320
+    }
+   },
+   {
+    "label": "cracked",
+    "t": 30,
+    "sounds": [
+     [
+      29,
+      "blip",
+      520,
+      0.08,
+      "sine",
+      0.04,
+      700
+     ]
+    ],
+    "flashes": [],
+    "player": {
+     "x": 6301.58,
+     "y": -1106,
+     "vx": 0,
+     "vy": 0,
+     "hp": 156,
+     "maxhp": 156,
+     "face": 1,
+     "form": "H",
+     "dead": false,
+     "st": {},
+     "who": "aqua"
+    },
+    "hps": {
+     "aqua": 156,
+     "wick": 109,
+     "oxa": 215,
+     "lume": 109
+    },
+    "lvls": {
+     "aqua": "8:0",
+     "wick": "8:0",
+     "oxa": "8:0",
+     "lume": "8:0"
+    },
+    "xp": 0,
+    "kills": 0,
+    "electrons": 999,
+    "hplus": 40,
+    "enemies": [
+     {
+      "kind": "radical",
+      "x": 6180,
+      "y": 876,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 5900,
+      "y": 427.93,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4700,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4400,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 4900,
+      "y": 427.93,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 3980,
+      "y": 1336,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     }
+    ],
+    "boss": null,
+    "buffs": {
+     "dmg": 1,
+     "def": 1,
+     "redirect": null
+    },
+    "zones": 0,
+    "bolts": 0,
+    "beams": 0,
+    "warns": 0,
+    "drops": 0,
+    "ions": 0,
+    "story": {
+     "state": "play",
+     "beat": 41,
+     "hold": null,
+     "prompt": null,
+     "toast": "STABLE NODE — party restored · saved",
+     "npcs": [
+      [
+       "brine",
+       8520,
+       false,
+       false,
+       false
+      ],
+      [
+       "bram",
+       7760,
+       false,
+       false,
+       false
+      ],
+      [
+       "pip",
+       8080,
+       false,
+       false,
+       false
+      ],
+      [
+       "fen",
+       8240,
+       false,
+       false,
+       false
+      ],
+      [
+       "marl",
+       8400,
+       false,
+       false,
+       false
+      ]
+     ],
+     "ions": [],
+     "nodes": [
+      [
+       8780,
+       -1080,
+       false
+      ],
+      [
+       6300,
+       -1080,
+       true
+      ],
+      [
+       2400,
+       460,
+       false
+      ],
+      [
+       5000,
+       460,
+       false
+      ],
+      [
+       8000,
+       -1080,
+       false
+      ]
+     ],
+     "roster": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume",
+      "kohl",
+      "rust",
+      "vesper",
+      "tallow",
+      "corri",
+      "aurum"
+     ],
+     "party": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume"
+     ],
+     "stock": {
+      "H": 4,
+      "He": 4,
+      "C": 4,
+      "N": 4,
+      "O": 4,
+      "Ne": 4,
+      "Mg": 4,
+      "Si": 4,
+      "S": 4,
+      "Fe": 4,
+      "Na": 4,
+      "Al": 4,
+      "P": 4,
+      "Cl": 4,
+      "Ar": 4,
+      "K": 4,
+      "Ca": 4,
+      "Cu": 4,
+      "Zn": 4,
+      "Ag": 4,
+      "Sn": 4,
+      "Pt": 4,
+      "Au": 4,
+      "Hg": 4,
+      "Pb": 4,
+      "U": 4
+     },
+     "discovered": [
+      "water",
+      "dioxygen",
+      "methane",
+      "ammonia",
+      "carbonDioxide",
+      "salt",
+      "caffeine"
+     ],
+     "pulls": 0,
+     "forced": [],
+     "flags": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true
+     ],
+     "menus": [
+      false,
+      false,
+      false,
+      0,
+      null,
+      null
+     ],
+     "bossbar": [
+      false,
+      "THE OXIDIZER",
+      "UNPAIRED · SEEKING",
+      "Lv 4"
+     ],
+     "memory": false,
+     "read": [],
+     "terminals": 21,
+     "dlg": false,
+     "line": null,
+     "swaps": 0,
+     "moved": 2,
+     "cp": [
+      6289,
+      -1140
+     ]
+    },
+    "editor": {
+     "editing": true,
+     "brush": "crumble",
+     "grid": 20,
+     "drag": null,
+     "map": [
+      [
+       "solid",
+       5900,
+       -1300,
+       100,
+       40
+      ],
+      [
+       "oneway",
+       6020,
+       -1300,
+       100,
+       20
+      ],
+      [
+       "rock",
+       6140,
+       -1300,
+       60,
+       60
+      ],
+      [
+       "crumble",
+       6220,
+       -1300,
+       100,
+       20
+      ]
+     ],
+     "erased": [],
+     "solids": 133,
+     "user": [
+      [
+       5900,
+       -1300,
+       100,
+       40,
+       false,
+       false,
+       false,
+       false
+      ],
+      [
+       6020,
+       -1300,
+       100,
+       20,
+       true,
+       false,
+       false,
+       false
+      ],
+      [
+       6140,
+       -1300,
+       60,
+       60,
+       false,
+       true,
+       false,
+       false
+      ],
+      [
+       6220,
+       -1300,
+       100,
+       20,
+       true,
+       true,
+       false,
+       true
+      ]
+     ],
+     "hazards": 14,
+     "deposits": 31,
+     "pos": "x 6320 y -1280 grid 20",
+     "count": "4 pieces",
+     "out": null,
+     "stored": 4,
+     "cam": 5872.5,
+     "camY": -1320
+    }
+   },
+   {
+    "label": "metal",
+    "t": 37,
+    "sounds": [
+     [
+      36,
+      "blip",
+      520,
+      0.08,
+      "sine",
+      0.04,
+      700
+     ]
+    ],
+    "flashes": [],
+    "player": {
+     "x": 6301.58,
+     "y": -1106,
+     "vx": 0,
+     "vy": 0,
+     "hp": 156,
+     "maxhp": 156,
+     "face": 1,
+     "form": "H",
+     "dead": false,
+     "st": {},
+     "who": "aqua"
+    },
+    "hps": {
+     "aqua": 156,
+     "wick": 109,
+     "oxa": 215,
+     "lume": 109
+    },
+    "lvls": {
+     "aqua": "8:0",
+     "wick": "8:0",
+     "oxa": "8:0",
+     "lume": "8:0"
+    },
+    "xp": 0,
+    "kills": 0,
+    "electrons": 999,
+    "hplus": 40,
+    "enemies": [
+     {
+      "kind": "radical",
+      "x": 6180,
+      "y": 876,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 5900,
+      "y": 427.93,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4700,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4400,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 4900,
+      "y": 427.93,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 3980,
+      "y": 1336,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     }
+    ],
+    "boss": null,
+    "buffs": {
+     "dmg": 1,
+     "def": 1,
+     "redirect": null
+    },
+    "zones": 0,
+    "bolts": 0,
+    "beams": 0,
+    "warns": 0,
+    "drops": 0,
+    "ions": 0,
+    "story": {
+     "state": "play",
+     "beat": 41,
+     "hold": null,
+     "prompt": null,
+     "toast": "STABLE NODE — party restored · saved",
+     "npcs": [
+      [
+       "brine",
+       8520,
+       false,
+       false,
+       false
+      ],
+      [
+       "bram",
+       7760,
+       false,
+       false,
+       false
+      ],
+      [
+       "pip",
+       8080,
+       false,
+       false,
+       false
+      ],
+      [
+       "fen",
+       8240,
+       false,
+       false,
+       false
+      ],
+      [
+       "marl",
+       8400,
+       false,
+       false,
+       false
+      ]
+     ],
+     "ions": [],
+     "nodes": [
+      [
+       8780,
+       -1080,
+       false
+      ],
+      [
+       6300,
+       -1080,
+       true
+      ],
+      [
+       2400,
+       460,
+       false
+      ],
+      [
+       5000,
+       460,
+       false
+      ],
+      [
+       8000,
+       -1080,
+       false
+      ]
+     ],
+     "roster": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume",
+      "kohl",
+      "rust",
+      "vesper",
+      "tallow",
+      "corri",
+      "aurum"
+     ],
+     "party": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume"
+     ],
+     "stock": {
+      "H": 4,
+      "He": 4,
+      "C": 4,
+      "N": 4,
+      "O": 4,
+      "Ne": 4,
+      "Mg": 4,
+      "Si": 4,
+      "S": 4,
+      "Fe": 4,
+      "Na": 4,
+      "Al": 4,
+      "P": 4,
+      "Cl": 4,
+      "Ar": 4,
+      "K": 4,
+      "Ca": 4,
+      "Cu": 4,
+      "Zn": 4,
+      "Ag": 4,
+      "Sn": 4,
+      "Pt": 4,
+      "Au": 4,
+      "Hg": 4,
+      "Pb": 4,
+      "U": 4
+     },
+     "discovered": [
+      "water",
+      "dioxygen",
+      "methane",
+      "ammonia",
+      "carbonDioxide",
+      "salt",
+      "caffeine"
+     ],
+     "pulls": 0,
+     "forced": [],
+     "flags": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true
+     ],
+     "menus": [
+      false,
+      false,
+      false,
+      0,
+      null,
+      null
+     ],
+     "bossbar": [
+      false,
+      "THE OXIDIZER",
+      "UNPAIRED · SEEKING",
+      "Lv 4"
+     ],
+     "memory": false,
+     "read": [],
+     "terminals": 21,
+     "dlg": false,
+     "line": null,
+     "swaps": 0,
+     "moved": 2,
+     "cp": [
+      6289,
+      -1140
+     ]
+    },
+    "editor": {
+     "editing": true,
+     "brush": "works",
+     "grid": 20,
+     "drag": null,
+     "map": [
+      [
+       "solid",
+       5900,
+       -1300,
+       100,
+       40
+      ],
+      [
+       "oneway",
+       6020,
+       -1300,
+       100,
+       20
+      ],
+      [
+       "rock",
+       6140,
+       -1300,
+       60,
+       60
+      ],
+      [
+       "crumble",
+       6220,
+       -1300,
+       100,
+       20
+      ],
+      [
+       "works",
+       6340,
+       -1300,
+       100,
+       40
+      ]
+     ],
+     "erased": [],
+     "solids": 134,
+     "user": [
+      [
+       5900,
+       -1300,
+       100,
+       40,
+       false,
+       false,
+       false,
+       false
+      ],
+      [
+       6020,
+       -1300,
+       100,
+       20,
+       true,
+       false,
+       false,
+       false
+      ],
+      [
+       6140,
+       -1300,
+       60,
+       60,
+       false,
+       true,
+       false,
+       false
+      ],
+      [
+       6220,
+       -1300,
+       100,
+       20,
+       true,
+       true,
+       false,
+       true
+      ],
+      [
+       6340,
+       -1300,
+       100,
+       40,
+       false,
+       false,
+       true,
+       false
+      ]
+     ],
+     "hazards": 14,
+     "deposits": 31,
+     "pos": "x 6440 y -1260 grid 20",
+     "count": "5 pieces",
+     "out": null,
+     "stored": 5,
+     "cam": 5872.54,
+     "camY": -1320
+    }
+   },
+   {
+    "label": "spikes",
+    "t": 44,
+    "sounds": [
+     [
+      43,
+      "blip",
+      520,
+      0.08,
+      "sine",
+      0.04,
+      700
+     ]
+    ],
+    "flashes": [],
+    "player": {
+     "x": 6301.58,
+     "y": -1106,
+     "vx": 0,
+     "vy": 0,
+     "hp": 156,
+     "maxhp": 156,
+     "face": 1,
+     "form": "H",
+     "dead": false,
+     "st": {},
+     "who": "aqua"
+    },
+    "hps": {
+     "aqua": 156,
+     "wick": 109,
+     "oxa": 215,
+     "lume": 109
+    },
+    "lvls": {
+     "aqua": "8:0",
+     "wick": "8:0",
+     "oxa": "8:0",
+     "lume": "8:0"
+    },
+    "xp": 0,
+    "kills": 0,
+    "electrons": 999,
+    "hplus": 40,
+    "enemies": [
+     {
+      "kind": "radical",
+      "x": 6180,
+      "y": 876,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 5900,
+      "y": 427.93,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4700,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4400,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 4900,
+      "y": 427.93,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 3980,
+      "y": 1336,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     }
+    ],
+    "boss": null,
+    "buffs": {
+     "dmg": 1,
+     "def": 1,
+     "redirect": null
+    },
+    "zones": 0,
+    "bolts": 0,
+    "beams": 0,
+    "warns": 0,
+    "drops": 0,
+    "ions": 0,
+    "story": {
+     "state": "play",
+     "beat": 41,
+     "hold": null,
+     "prompt": null,
+     "toast": "STABLE NODE — party restored · saved",
+     "npcs": [
+      [
+       "brine",
+       8520,
+       false,
+       false,
+       false
+      ],
+      [
+       "bram",
+       7760,
+       false,
+       false,
+       false
+      ],
+      [
+       "pip",
+       8080,
+       false,
+       false,
+       false
+      ],
+      [
+       "fen",
+       8240,
+       false,
+       false,
+       false
+      ],
+      [
+       "marl",
+       8400,
+       false,
+       false,
+       false
+      ]
+     ],
+     "ions": [],
+     "nodes": [
+      [
+       8780,
+       -1080,
+       false
+      ],
+      [
+       6300,
+       -1080,
+       true
+      ],
+      [
+       2400,
+       460,
+       false
+      ],
+      [
+       5000,
+       460,
+       false
+      ],
+      [
+       8000,
+       -1080,
+       false
+      ]
+     ],
+     "roster": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume",
+      "kohl",
+      "rust",
+      "vesper",
+      "tallow",
+      "corri",
+      "aurum"
+     ],
+     "party": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume"
+     ],
+     "stock": {
+      "H": 4,
+      "He": 4,
+      "C": 4,
+      "N": 4,
+      "O": 4,
+      "Ne": 4,
+      "Mg": 4,
+      "Si": 4,
+      "S": 4,
+      "Fe": 4,
+      "Na": 4,
+      "Al": 4,
+      "P": 4,
+      "Cl": 4,
+      "Ar": 4,
+      "K": 4,
+      "Ca": 4,
+      "Cu": 4,
+      "Zn": 4,
+      "Ag": 4,
+      "Sn": 4,
+      "Pt": 4,
+      "Au": 4,
+      "Hg": 4,
+      "Pb": 4,
+      "U": 4
+     },
+     "discovered": [
+      "water",
+      "dioxygen",
+      "methane",
+      "ammonia",
+      "carbonDioxide",
+      "salt",
+      "caffeine"
+     ],
+     "pulls": 0,
+     "forced": [],
+     "flags": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true
+     ],
+     "menus": [
+      false,
+      false,
+      false,
+      0,
+      null,
+      null
+     ],
+     "bossbar": [
+      false,
+      "THE OXIDIZER",
+      "UNPAIRED · SEEKING",
+      "Lv 4"
+     ],
+     "memory": false,
+     "read": [],
+     "terminals": 21,
+     "dlg": false,
+     "line": null,
+     "swaps": 0,
+     "moved": 2,
+     "cp": [
+      6289,
+      -1140
+     ]
+    },
+    "editor": {
+     "editing": true,
+     "brush": "spike",
+     "grid": 20,
+     "drag": null,
+     "map": [
+      [
+       "solid",
+       5900,
+       -1300,
+       100,
+       40
+      ],
+      [
+       "oneway",
+       6020,
+       -1300,
+       100,
+       20
+      ],
+      [
+       "rock",
+       6140,
+       -1300,
+       60,
+       60
+      ],
+      [
+       "crumble",
+       6220,
+       -1300,
+       100,
+       20
+      ],
+      [
+       "works",
+       6340,
+       -1300,
+       100,
+       40
+      ],
+      [
+       "spike",
+       6460,
+       -1120,
+       100,
+       40
+      ]
+     ],
+     "erased": [],
+     "solids": 134,
+     "user": [
+      [
+       5900,
+       -1300,
+       100,
+       40,
+       false,
+       false,
+       false,
+       false
+      ],
+      [
+       6020,
+       -1300,
+       100,
+       20,
+       true,
+       false,
+       false,
+       false
+      ],
+      [
+       6140,
+       -1300,
+       60,
+       60,
+       false,
+       true,
+       false,
+       false
+      ],
+      [
+       6220,
+       -1300,
+       100,
+       20,
+       true,
+       true,
+       false,
+       true
+      ],
+      [
+       6340,
+       -1300,
+       100,
+       40,
+       false,
+       false,
+       true,
+       false
+      ]
+     ],
+     "hazards": 15,
+     "deposits": 31,
+     "pos": "x 6560 y -1080 grid 20",
+     "count": "6 pieces",
+     "out": null,
+     "stored": 6,
+     "cam": 5872.56,
+     "camY": -1320
+    }
+   },
+   {
+    "label": "deposit",
+    "t": 51,
+    "sounds": [
+     [
+      50,
+      "blip",
+      520,
+      0.08,
+      "sine",
+      0.04,
+      700
+     ]
+    ],
+    "flashes": [],
+    "player": {
+     "x": 6301.58,
+     "y": -1106,
+     "vx": 0,
+     "vy": 0,
+     "hp": 156,
+     "maxhp": 156,
+     "face": 1,
+     "form": "H",
+     "dead": false,
+     "st": {},
+     "who": "aqua"
+    },
+    "hps": {
+     "aqua": 156,
+     "wick": 109,
+     "oxa": 215,
+     "lume": 109
+    },
+    "lvls": {
+     "aqua": "8:0",
+     "wick": "8:0",
+     "oxa": "8:0",
+     "lume": "8:0"
+    },
+    "xp": 0,
+    "kills": 0,
+    "electrons": 999,
+    "hplus": 40,
+    "enemies": [
+     {
+      "kind": "radical",
+      "x": 6180,
+      "y": 876,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 5900,
+      "y": 427.93,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4700,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4400,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 4900,
+      "y": 427.93,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 3980,
+      "y": 1336,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     }
+    ],
+    "boss": null,
+    "buffs": {
+     "dmg": 1,
+     "def": 1,
+     "redirect": null
+    },
+    "zones": 0,
+    "bolts": 0,
+    "beams": 0,
+    "warns": 0,
+    "drops": 0,
+    "ions": 0,
+    "story": {
+     "state": "play",
+     "beat": 41,
+     "hold": null,
+     "prompt": null,
+     "toast": "STABLE NODE — party restored · saved",
+     "npcs": [
+      [
+       "brine",
+       8520,
+       false,
+       false,
+       false
+      ],
+      [
+       "bram",
+       7760,
+       false,
+       false,
+       false
+      ],
+      [
+       "pip",
+       8080,
+       false,
+       false,
+       false
+      ],
+      [
+       "fen",
+       8240,
+       false,
+       false,
+       false
+      ],
+      [
+       "marl",
+       8400,
+       false,
+       false,
+       false
+      ]
+     ],
+     "ions": [],
+     "nodes": [
+      [
+       8780,
+       -1080,
+       false
+      ],
+      [
+       6300,
+       -1080,
+       true
+      ],
+      [
+       2400,
+       460,
+       false
+      ],
+      [
+       5000,
+       460,
+       false
+      ],
+      [
+       8000,
+       -1080,
+       false
+      ]
+     ],
+     "roster": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume",
+      "kohl",
+      "rust",
+      "vesper",
+      "tallow",
+      "corri",
+      "aurum"
+     ],
+     "party": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume"
+     ],
+     "stock": {
+      "H": 4,
+      "He": 4,
+      "C": 4,
+      "N": 4,
+      "O": 4,
+      "Ne": 4,
+      "Mg": 4,
+      "Si": 4,
+      "S": 4,
+      "Fe": 4,
+      "Na": 4,
+      "Al": 4,
+      "P": 4,
+      "Cl": 4,
+      "Ar": 4,
+      "K": 4,
+      "Ca": 4,
+      "Cu": 4,
+      "Zn": 4,
+      "Ag": 4,
+      "Sn": 4,
+      "Pt": 4,
+      "Au": 4,
+      "Hg": 4,
+      "Pb": 4,
+      "U": 4
+     },
+     "discovered": [
+      "water",
+      "dioxygen",
+      "methane",
+      "ammonia",
+      "carbonDioxide",
+      "salt",
+      "caffeine"
+     ],
+     "pulls": 0,
+     "forced": [],
+     "flags": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true
+     ],
+     "menus": [
+      false,
+      false,
+      false,
+      0,
+      null,
+      null
+     ],
+     "bossbar": [
+      false,
+      "THE OXIDIZER",
+      "UNPAIRED · SEEKING",
+      "Lv 4"
+     ],
+     "memory": false,
+     "read": [],
+     "terminals": 21,
+     "dlg": false,
+     "line": null,
+     "swaps": 0,
+     "moved": 2,
+     "cp": [
+      6289,
+      -1140
+     ]
+    },
+    "editor": {
+     "editing": true,
+     "brush": "deposit",
+     "grid": 20,
+     "drag": null,
+     "map": [
+      [
+       "solid",
+       5900,
+       -1300,
+       100,
+       40
+      ],
+      [
+       "oneway",
+       6020,
+       -1300,
+       100,
+       20
+      ],
+      [
+       "rock",
+       6140,
+       -1300,
+       60,
+       60
+      ],
+      [
+       "crumble",
+       6220,
+       -1300,
+       100,
+       20
+      ],
+      [
+       "works",
+       6340,
+       -1300,
+       100,
+       40
+      ],
+      [
+       "spike",
+       6460,
+       -1120,
+       100,
+       40
+      ],
+      [
+       "deposit",
+       6600,
+       -1160,
+       40,
+       40
+      ]
+     ],
+     "erased": [],
+     "solids": 134,
+     "user": [
+      [
+       5900,
+       -1300,
+       100,
+       40,
+       false,
+       false,
+       false,
+       false
+      ],
+      [
+       6020,
+       -1300,
+       100,
+       20,
+       true,
+       false,
+       false,
+       false
+      ],
+      [
+       6140,
+       -1300,
+       60,
+       60,
+       false,
+       true,
+       false,
+       false
+      ],
+      [
+       6220,
+       -1300,
+       100,
+       20,
+       true,
+       true,
+       false,
+       true
+      ],
+      [
+       6340,
+       -1300,
+       100,
+       40,
+       false,
+       false,
+       true,
+       false
+      ]
+     ],
+     "hazards": 15,
+     "deposits": 32,
+     "pos": "x 6640 y -1120 grid 20",
+     "count": "7 pieces",
+     "out": null,
+     "stored": 7,
+     "cam": 5872.57,
+     "camY": -1320
+    }
+   },
+   {
+    "label": "a click",
+    "t": 55,
+    "sounds": [
+     [
+      54,
+      "blip",
+      520,
+      0.08,
+      "sine",
+      0.04,
+      700
+     ]
+    ],
+    "flashes": [],
+    "player": {
+     "x": 6301.58,
+     "y": -1106,
+     "vx": 0,
+     "vy": 0,
+     "hp": 156,
+     "maxhp": 156,
+     "face": 1,
+     "form": "H",
+     "dead": false,
+     "st": {},
+     "who": "aqua"
+    },
+    "hps": {
+     "aqua": 156,
+     "wick": 109,
+     "oxa": 215,
+     "lume": 109
+    },
+    "lvls": {
+     "aqua": "8:0",
+     "wick": "8:0",
+     "oxa": "8:0",
+     "lume": "8:0"
+    },
+    "xp": 0,
+    "kills": 0,
+    "electrons": 999,
+    "hplus": 40,
+    "enemies": [
+     {
+      "kind": "radical",
+      "x": 6180,
+      "y": 876,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 5900,
+      "y": 427.93,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4700,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4400,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 4900,
+      "y": 427.93,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 3980,
+      "y": 1336,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     }
+    ],
+    "boss": null,
+    "buffs": {
+     "dmg": 1,
+     "def": 1,
+     "redirect": null
+    },
+    "zones": 0,
+    "bolts": 0,
+    "beams": 0,
+    "warns": 0,
+    "drops": 0,
+    "ions": 0,
+    "story": {
+     "state": "play",
+     "beat": 41,
+     "hold": null,
+     "prompt": null,
+     "toast": "STABLE NODE — party restored · saved",
+     "npcs": [
+      [
+       "brine",
+       8520,
+       false,
+       false,
+       false
+      ],
+      [
+       "bram",
+       7760,
+       false,
+       false,
+       false
+      ],
+      [
+       "pip",
+       8080,
+       false,
+       false,
+       false
+      ],
+      [
+       "fen",
+       8240,
+       false,
+       false,
+       false
+      ],
+      [
+       "marl",
+       8400,
+       false,
+       false,
+       false
+      ]
+     ],
+     "ions": [],
+     "nodes": [
+      [
+       8780,
+       -1080,
+       false
+      ],
+      [
+       6300,
+       -1080,
+       true
+      ],
+      [
+       2400,
+       460,
+       false
+      ],
+      [
+       5000,
+       460,
+       false
+      ],
+      [
+       8000,
+       -1080,
+       false
+      ]
+     ],
+     "roster": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume",
+      "kohl",
+      "rust",
+      "vesper",
+      "tallow",
+      "corri",
+      "aurum"
+     ],
+     "party": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume"
+     ],
+     "stock": {
+      "H": 4,
+      "He": 4,
+      "C": 4,
+      "N": 4,
+      "O": 4,
+      "Ne": 4,
+      "Mg": 4,
+      "Si": 4,
+      "S": 4,
+      "Fe": 4,
+      "Na": 4,
+      "Al": 4,
+      "P": 4,
+      "Cl": 4,
+      "Ar": 4,
+      "K": 4,
+      "Ca": 4,
+      "Cu": 4,
+      "Zn": 4,
+      "Ag": 4,
+      "Sn": 4,
+      "Pt": 4,
+      "Au": 4,
+      "Hg": 4,
+      "Pb": 4,
+      "U": 4
+     },
+     "discovered": [
+      "water",
+      "dioxygen",
+      "methane",
+      "ammonia",
+      "carbonDioxide",
+      "salt",
+      "caffeine"
+     ],
+     "pulls": 0,
+     "forced": [],
+     "flags": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true
+     ],
+     "menus": [
+      false,
+      false,
+      false,
+      0,
+      null,
+      null
+     ],
+     "bossbar": [
+      false,
+      "THE OXIDIZER",
+      "UNPAIRED · SEEKING",
+      "Lv 4"
+     ],
+     "memory": false,
+     "read": [],
+     "terminals": 21,
+     "dlg": false,
+     "line": null,
+     "swaps": 0,
+     "moved": 2,
+     "cp": [
+      6289,
+      -1140
+     ]
+    },
+    "editor": {
+     "editing": true,
+     "brush": "oneway",
+     "grid": 20,
+     "drag": null,
+     "map": [
+      [
+       "solid",
+       5900,
+       -1300,
+       100,
+       40
+      ],
+      [
+       "oneway",
+       6020,
+       -1300,
+       100,
+       20
+      ],
+      [
+       "rock",
+       6140,
+       -1300,
+       60,
+       60
+      ],
+      [
+       "crumble",
+       6220,
+       -1300,
+       100,
+       20
+      ],
+      [
+       "works",
+       6340,
+       -1300,
+       100,
+       40
+      ],
+      [
+       "spike",
+       6460,
+       -1120,
+       100,
+       40
+      ],
+      [
+       "deposit",
+       6600,
+       -1160,
+       40,
+       40
+      ],
+      [
+       "oneway",
+       6700,
+       -1200,
+       20,
+       20
+      ]
+     ],
+     "erased": [],
+     "solids": 135,
+     "user": [
+      [
+       5900,
+       -1300,
+       100,
+       40,
+       false,
+       false,
+       false,
+       false
+      ],
+      [
+       6020,
+       -1300,
+       100,
+       20,
+       true,
+       false,
+       false,
+       false
+      ],
+      [
+       6140,
+       -1300,
+       60,
+       60,
+       false,
+       true,
+       false,
+       false
+      ],
+      [
+       6220,
+       -1300,
+       100,
+       20,
+       true,
+       true,
+       false,
+       true
+      ],
+      [
+       6340,
+       -1300,
+       100,
+       40,
+       false,
+       false,
+       true,
+       false
+      ],
+      [
+       6700,
+       -1200,
+       20,
+       20,
+       true,
+       false,
+       false,
+       false
+      ]
+     ],
+     "hazards": 15,
+     "deposits": 32,
+     "pos": "x 6700 y -1200 grid 20",
+     "count": "8 pieces",
+     "out": null,
+     "stored": 8,
+     "cam": 5872.58,
+     "camY": -1320
+    }
+   },
+   {
+    "label": "one taken away",
+    "t": 59,
+    "sounds": [
+     [
+      57,
+      "blip",
+      200,
+      0.1,
+      "square",
+      0.04,
+      90
+     ]
+    ],
+    "flashes": [],
+    "player": {
+     "x": 6301.58,
+     "y": -1106,
+     "vx": 0,
+     "vy": 0,
+     "hp": 156,
+     "maxhp": 156,
+     "face": 1,
+     "form": "H",
+     "dead": false,
+     "st": {},
+     "who": "aqua"
+    },
+    "hps": {
+     "aqua": 156,
+     "wick": 109,
+     "oxa": 215,
+     "lume": 109
+    },
+    "lvls": {
+     "aqua": "8:0",
+     "wick": "8:0",
+     "oxa": "8:0",
+     "lume": "8:0"
+    },
+    "xp": 0,
+    "kills": 0,
+    "electrons": 999,
+    "hplus": 40,
+    "enemies": [
+     {
+      "kind": "radical",
+      "x": 6180,
+      "y": 876,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 5900,
+      "y": 427.93,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4700,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4400,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 4900,
+      "y": 427.93,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 3980,
+      "y": 1336,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     }
+    ],
+    "boss": null,
+    "buffs": {
+     "dmg": 1,
+     "def": 1,
+     "redirect": null
+    },
+    "zones": 0,
+    "bolts": 0,
+    "beams": 0,
+    "warns": 0,
+    "drops": 0,
+    "ions": 0,
+    "story": {
+     "state": "play",
+     "beat": 41,
+     "hold": null,
+     "prompt": null,
+     "toast": "STABLE NODE — party restored · saved",
+     "npcs": [
+      [
+       "brine",
+       8520,
+       false,
+       false,
+       false
+      ],
+      [
+       "bram",
+       7760,
+       false,
+       false,
+       false
+      ],
+      [
+       "pip",
+       8080,
+       false,
+       false,
+       false
+      ],
+      [
+       "fen",
+       8240,
+       false,
+       false,
+       false
+      ],
+      [
+       "marl",
+       8400,
+       false,
+       false,
+       false
+      ]
+     ],
+     "ions": [],
+     "nodes": [
+      [
+       8780,
+       -1080,
+       false
+      ],
+      [
+       6300,
+       -1080,
+       true
+      ],
+      [
+       2400,
+       460,
+       false
+      ],
+      [
+       5000,
+       460,
+       false
+      ],
+      [
+       8000,
+       -1080,
+       false
+      ]
+     ],
+     "roster": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume",
+      "kohl",
+      "rust",
+      "vesper",
+      "tallow",
+      "corri",
+      "aurum"
+     ],
+     "party": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume"
+     ],
+     "stock": {
+      "H": 4,
+      "He": 4,
+      "C": 4,
+      "N": 4,
+      "O": 4,
+      "Ne": 4,
+      "Mg": 4,
+      "Si": 4,
+      "S": 4,
+      "Fe": 4,
+      "Na": 4,
+      "Al": 4,
+      "P": 4,
+      "Cl": 4,
+      "Ar": 4,
+      "K": 4,
+      "Ca": 4,
+      "Cu": 4,
+      "Zn": 4,
+      "Ag": 4,
+      "Sn": 4,
+      "Pt": 4,
+      "Au": 4,
+      "Hg": 4,
+      "Pb": 4,
+      "U": 4
+     },
+     "discovered": [
+      "water",
+      "dioxygen",
+      "methane",
+      "ammonia",
+      "carbonDioxide",
+      "salt",
+      "caffeine"
+     ],
+     "pulls": 0,
+     "forced": [],
+     "flags": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true
+     ],
+     "menus": [
+      false,
+      false,
+      false,
+      0,
+      null,
+      null
+     ],
+     "bossbar": [
+      false,
+      "THE OXIDIZER",
+      "UNPAIRED · SEEKING",
+      "Lv 4"
+     ],
+     "memory": false,
+     "read": [],
+     "terminals": 21,
+     "dlg": false,
+     "line": null,
+     "swaps": 0,
+     "moved": 2,
+     "cp": [
+      6289,
+      -1140
+     ]
+    },
+    "editor": {
+     "editing": true,
+     "brush": "erase",
+     "grid": 20,
+     "drag": null,
+     "map": [
+      [
+       "oneway",
+       6020,
+       -1300,
+       100,
+       20
+      ],
+      [
+       "rock",
+       6140,
+       -1300,
+       60,
+       60
+      ],
+      [
+       "crumble",
+       6220,
+       -1300,
+       100,
+       20
+      ],
+      [
+       "works",
+       6340,
+       -1300,
+       100,
+       40
+      ],
+      [
+       "spike",
+       6460,
+       -1120,
+       100,
+       40
+      ],
+      [
+       "deposit",
+       6600,
+       -1160,
+       40,
+       40
+      ],
+      [
+       "oneway",
+       6700,
+       -1200,
+       20,
+       20
+      ]
+     ],
+     "erased": [],
+     "solids": 134,
+     "user": [
+      [
+       6020,
+       -1300,
+       100,
+       20,
+       true,
+       false,
+       false,
+       false
+      ],
+      [
+       6140,
+       -1300,
+       60,
+       60,
+       false,
+       true,
+       false,
+       false
+      ],
+      [
+       6220,
+       -1300,
+       100,
+       20,
+       true,
+       true,
+       false,
+       true
+      ],
+      [
+       6340,
+       -1300,
+       100,
+       40,
+       false,
+       false,
+       true,
+       false
+      ],
+      [
+       6700,
+       -1200,
+       20,
+       20,
+       true,
+       false,
+       false,
+       false
+      ]
+     ],
+     "hazards": 15,
+     "deposits": 32,
+     "pos": "x 5950 y -1280 grid 20",
+     "count": "7 pieces",
+     "out": null,
+     "stored": 7,
+     "cam": 5872.58,
+     "camY": -1320
+    }
+   },
+   {
+    "label": "playing on it",
+    "t": 149,
+    "sounds": [
+     [
+      59,
+      "blip",
+      320,
+      0.12,
+      "sine",
+      0.05
+     ],
+     [
+      66,
+      "blip",
+      1200,
+      0.14,
+      "sawtooth",
+      0.035,
+      300
+     ],
+     [
+      69,
+      "blip",
+      1200,
+      0.14,
+      "sawtooth",
+      0.035,
+      300
+     ],
+     [
+      70,
+      "blip",
+      1200,
+      0.14,
+      "sawtooth",
+      0.035,
+      300
+     ],
+     [
+      72,
+      "blip",
+      1200,
+      0.14,
+      "sawtooth",
+      0.035,
+      300
+     ],
+     [
+      77,
+      "blip",
+      1200,
+      0.14,
+      "sawtooth",
+      0.035,
+      300
+     ],
+     [
+      80,
+      "blip",
+      1200,
+      0.14,
+      "sawtooth",
+      0.035,
+      300
+     ],
+     [
+      83,
+      "blip",
+      1200,
+      0.14,
+      "sawtooth",
+      0.035,
+      300
+     ],
+     [
+      91,
+      "blip",
+      1200,
+      0.14,
+      "sawtooth",
+      0.035,
+      300
+     ],
+     [
+      114,
+      "blip",
+      1200,
+      0.14,
+      "sawtooth",
+      0.035,
+      300
+     ],
+     [
+      126,
+      "blip",
+      1200,
+      0.14,
+      "sawtooth",
+      0.035,
+      300
+     ],
+     [
+      134,
+      "blip",
+      1200,
+      0.14,
+      "sawtooth",
+      0.035,
+      300
+     ]
+    ],
+    "flashes": [],
+    "player": {
+     "x": 6301.58,
+     "y": -1106,
+     "vx": 0,
+     "vy": 0,
+     "hp": 156,
+     "maxhp": 156,
+     "face": 1,
+     "form": "H",
+     "dead": false,
+     "st": {},
+     "who": "aqua"
+    },
+    "hps": {
+     "aqua": 156,
+     "wick": 109,
+     "oxa": 215,
+     "lume": 109
+    },
+    "lvls": {
+     "aqua": "8:0",
+     "wick": "8:0",
+     "oxa": "8:0",
+     "lume": "8:0"
+    },
+    "xp": 0,
+    "kills": 0,
+    "electrons": 999,
+    "hplus": 40,
+    "enemies": [
+     {
+      "kind": "radical",
+      "x": 6180,
+      "y": 876,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 5900,
+      "y": 425.92,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4700,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4400,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 4900,
+      "y": 425.92,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 3980,
+      "y": 1336,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     }
+    ],
+    "boss": null,
+    "buffs": {
+     "dmg": 1,
+     "def": 1,
+     "redirect": null
+    },
+    "zones": 0,
+    "bolts": 0,
+    "beams": 0,
+    "warns": 0,
+    "drops": 0,
+    "ions": 0,
+    "story": {
+     "state": "play",
+     "beat": 41,
+     "hold": null,
+     "prompt": null,
+     "toast": null,
+     "npcs": [
+      [
+       "brine",
+       8520,
+       false,
+       false,
+       false
+      ],
+      [
+       "bram",
+       7760,
+       false,
+       false,
+       false
+      ],
+      [
+       "pip",
+       8080,
+       false,
+       false,
+       false
+      ],
+      [
+       "fen",
+       8240,
+       false,
+       false,
+       false
+      ],
+      [
+       "marl",
+       8400,
+       false,
+       false,
+       false
+      ]
+     ],
+     "ions": [],
+     "nodes": [
+      [
+       8780,
+       -1080,
+       false
+      ],
+      [
+       6300,
+       -1080,
+       true
+      ],
+      [
+       2400,
+       460,
+       false
+      ],
+      [
+       5000,
+       460,
+       false
+      ],
+      [
+       8000,
+       -1080,
+       false
+      ]
+     ],
+     "roster": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume",
+      "kohl",
+      "rust",
+      "vesper",
+      "tallow",
+      "corri",
+      "aurum"
+     ],
+     "party": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume"
+     ],
+     "stock": {
+      "H": 4,
+      "He": 4,
+      "C": 4,
+      "N": 4,
+      "O": 4,
+      "Ne": 4,
+      "Mg": 4,
+      "Si": 4,
+      "S": 4,
+      "Fe": 4,
+      "Na": 4,
+      "Al": 4,
+      "P": 4,
+      "Cl": 4,
+      "Ar": 4,
+      "K": 4,
+      "Ca": 4,
+      "Cu": 4,
+      "Zn": 4,
+      "Ag": 4,
+      "Sn": 4,
+      "Pt": 4,
+      "Au": 4,
+      "Hg": 4,
+      "Pb": 4,
+      "U": 4
+     },
+     "discovered": [
+      "water",
+      "dioxygen",
+      "methane",
+      "ammonia",
+      "carbonDioxide",
+      "salt",
+      "caffeine"
+     ],
+     "pulls": 0,
+     "forced": [],
+     "flags": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true
+     ],
+     "menus": [
+      false,
+      false,
+      false,
+      0,
+      null,
+      null
+     ],
+     "bossbar": [
+      false,
+      "THE OXIDIZER",
+      "UNPAIRED · SEEKING",
+      "Lv 4"
+     ],
+     "memory": false,
+     "read": [],
+     "terminals": 21,
+     "dlg": false,
+     "line": null,
+     "swaps": 0,
+     "moved": 2,
+     "cp": [
+      6289,
+      -1140
+     ]
+    },
+    "editor": {
+     "editing": false,
+     "brush": "erase",
+     "grid": 20,
+     "drag": null,
+     "map": [
+      [
+       "oneway",
+       6020,
+       -1300,
+       100,
+       20
+      ],
+      [
+       "rock",
+       6140,
+       -1300,
+       60,
+       60
+      ],
+      [
+       "crumble",
+       6220,
+       -1300,
+       100,
+       20
+      ],
+      [
+       "works",
+       6340,
+       -1300,
+       100,
+       40
+      ],
+      [
+       "spike",
+       6460,
+       -1120,
+       100,
+       40
+      ],
+      [
+       "deposit",
+       6600,
+       -1160,
+       40,
+       40
+      ],
+      [
+       "oneway",
+       6700,
+       -1200,
+       20,
+       20
+      ]
+     ],
+     "erased": [],
+     "solids": 134,
+     "user": [
+      [
+       6020,
+       -1300,
+       100,
+       20,
+       true,
+       false,
+       false,
+       false
+      ],
+      [
+       6140,
+       -1300,
+       60,
+       60,
+       false,
+       true,
+       false,
+       false
+      ],
+      [
+       6220,
+       -1300,
+       100,
+       20,
+       true,
+       true,
+       false,
+       true
+      ],
+      [
+       6340,
+       -1300,
+       100,
+       40,
+       false,
+       false,
+       true,
+       false
+      ],
+      [
+       6700,
+       -1200,
+       20,
+       20,
+       true,
+       false,
+       false,
+       false
+      ]
+     ],
+     "hazards": 15,
+     "deposits": 32,
+     "pos": "x 5950 y -1280 grid 20",
+     "count": "7 pieces",
+     "out": null,
+     "stored": 7,
+     "cam": 5872.58,
+     "camY": -1320
+    }
+   }
+  ],
+  "erase-and-put-back": [
+   {
+    "label": "a spike rubbed out",
+    "t": 4,
+    "sounds": [
+     [
+      0,
+      "blip",
+      620,
+      0.12,
+      "sine",
+      0.05
+     ],
+     [
+      3,
+      "blip",
+      180,
+      0.12,
+      "square",
+      0.05,
+      80
+     ]
+    ],
+    "flashes": [],
+    "player": {
+     "x": 6301.58,
+     "y": -1106,
+     "vx": 0,
+     "vy": 0,
+     "hp": 156,
+     "maxhp": 156,
+     "face": 1,
+     "form": "H",
+     "dead": false,
+     "st": {},
+     "who": "aqua"
+    },
+    "hps": {
+     "aqua": 156,
+     "wick": 109,
+     "oxa": 215,
+     "lume": 109
+    },
+    "lvls": {
+     "aqua": "8:0",
+     "wick": "8:0",
+     "oxa": "8:0",
+     "lume": "8:0"
+    },
+    "xp": 0,
+    "kills": 0,
+    "electrons": 999,
+    "hplus": 40,
+    "enemies": [
+     {
+      "kind": "radical",
+      "x": 6180,
+      "y": 876,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 5900,
+      "y": 427.93,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4700,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4400,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 4900,
+      "y": 427.93,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 3980,
+      "y": 1336,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     }
+    ],
+    "boss": null,
+    "buffs": {
+     "dmg": 1,
+     "def": 1,
+     "redirect": null
+    },
+    "zones": 0,
+    "bolts": 0,
+    "beams": 0,
+    "warns": 0,
+    "drops": 0,
+    "ions": 0,
+    "story": {
+     "state": "play",
+     "beat": 41,
+     "hold": null,
+     "prompt": null,
+     "toast": "STABLE NODE — party restored · saved",
+     "npcs": [
+      [
+       "brine",
+       8520,
+       false,
+       false,
+       false
+      ],
+      [
+       "bram",
+       7760,
+       false,
+       false,
+       false
+      ],
+      [
+       "pip",
+       8080,
+       false,
+       false,
+       false
+      ],
+      [
+       "fen",
+       8240,
+       false,
+       false,
+       false
+      ],
+      [
+       "marl",
+       8400,
+       false,
+       false,
+       false
+      ]
+     ],
+     "ions": [],
+     "nodes": [
+      [
+       8780,
+       -1080,
+       false
+      ],
+      [
+       6300,
+       -1080,
+       true
+      ],
+      [
+       2400,
+       460,
+       false
+      ],
+      [
+       5000,
+       460,
+       false
+      ],
+      [
+       8000,
+       -1080,
+       false
+      ]
+     ],
+     "roster": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume",
+      "kohl",
+      "rust",
+      "vesper",
+      "tallow",
+      "corri",
+      "aurum"
+     ],
+     "party": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume"
+     ],
+     "stock": {
+      "H": 4,
+      "He": 4,
+      "C": 4,
+      "N": 4,
+      "O": 4,
+      "Ne": 4,
+      "Mg": 4,
+      "Si": 4,
+      "S": 4,
+      "Fe": 4,
+      "Na": 4,
+      "Al": 4,
+      "P": 4,
+      "Cl": 4,
+      "Ar": 4,
+      "K": 4,
+      "Ca": 4,
+      "Cu": 4,
+      "Zn": 4,
+      "Ag": 4,
+      "Sn": 4,
+      "Pt": 4,
+      "Au": 4,
+      "Hg": 4,
+      "Pb": 4,
+      "U": 4
+     },
+     "discovered": [
+      "water",
+      "dioxygen",
+      "methane",
+      "ammonia",
+      "carbonDioxide",
+      "salt",
+      "caffeine"
+     ],
+     "pulls": 0,
+     "forced": [],
+     "flags": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true
+     ],
+     "menus": [
+      false,
+      false,
+      false,
+      0,
+      null,
+      null
+     ],
+     "bossbar": [
+      false,
+      "THE OXIDIZER",
+      "UNPAIRED · SEEKING",
+      "Lv 4"
+     ],
+     "memory": false,
+     "read": [],
+     "terminals": 21,
+     "dlg": false,
+     "line": null,
+     "swaps": 0,
+     "moved": 2,
+     "cp": [
+      6289,
+      -1140
+     ]
+    },
+    "editor": {
+     "editing": true,
+     "brush": "solid",
+     "grid": 20,
+     "drag": null,
+     "map": [
+      [
+       "erase",
+       5040,
+       1104,
+       120,
+       16
+      ]
+     ],
+     "erased": [
+      "5040,1104,120,16"
+     ],
+     "solids": 129,
+     "user": [],
+     "hazards": 13,
+     "deposits": 31,
+     "pos": "x 5100 y 1110 grid 20",
+     "count": "0 pieces · 1 erased",
+     "out": null,
+     "stored": 1,
+     "cam": 5871.21,
+     "camY": -1320
+    }
+   },
+   {
+    "label": "the floor rubbed out",
+    "t": 6,
+    "sounds": [
+     [
+      5,
+      "blip",
+      180,
+      0.12,
+      "square",
+      0.05,
+      80
+     ]
+    ],
+    "flashes": [],
+    "player": {
+     "x": 6301.58,
+     "y": -1106,
+     "vx": 0,
+     "vy": 0,
+     "hp": 156,
+     "maxhp": 156,
+     "face": 1,
+     "form": "H",
+     "dead": false,
+     "st": {},
+     "who": "aqua"
+    },
+    "hps": {
+     "aqua": 156,
+     "wick": 109,
+     "oxa": 215,
+     "lume": 109
+    },
+    "lvls": {
+     "aqua": "8:0",
+     "wick": "8:0",
+     "oxa": "8:0",
+     "lume": "8:0"
+    },
+    "xp": 0,
+    "kills": 0,
+    "electrons": 999,
+    "hplus": 40,
+    "enemies": [
+     {
+      "kind": "radical",
+      "x": 6180,
+      "y": 876,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 5900,
+      "y": 427.93,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4700,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4400,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 4900,
+      "y": 427.93,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 3980,
+      "y": 1336,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     }
+    ],
+    "boss": null,
+    "buffs": {
+     "dmg": 1,
+     "def": 1,
+     "redirect": null
+    },
+    "zones": 0,
+    "bolts": 0,
+    "beams": 0,
+    "warns": 0,
+    "drops": 0,
+    "ions": 0,
+    "story": {
+     "state": "play",
+     "beat": 41,
+     "hold": null,
+     "prompt": null,
+     "toast": "STABLE NODE — party restored · saved",
+     "npcs": [
+      [
+       "brine",
+       8520,
+       false,
+       false,
+       false
+      ],
+      [
+       "bram",
+       7760,
+       false,
+       false,
+       false
+      ],
+      [
+       "pip",
+       8080,
+       false,
+       false,
+       false
+      ],
+      [
+       "fen",
+       8240,
+       false,
+       false,
+       false
+      ],
+      [
+       "marl",
+       8400,
+       false,
+       false,
+       false
+      ]
+     ],
+     "ions": [],
+     "nodes": [
+      [
+       8780,
+       -1080,
+       false
+      ],
+      [
+       6300,
+       -1080,
+       true
+      ],
+      [
+       2400,
+       460,
+       false
+      ],
+      [
+       5000,
+       460,
+       false
+      ],
+      [
+       8000,
+       -1080,
+       false
+      ]
+     ],
+     "roster": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume",
+      "kohl",
+      "rust",
+      "vesper",
+      "tallow",
+      "corri",
+      "aurum"
+     ],
+     "party": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume"
+     ],
+     "stock": {
+      "H": 4,
+      "He": 4,
+      "C": 4,
+      "N": 4,
+      "O": 4,
+      "Ne": 4,
+      "Mg": 4,
+      "Si": 4,
+      "S": 4,
+      "Fe": 4,
+      "Na": 4,
+      "Al": 4,
+      "P": 4,
+      "Cl": 4,
+      "Ar": 4,
+      "K": 4,
+      "Ca": 4,
+      "Cu": 4,
+      "Zn": 4,
+      "Ag": 4,
+      "Sn": 4,
+      "Pt": 4,
+      "Au": 4,
+      "Hg": 4,
+      "Pb": 4,
+      "U": 4
+     },
+     "discovered": [
+      "water",
+      "dioxygen",
+      "methane",
+      "ammonia",
+      "carbonDioxide",
+      "salt",
+      "caffeine"
+     ],
+     "pulls": 0,
+     "forced": [],
+     "flags": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true
+     ],
+     "menus": [
+      false,
+      false,
+      false,
+      0,
+      null,
+      null
+     ],
+     "bossbar": [
+      false,
+      "THE OXIDIZER",
+      "UNPAIRED · SEEKING",
+      "Lv 4"
+     ],
+     "memory": false,
+     "read": [],
+     "terminals": 21,
+     "dlg": false,
+     "line": null,
+     "swaps": 0,
+     "moved": 2,
+     "cp": [
+      6289,
+      -1140
+     ]
+    },
+    "editor": {
+     "editing": true,
+     "brush": "solid",
+     "grid": 20,
+     "drag": null,
+     "map": [
+      [
+       "erase",
+       5040,
+       1104,
+       120,
+       16
+      ],
+      [
+       "erase",
+       6140,
+       -1080,
+       3640,
+       80
+      ]
+     ],
+     "erased": [
+      "5040,1104,120,16",
+      "6140,-1080,3640,80"
+     ],
+     "solids": 128,
+     "user": [],
+     "hazards": 13,
+     "deposits": 31,
+     "pos": "x 6300 y -1050 grid 20",
+     "count": "0 pieces · 2 erased",
+     "out": null,
+     "stored": 2,
+     "cam": 5871.47,
+     "camY": -1320
+    }
+   },
+   {
+    "label": "standing on nothing",
+    "t": 66,
+    "sounds": [
+     [
+      6,
+      "blip",
+      320,
+      0.12,
+      "sine",
+      0.05
+     ],
+     [
+      13,
+      "blip",
+      1200,
+      0.14,
+      "sawtooth",
+      0.035,
+      300
+     ],
+     [
+      16,
+      "blip",
+      1200,
+      0.14,
+      "sawtooth",
+      0.035,
+      300
+     ],
+     [
+      17,
+      "blip",
+      1200,
+      0.14,
+      "sawtooth",
+      0.035,
+      300
+     ],
+     [
+      19,
+      "blip",
+      1200,
+      0.14,
+      "sawtooth",
+      0.035,
+      300
+     ],
+     [
+      24,
+      "blip",
+      300,
+      0.5,
+      "sine",
+      0.05,
+      520
+     ],
+     [
+      24,
+      "blip",
+      1200,
+      0.14,
+      "sawtooth",
+      0.035,
+      300
+     ],
+     [
+      26,
+      "blip",
+      300,
+      0.5,
+      "sine",
+      0.05,
+      520
+     ],
+     [
+      27,
+      "blip",
+      1200,
+      0.14,
+      "sawtooth",
+      0.035,
+      300
+     ],
+     [
+      30,
+      "blip",
+      1200,
+      0.14,
+      "sawtooth",
+      0.035,
+      300
+     ],
+     [
+      38,
+      "blip",
+      1200,
+      0.14,
+      "sawtooth",
+      0.035,
+      300
+     ],
+     [
+      61,
+      "blip",
+      1200,
+      0.14,
+      "sawtooth",
+      0.035,
+      300
+     ]
+    ],
+    "flashes": [],
+    "player": {
+     "x": 6301.58,
+     "y": -896,
+     "vx": 0,
+     "vy": 0,
+     "hp": 156,
+     "maxhp": 156,
+     "face": 1,
+     "form": "H",
+     "dead": false,
+     "st": {},
+     "who": "aqua"
+    },
+    "hps": {
+     "aqua": 156,
+     "wick": 109,
+     "oxa": 215,
+     "lume": 109
+    },
+    "lvls": {
+     "aqua": "8:0",
+     "wick": "8:0",
+     "oxa": "8:0",
+     "lume": "8:0"
+    },
+    "xp": 0,
+    "kills": 0,
+    "electrons": 999,
+    "hplus": 40,
+    "enemies": [
+     {
+      "kind": "radical",
+      "x": 6180,
+      "y": 876,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 5900,
+      "y": 416.75,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4700,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4400,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 4900,
+      "y": 416.75,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 3980,
+      "y": 1336,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     }
+    ],
+    "boss": null,
+    "buffs": {
+     "dmg": 1,
+     "def": 1,
+     "redirect": null
+    },
+    "zones": 0,
+    "bolts": 0,
+    "beams": 0,
+    "warns": 0,
+    "drops": 0,
+    "ions": 0,
+    "story": {
+     "state": "play",
+     "beat": 41,
+     "hold": null,
+     "prompt": null,
+     "toast": "STABLE NODE — party restored · saved",
+     "npcs": [
+      [
+       "brine",
+       8520,
+       false,
+       false,
+       false
+      ],
+      [
+       "bram",
+       7760,
+       false,
+       false,
+       false
+      ],
+      [
+       "pip",
+       8080,
+       false,
+       false,
+       false
+      ],
+      [
+       "fen",
+       8240,
+       false,
+       false,
+       false
+      ],
+      [
+       "marl",
+       8400,
+       false,
+       false,
+       false
+      ]
+     ],
+     "ions": [],
+     "nodes": [
+      [
+       8780,
+       -1080,
+       false
+      ],
+      [
+       6300,
+       -1080,
+       true
+      ],
+      [
+       2400,
+       460,
+       false
+      ],
+      [
+       5000,
+       460,
+       false
+      ],
+      [
+       8000,
+       -1080,
+       false
+      ]
+     ],
+     "roster": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume",
+      "kohl",
+      "rust",
+      "vesper",
+      "tallow",
+      "corri",
+      "aurum"
+     ],
+     "party": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume"
+     ],
+     "stock": {
+      "H": 4,
+      "He": 4,
+      "C": 4,
+      "N": 4,
+      "O": 4,
+      "Ne": 4,
+      "Mg": 4,
+      "Si": 4,
+      "S": 4,
+      "Fe": 4,
+      "Na": 4,
+      "Al": 4,
+      "P": 4,
+      "Cl": 4,
+      "Ar": 4,
+      "K": 4,
+      "Ca": 4,
+      "Cu": 4,
+      "Zn": 4,
+      "Ag": 4,
+      "Sn": 4,
+      "Pt": 4,
+      "Au": 4,
+      "Hg": 4,
+      "Pb": 4,
+      "U": 4
+     },
+     "discovered": [
+      "water",
+      "dioxygen",
+      "methane",
+      "ammonia",
+      "carbonDioxide",
+      "salt",
+      "caffeine"
+     ],
+     "pulls": 0,
+     "forced": [],
+     "flags": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true
+     ],
+     "menus": [
+      false,
+      false,
+      false,
+      0,
+      null,
+      null
+     ],
+     "bossbar": [
+      false,
+      "THE OXIDIZER",
+      "UNPAIRED · SEEKING",
+      "Lv 4"
+     ],
+     "memory": false,
+     "read": [],
+     "terminals": 21,
+     "dlg": false,
+     "line": null,
+     "swaps": 0,
+     "moved": 2,
+     "cp": [
+      6289,
+      -1140
+     ]
+    },
+    "editor": {
+     "editing": false,
+     "brush": "solid",
+     "grid": 20,
+     "drag": null,
+     "map": [
+      [
+       "erase",
+       5040,
+       1104,
+       120,
+       16
+      ],
+      [
+       "erase",
+       6140,
+       -1080,
+       3640,
+       80
+      ]
+     ],
+     "erased": [
+      "5040,1104,120,16",
+      "6140,-1080,3640,80"
+     ],
+     "solids": 128,
+     "user": [],
+     "hazards": 13,
+     "deposits": 31,
+     "pos": "x 6300 y -1050 grid 20",
+     "count": "0 pieces · 2 erased",
+     "out": null,
+     "stored": 2,
+     "cam": 5872.58,
+     "camY": -1320
+    }
+   },
+   {
+    "label": "the floor put back",
+    "t": 70,
+    "sounds": [
+     [
+      66,
+      "blip",
+      620,
+      0.12,
+      "sine",
+      0.05
+     ],
+     [
+      69,
+      "blip",
+      560,
+      0.1,
+      "sine",
+      0.04,
+      760
+     ]
+    ],
+    "flashes": [],
+    "player": {
+     "x": 6301.58,
+     "y": -896,
+     "vx": 0,
+     "vy": 0,
+     "hp": 156,
+     "maxhp": 156,
+     "face": 1,
+     "form": "H",
+     "dead": false,
+     "st": {},
+     "who": "aqua"
+    },
+    "hps": {
+     "aqua": 156,
+     "wick": 109,
+     "oxa": 215,
+     "lume": 109
+    },
+    "lvls": {
+     "aqua": "8:0",
+     "wick": "8:0",
+     "oxa": "8:0",
+     "lume": "8:0"
+    },
+    "xp": 0,
+    "kills": 0,
+    "electrons": 999,
+    "hplus": 40,
+    "enemies": [
+     {
+      "kind": "radical",
+      "x": 6180,
+      "y": 876,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 5900,
+      "y": 416.75,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4700,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4400,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 4900,
+      "y": 416.75,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 3980,
+      "y": 1336,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     }
+    ],
+    "boss": null,
+    "buffs": {
+     "dmg": 1,
+     "def": 1,
+     "redirect": null
+    },
+    "zones": 0,
+    "bolts": 0,
+    "beams": 0,
+    "warns": 0,
+    "drops": 0,
+    "ions": 0,
+    "story": {
+     "state": "play",
+     "beat": 41,
+     "hold": null,
+     "prompt": null,
+     "toast": "the piece is back",
+     "npcs": [
+      [
+       "brine",
+       8520,
+       false,
+       false,
+       false
+      ],
+      [
+       "bram",
+       7760,
+       false,
+       false,
+       false
+      ],
+      [
+       "pip",
+       8080,
+       false,
+       false,
+       false
+      ],
+      [
+       "fen",
+       8240,
+       false,
+       false,
+       false
+      ],
+      [
+       "marl",
+       8400,
+       false,
+       false,
+       false
+      ]
+     ],
+     "ions": [],
+     "nodes": [
+      [
+       8780,
+       -1080,
+       false
+      ],
+      [
+       6300,
+       -1080,
+       true
+      ],
+      [
+       2400,
+       460,
+       false
+      ],
+      [
+       5000,
+       460,
+       false
+      ],
+      [
+       8000,
+       -1080,
+       false
+      ]
+     ],
+     "roster": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume",
+      "kohl",
+      "rust",
+      "vesper",
+      "tallow",
+      "corri",
+      "aurum"
+     ],
+     "party": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume"
+     ],
+     "stock": {
+      "H": 4,
+      "He": 4,
+      "C": 4,
+      "N": 4,
+      "O": 4,
+      "Ne": 4,
+      "Mg": 4,
+      "Si": 4,
+      "S": 4,
+      "Fe": 4,
+      "Na": 4,
+      "Al": 4,
+      "P": 4,
+      "Cl": 4,
+      "Ar": 4,
+      "K": 4,
+      "Ca": 4,
+      "Cu": 4,
+      "Zn": 4,
+      "Ag": 4,
+      "Sn": 4,
+      "Pt": 4,
+      "Au": 4,
+      "Hg": 4,
+      "Pb": 4,
+      "U": 4
+     },
+     "discovered": [
+      "water",
+      "dioxygen",
+      "methane",
+      "ammonia",
+      "carbonDioxide",
+      "salt",
+      "caffeine"
+     ],
+     "pulls": 0,
+     "forced": [],
+     "flags": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true
+     ],
+     "menus": [
+      false,
+      false,
+      false,
+      0,
+      null,
+      null
+     ],
+     "bossbar": [
+      false,
+      "THE OXIDIZER",
+      "UNPAIRED · SEEKING",
+      "Lv 4"
+     ],
+     "memory": false,
+     "read": [],
+     "terminals": 21,
+     "dlg": false,
+     "line": null,
+     "swaps": 0,
+     "moved": 2,
+     "cp": [
+      6289,
+      -1140
+     ]
+    },
+    "editor": {
+     "editing": true,
+     "brush": "erase",
+     "grid": 20,
+     "drag": null,
+     "map": [
+      [
+       "erase",
+       5040,
+       1104,
+       120,
+       16
+      ]
+     ],
+     "erased": [
+      "5040,1104,120,16"
+     ],
+     "solids": 129,
+     "user": [],
+     "hazards": 13,
+     "deposits": 31,
+     "pos": "x 6300 y -1050 grid 20",
+     "count": "0 pieces · 1 erased",
+     "out": null,
+     "stored": 1,
+     "cam": 5872.58,
+     "camY": -1320
+    }
+   },
+   {
+    "label": "the spike put back",
+    "t": 72,
+    "sounds": [
+     [
+      71,
+      "blip",
+      560,
+      0.1,
+      "sine",
+      0.04,
+      760
+     ]
+    ],
+    "flashes": [],
+    "player": {
+     "x": 6301.58,
+     "y": -896,
+     "vx": 0,
+     "vy": 0,
+     "hp": 156,
+     "maxhp": 156,
+     "face": 1,
+     "form": "H",
+     "dead": false,
+     "st": {},
+     "who": "aqua"
+    },
+    "hps": {
+     "aqua": 156,
+     "wick": 109,
+     "oxa": 215,
+     "lume": 109
+    },
+    "lvls": {
+     "aqua": "8:0",
+     "wick": "8:0",
+     "oxa": "8:0",
+     "lume": "8:0"
+    },
+    "xp": 0,
+    "kills": 0,
+    "electrons": 999,
+    "hplus": 40,
+    "enemies": [
+     {
+      "kind": "radical",
+      "x": 6180,
+      "y": 876,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 5900,
+      "y": 416.75,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4700,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4400,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 4900,
+      "y": 416.75,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 3980,
+      "y": 1336,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     }
+    ],
+    "boss": null,
+    "buffs": {
+     "dmg": 1,
+     "def": 1,
+     "redirect": null
+    },
+    "zones": 0,
+    "bolts": 0,
+    "beams": 0,
+    "warns": 0,
+    "drops": 0,
+    "ions": 0,
+    "story": {
+     "state": "play",
+     "beat": 41,
+     "hold": null,
+     "prompt": null,
+     "toast": "the piece is back",
+     "npcs": [
+      [
+       "brine",
+       8520,
+       false,
+       false,
+       false
+      ],
+      [
+       "bram",
+       7760,
+       false,
+       false,
+       false
+      ],
+      [
+       "pip",
+       8080,
+       false,
+       false,
+       false
+      ],
+      [
+       "fen",
+       8240,
+       false,
+       false,
+       false
+      ],
+      [
+       "marl",
+       8400,
+       false,
+       false,
+       false
+      ]
+     ],
+     "ions": [],
+     "nodes": [
+      [
+       8780,
+       -1080,
+       false
+      ],
+      [
+       6300,
+       -1080,
+       true
+      ],
+      [
+       2400,
+       460,
+       false
+      ],
+      [
+       5000,
+       460,
+       false
+      ],
+      [
+       8000,
+       -1080,
+       false
+      ]
+     ],
+     "roster": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume",
+      "kohl",
+      "rust",
+      "vesper",
+      "tallow",
+      "corri",
+      "aurum"
+     ],
+     "party": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume"
+     ],
+     "stock": {
+      "H": 4,
+      "He": 4,
+      "C": 4,
+      "N": 4,
+      "O": 4,
+      "Ne": 4,
+      "Mg": 4,
+      "Si": 4,
+      "S": 4,
+      "Fe": 4,
+      "Na": 4,
+      "Al": 4,
+      "P": 4,
+      "Cl": 4,
+      "Ar": 4,
+      "K": 4,
+      "Ca": 4,
+      "Cu": 4,
+      "Zn": 4,
+      "Ag": 4,
+      "Sn": 4,
+      "Pt": 4,
+      "Au": 4,
+      "Hg": 4,
+      "Pb": 4,
+      "U": 4
+     },
+     "discovered": [
+      "water",
+      "dioxygen",
+      "methane",
+      "ammonia",
+      "carbonDioxide",
+      "salt",
+      "caffeine"
+     ],
+     "pulls": 0,
+     "forced": [],
+     "flags": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true
+     ],
+     "menus": [
+      false,
+      false,
+      false,
+      0,
+      null,
+      null
+     ],
+     "bossbar": [
+      false,
+      "THE OXIDIZER",
+      "UNPAIRED · SEEKING",
+      "Lv 4"
+     ],
+     "memory": false,
+     "read": [],
+     "terminals": 21,
+     "dlg": false,
+     "line": null,
+     "swaps": 0,
+     "moved": 2,
+     "cp": [
+      6289,
+      -1140
+     ]
+    },
+    "editor": {
+     "editing": true,
+     "brush": "erase",
+     "grid": 20,
+     "drag": null,
+     "map": [],
+     "erased": [],
+     "solids": 129,
+     "user": [],
+     "hazards": 14,
+     "deposits": 31,
+     "pos": "x 5100 y 1110 grid 20",
+     "count": "0 pieces",
+     "out": null,
+     "stored": 0,
+     "cam": 5872.58,
+     "camY": -1320
+    }
+   },
+   {
+    "label": "cleared",
+    "t": 82,
+    "sounds": [
+     [
+      73,
+      "blip",
+      180,
+      0.12,
+      "square",
+      0.05,
+      80
+     ],
+     [
+      80,
+      "blip",
+      520,
+      0.08,
+      "sine",
+      0.04,
+      700
+     ]
+    ],
+    "flashes": [],
+    "player": {
+     "x": 6301.58,
+     "y": -896,
+     "vx": 0,
+     "vy": 0,
+     "hp": 156,
+     "maxhp": 156,
+     "face": 1,
+     "form": "H",
+     "dead": false,
+     "st": {},
+     "who": "aqua"
+    },
+    "hps": {
+     "aqua": 156,
+     "wick": 109,
+     "oxa": 215,
+     "lume": 109
+    },
+    "lvls": {
+     "aqua": "8:0",
+     "wick": "8:0",
+     "oxa": "8:0",
+     "lume": "8:0"
+    },
+    "xp": 0,
+    "kills": 0,
+    "electrons": 999,
+    "hplus": 40,
+    "enemies": [
+     {
+      "kind": "radical",
+      "x": 6180,
+      "y": 876,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 5900,
+      "y": 416.75,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4700,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4400,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 4900,
+      "y": 416.75,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 3980,
+      "y": 1336,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     }
+    ],
+    "boss": null,
+    "buffs": {
+     "dmg": 1,
+     "def": 1,
+     "redirect": null
+    },
+    "zones": 0,
+    "bolts": 0,
+    "beams": 0,
+    "warns": 0,
+    "drops": 0,
+    "ions": 0,
+    "story": {
+     "state": "play",
+     "beat": 41,
+     "hold": null,
+     "prompt": null,
+     "toast": "your edits are gone — the built-in map is untouched",
+     "npcs": [
+      [
+       "brine",
+       8520,
+       false,
+       false,
+       false
+      ],
+      [
+       "bram",
+       7760,
+       false,
+       false,
+       false
+      ],
+      [
+       "pip",
+       8080,
+       false,
+       false,
+       false
+      ],
+      [
+       "fen",
+       8240,
+       false,
+       false,
+       false
+      ],
+      [
+       "marl",
+       8400,
+       false,
+       false,
+       false
+      ]
+     ],
+     "ions": [],
+     "nodes": [
+      [
+       8780,
+       -1080,
+       false
+      ],
+      [
+       6300,
+       -1080,
+       true
+      ],
+      [
+       2400,
+       460,
+       false
+      ],
+      [
+       5000,
+       460,
+       false
+      ],
+      [
+       8000,
+       -1080,
+       false
+      ]
+     ],
+     "roster": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume",
+      "kohl",
+      "rust",
+      "vesper",
+      "tallow",
+      "corri",
+      "aurum"
+     ],
+     "party": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume"
+     ],
+     "stock": {
+      "H": 4,
+      "He": 4,
+      "C": 4,
+      "N": 4,
+      "O": 4,
+      "Ne": 4,
+      "Mg": 4,
+      "Si": 4,
+      "S": 4,
+      "Fe": 4,
+      "Na": 4,
+      "Al": 4,
+      "P": 4,
+      "Cl": 4,
+      "Ar": 4,
+      "K": 4,
+      "Ca": 4,
+      "Cu": 4,
+      "Zn": 4,
+      "Ag": 4,
+      "Sn": 4,
+      "Pt": 4,
+      "Au": 4,
+      "Hg": 4,
+      "Pb": 4,
+      "U": 4
+     },
+     "discovered": [
+      "water",
+      "dioxygen",
+      "methane",
+      "ammonia",
+      "carbonDioxide",
+      "salt",
+      "caffeine"
+     ],
+     "pulls": 0,
+     "forced": [],
+     "flags": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true
+     ],
+     "menus": [
+      false,
+      false,
+      false,
+      0,
+      null,
+      null
+     ],
+     "bossbar": [
+      false,
+      "THE OXIDIZER",
+      "UNPAIRED · SEEKING",
+      "Lv 4"
+     ],
+     "memory": false,
+     "read": [],
+     "terminals": 21,
+     "dlg": false,
+     "line": null,
+     "swaps": 0,
+     "moved": 2,
+     "cp": [
+      6289,
+      -1140
+     ]
+    },
+    "editor": {
+     "editing": true,
+     "brush": "solid",
+     "grid": 20,
+     "drag": null,
+     "map": [],
+     "erased": [],
+     "solids": 129,
+     "user": [],
+     "hazards": 14,
+     "deposits": 31,
+     "pos": "x 6100 y -1160 grid 20",
+     "count": "0 pieces",
+     "out": null,
+     "stored": 0,
+     "cam": 5872.58,
+     "camY": -1320
+    }
+   },
+   {
+    "label": "as it was",
+    "t": 112,
+    "sounds": [
+     [
+      82,
+      "blip",
+      320,
+      0.12,
+      "sine",
+      0.05
+     ],
+     [
+      89,
+      "blip",
+      1200,
+      0.14,
+      "sawtooth",
+      0.035,
+      300
+     ],
+     [
+      97,
+      "blip",
+      1200,
+      0.14,
+      "sawtooth",
+      0.035,
+      300
+     ]
+    ],
+    "flashes": [],
+    "player": {
+     "x": 6301.58,
+     "y": -896,
+     "vx": 0,
+     "vy": 0,
+     "hp": 156,
+     "maxhp": 156,
+     "face": 1,
+     "form": "H",
+     "dead": false,
+     "st": {},
+     "who": "aqua"
+    },
+    "hps": {
+     "aqua": 156,
+     "wick": 109,
+     "oxa": 215,
+     "lume": 109
+    },
+    "lvls": {
+     "aqua": "8:0",
+     "wick": "8:0",
+     "oxa": "8:0",
+     "lume": "8:0"
+    },
+    "xp": 0,
+    "kills": 0,
+    "electrons": 999,
+    "hplus": 40,
+    "enemies": [
+     {
+      "kind": "radical",
+      "x": 6180,
+      "y": 876,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 5900,
+      "y": 425.92,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4700,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4400,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 4900,
+      "y": 425.92,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 3980,
+      "y": 1336,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     }
+    ],
+    "boss": null,
+    "buffs": {
+     "dmg": 1,
+     "def": 1,
+     "redirect": null
+    },
+    "zones": 0,
+    "bolts": 0,
+    "beams": 0,
+    "warns": 0,
+    "drops": 0,
+    "ions": 0,
+    "story": {
+     "state": "play",
+     "beat": 41,
+     "hold": null,
+     "prompt": null,
+     "toast": "your edits are gone — the built-in map is untouched",
+     "npcs": [
+      [
+       "brine",
+       8520,
+       false,
+       false,
+       false
+      ],
+      [
+       "bram",
+       7760,
+       false,
+       false,
+       false
+      ],
+      [
+       "pip",
+       8080,
+       false,
+       false,
+       false
+      ],
+      [
+       "fen",
+       8240,
+       false,
+       false,
+       false
+      ],
+      [
+       "marl",
+       8400,
+       false,
+       false,
+       false
+      ]
+     ],
+     "ions": [],
+     "nodes": [
+      [
+       8780,
+       -1080,
+       false
+      ],
+      [
+       6300,
+       -1080,
+       true
+      ],
+      [
+       2400,
+       460,
+       false
+      ],
+      [
+       5000,
+       460,
+       false
+      ],
+      [
+       8000,
+       -1080,
+       false
+      ]
+     ],
+     "roster": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume",
+      "kohl",
+      "rust",
+      "vesper",
+      "tallow",
+      "corri",
+      "aurum"
+     ],
+     "party": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume"
+     ],
+     "stock": {
+      "H": 4,
+      "He": 4,
+      "C": 4,
+      "N": 4,
+      "O": 4,
+      "Ne": 4,
+      "Mg": 4,
+      "Si": 4,
+      "S": 4,
+      "Fe": 4,
+      "Na": 4,
+      "Al": 4,
+      "P": 4,
+      "Cl": 4,
+      "Ar": 4,
+      "K": 4,
+      "Ca": 4,
+      "Cu": 4,
+      "Zn": 4,
+      "Ag": 4,
+      "Sn": 4,
+      "Pt": 4,
+      "Au": 4,
+      "Hg": 4,
+      "Pb": 4,
+      "U": 4
+     },
+     "discovered": [
+      "water",
+      "dioxygen",
+      "methane",
+      "ammonia",
+      "carbonDioxide",
+      "salt",
+      "caffeine"
+     ],
+     "pulls": 0,
+     "forced": [],
+     "flags": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true
+     ],
+     "menus": [
+      false,
+      false,
+      false,
+      0,
+      null,
+      null
+     ],
+     "bossbar": [
+      false,
+      "THE OXIDIZER",
+      "UNPAIRED · SEEKING",
+      "Lv 4"
+     ],
+     "memory": false,
+     "read": [],
+     "terminals": 21,
+     "dlg": false,
+     "line": null,
+     "swaps": 0,
+     "moved": 2,
+     "cp": [
+      6289,
+      -1140
+     ]
+    },
+    "editor": {
+     "editing": false,
+     "brush": "solid",
+     "grid": 20,
+     "drag": null,
+     "map": [],
+     "erased": [],
+     "solids": 129,
+     "user": [],
+     "hazards": 14,
+     "deposits": 31,
+     "pos": "x 6100 y -1160 grid 20",
+     "count": "0 pieces",
+     "out": null,
+     "stored": 0,
+     "cam": 5872.58,
+     "camY": -1320
+    }
+   }
+  ],
+  "pan-and-grid": [
+   {
+    "label": "panned east",
+    "t": 122,
+    "sounds": [
+     [
+      0,
+      "blip",
+      620,
+      0.12,
+      "sine",
+      0.05
+     ]
+    ],
+    "flashes": [],
+    "player": {
+     "x": 6301.58,
+     "y": -1106,
+     "vx": 0,
+     "vy": 0,
+     "hp": 156,
+     "maxhp": 156,
+     "face": 1,
+     "form": "H",
+     "dead": false,
+     "st": {},
+     "who": "aqua"
+    },
+    "hps": {
+     "aqua": 156,
+     "wick": 109,
+     "oxa": 215,
+     "lume": 109
+    },
+    "lvls": {
+     "aqua": "8:0",
+     "wick": "8:0",
+     "oxa": "8:0",
+     "lume": "8:0"
+    },
+    "xp": 0,
+    "kills": 0,
+    "electrons": 999,
+    "hplus": 40,
+    "enemies": [
+     {
+      "kind": "radical",
+      "x": 6180,
+      "y": 876,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 5900,
+      "y": 427.93,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4700,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4400,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 4900,
+      "y": 427.93,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 3980,
+      "y": 1336,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     }
+    ],
+    "boss": null,
+    "buffs": {
+     "dmg": 1,
+     "def": 1,
+     "redirect": null
+    },
+    "zones": 0,
+    "bolts": 0,
+    "beams": 0,
+    "warns": 0,
+    "drops": 0,
+    "ions": 0,
+    "story": {
+     "state": "play",
+     "beat": 41,
+     "hold": null,
+     "prompt": null,
+     "toast": null,
+     "npcs": [
+      [
+       "brine",
+       8520,
+       false,
+       false,
+       false
+      ],
+      [
+       "bram",
+       7760,
+       false,
+       false,
+       false
+      ],
+      [
+       "pip",
+       8080,
+       false,
+       false,
+       false
+      ],
+      [
+       "fen",
+       8240,
+       false,
+       false,
+       false
+      ],
+      [
+       "marl",
+       8400,
+       false,
+       false,
+       false
+      ]
+     ],
+     "ions": [],
+     "nodes": [
+      [
+       8780,
+       -1080,
+       false
+      ],
+      [
+       6300,
+       -1080,
+       true
+      ],
+      [
+       2400,
+       460,
+       false
+      ],
+      [
+       5000,
+       460,
+       false
+      ],
+      [
+       8000,
+       -1080,
+       false
+      ]
+     ],
+     "roster": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume",
+      "kohl",
+      "rust",
+      "vesper",
+      "tallow",
+      "corri",
+      "aurum"
+     ],
+     "party": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume"
+     ],
+     "stock": {
+      "H": 4,
+      "He": 4,
+      "C": 4,
+      "N": 4,
+      "O": 4,
+      "Ne": 4,
+      "Mg": 4,
+      "Si": 4,
+      "S": 4,
+      "Fe": 4,
+      "Na": 4,
+      "Al": 4,
+      "P": 4,
+      "Cl": 4,
+      "Ar": 4,
+      "K": 4,
+      "Ca": 4,
+      "Cu": 4,
+      "Zn": 4,
+      "Ag": 4,
+      "Sn": 4,
+      "Pt": 4,
+      "Au": 4,
+      "Hg": 4,
+      "Pb": 4,
+      "U": 4
+     },
+     "discovered": [
+      "water",
+      "dioxygen",
+      "methane",
+      "ammonia",
+      "carbonDioxide",
+      "salt",
+      "caffeine"
+     ],
+     "pulls": 0,
+     "forced": [],
+     "flags": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true
+     ],
+     "menus": [
+      false,
+      false,
+      false,
+      0,
+      null,
+      null
+     ],
+     "bossbar": [
+      false,
+      "THE OXIDIZER",
+      "UNPAIRED · SEEKING",
+      "Lv 4"
+     ],
+     "memory": false,
+     "read": [],
+     "terminals": 21,
+     "dlg": false,
+     "line": null,
+     "swaps": 0,
+     "moved": 2,
+     "cp": [
+      6289,
+      -1140
+     ]
+    },
+    "editor": {
+     "editing": true,
+     "brush": "solid",
+     "grid": 20,
+     "drag": null,
+     "map": [],
+     "erased": [],
+     "solids": 129,
+     "user": [],
+     "hazards": 14,
+     "deposits": 31,
+     "pos": "x 5987 y -1320 grid 20",
+     "count": "0 pieces",
+     "out": null,
+     "stored": 0,
+     "cam": 5975.59,
+     "camY": -1320
+    }
+   },
+   {
+    "label": "panned up",
+    "t": 182,
+    "sounds": [],
+    "flashes": [],
+    "player": {
+     "x": 6301.58,
+     "y": -1106,
+     "vx": 0,
+     "vy": 0,
+     "hp": 156,
+     "maxhp": 156,
+     "face": 1,
+     "form": "H",
+     "dead": false,
+     "st": {},
+     "who": "aqua"
+    },
+    "hps": {
+     "aqua": 156,
+     "wick": 109,
+     "oxa": 215,
+     "lume": 109
+    },
+    "lvls": {
+     "aqua": "8:0",
+     "wick": "8:0",
+     "oxa": "8:0",
+     "lume": "8:0"
+    },
+    "xp": 0,
+    "kills": 0,
+    "electrons": 999,
+    "hplus": 40,
+    "enemies": [
+     {
+      "kind": "radical",
+      "x": 6180,
+      "y": 876,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 5900,
+      "y": 427.93,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4700,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4400,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 4900,
+      "y": 427.93,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 3980,
+      "y": 1336,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     }
+    ],
+    "boss": null,
+    "buffs": {
+     "dmg": 1,
+     "def": 1,
+     "redirect": null
+    },
+    "zones": 0,
+    "bolts": 0,
+    "beams": 0,
+    "warns": 0,
+    "drops": 0,
+    "ions": 0,
+    "story": {
+     "state": "play",
+     "beat": 41,
+     "hold": null,
+     "prompt": null,
+     "toast": null,
+     "npcs": [
+      [
+       "brine",
+       8520,
+       false,
+       false,
+       false
+      ],
+      [
+       "bram",
+       7760,
+       false,
+       false,
+       false
+      ],
+      [
+       "pip",
+       8080,
+       false,
+       false,
+       false
+      ],
+      [
+       "fen",
+       8240,
+       false,
+       false,
+       false
+      ],
+      [
+       "marl",
+       8400,
+       false,
+       false,
+       false
+      ]
+     ],
+     "ions": [],
+     "nodes": [
+      [
+       8780,
+       -1080,
+       false
+      ],
+      [
+       6300,
+       -1080,
+       true
+      ],
+      [
+       2400,
+       460,
+       false
+      ],
+      [
+       5000,
+       460,
+       false
+      ],
+      [
+       8000,
+       -1080,
+       false
+      ]
+     ],
+     "roster": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume",
+      "kohl",
+      "rust",
+      "vesper",
+      "tallow",
+      "corri",
+      "aurum"
+     ],
+     "party": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume"
+     ],
+     "stock": {
+      "H": 4,
+      "He": 4,
+      "C": 4,
+      "N": 4,
+      "O": 4,
+      "Ne": 4,
+      "Mg": 4,
+      "Si": 4,
+      "S": 4,
+      "Fe": 4,
+      "Na": 4,
+      "Al": 4,
+      "P": 4,
+      "Cl": 4,
+      "Ar": 4,
+      "K": 4,
+      "Ca": 4,
+      "Cu": 4,
+      "Zn": 4,
+      "Ag": 4,
+      "Sn": 4,
+      "Pt": 4,
+      "Au": 4,
+      "Hg": 4,
+      "Pb": 4,
+      "U": 4
+     },
+     "discovered": [
+      "water",
+      "dioxygen",
+      "methane",
+      "ammonia",
+      "carbonDioxide",
+      "salt",
+      "caffeine"
+     ],
+     "pulls": 0,
+     "forced": [],
+     "flags": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true
+     ],
+     "menus": [
+      false,
+      false,
+      false,
+      0,
+      null,
+      null
+     ],
+     "bossbar": [
+      false,
+      "THE OXIDIZER",
+      "UNPAIRED · SEEKING",
+      "Lv 4"
+     ],
+     "memory": false,
+     "read": [],
+     "terminals": 21,
+     "dlg": false,
+     "line": null,
+     "swaps": 0,
+     "moved": 2,
+     "cp": [
+      6289,
+      -1140
+     ]
+    },
+    "editor": {
+     "editing": true,
+     "brush": "solid",
+     "grid": 20,
+     "drag": null,
+     "map": [],
+     "erased": [],
+     "solids": 129,
+     "user": [],
+     "hazards": 14,
+     "deposits": 31,
+     "pos": "x 5873 y -1664 grid 20",
+     "count": "0 pieces",
+     "out": null,
+     "stored": 0,
+     "cam": 5872.75,
+     "camY": -1652.93
+    }
+   },
+   {
+    "label": "grid 30",
+    "t": 187,
+    "sounds": [],
+    "flashes": [],
+    "player": {
+     "x": 6301.58,
+     "y": -1106,
+     "vx": 0,
+     "vy": 0,
+     "hp": 156,
+     "maxhp": 156,
+     "face": 1,
+     "form": "H",
+     "dead": false,
+     "st": {},
+     "who": "aqua"
+    },
+    "hps": {
+     "aqua": 156,
+     "wick": 109,
+     "oxa": 215,
+     "lume": 109
+    },
+    "lvls": {
+     "aqua": "8:0",
+     "wick": "8:0",
+     "oxa": "8:0",
+     "lume": "8:0"
+    },
+    "xp": 0,
+    "kills": 0,
+    "electrons": 999,
+    "hplus": 40,
+    "enemies": [
+     {
+      "kind": "radical",
+      "x": 6180,
+      "y": 876,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 5900,
+      "y": 427.93,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4700,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4400,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 4900,
+      "y": 427.93,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 3980,
+      "y": 1336,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     }
+    ],
+    "boss": null,
+    "buffs": {
+     "dmg": 1,
+     "def": 1,
+     "redirect": null
+    },
+    "zones": 0,
+    "bolts": 0,
+    "beams": 0,
+    "warns": 0,
+    "drops": 0,
+    "ions": 0,
+    "story": {
+     "state": "play",
+     "beat": 41,
+     "hold": null,
+     "prompt": null,
+     "toast": null,
+     "npcs": [
+      [
+       "brine",
+       8520,
+       false,
+       false,
+       false
+      ],
+      [
+       "bram",
+       7760,
+       false,
+       false,
+       false
+      ],
+      [
+       "pip",
+       8080,
+       false,
+       false,
+       false
+      ],
+      [
+       "fen",
+       8240,
+       false,
+       false,
+       false
+      ],
+      [
+       "marl",
+       8400,
+       false,
+       false,
+       false
+      ]
+     ],
+     "ions": [],
+     "nodes": [
+      [
+       8780,
+       -1080,
+       false
+      ],
+      [
+       6300,
+       -1080,
+       true
+      ],
+      [
+       2400,
+       460,
+       false
+      ],
+      [
+       5000,
+       460,
+       false
+      ],
+      [
+       8000,
+       -1080,
+       false
+      ]
+     ],
+     "roster": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume",
+      "kohl",
+      "rust",
+      "vesper",
+      "tallow",
+      "corri",
+      "aurum"
+     ],
+     "party": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume"
+     ],
+     "stock": {
+      "H": 4,
+      "He": 4,
+      "C": 4,
+      "N": 4,
+      "O": 4,
+      "Ne": 4,
+      "Mg": 4,
+      "Si": 4,
+      "S": 4,
+      "Fe": 4,
+      "Na": 4,
+      "Al": 4,
+      "P": 4,
+      "Cl": 4,
+      "Ar": 4,
+      "K": 4,
+      "Ca": 4,
+      "Cu": 4,
+      "Zn": 4,
+      "Ag": 4,
+      "Sn": 4,
+      "Pt": 4,
+      "Au": 4,
+      "Hg": 4,
+      "Pb": 4,
+      "U": 4
+     },
+     "discovered": [
+      "water",
+      "dioxygen",
+      "methane",
+      "ammonia",
+      "carbonDioxide",
+      "salt",
+      "caffeine"
+     ],
+     "pulls": 0,
+     "forced": [],
+     "flags": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true
+     ],
+     "menus": [
+      false,
+      false,
+      false,
+      0,
+      null,
+      null
+     ],
+     "bossbar": [
+      false,
+      "THE OXIDIZER",
+      "UNPAIRED · SEEKING",
+      "Lv 4"
+     ],
+     "memory": false,
+     "read": [],
+     "terminals": 21,
+     "dlg": false,
+     "line": null,
+     "swaps": 0,
+     "moved": 2,
+     "cp": [
+      6289,
+      -1140
+     ]
+    },
+    "editor": {
+     "editing": true,
+     "brush": "solid",
+     "grid": 30,
+     "drag": null,
+     "map": [],
+     "erased": [],
+     "solids": 129,
+     "user": [],
+     "hazards": 14,
+     "deposits": 31,
+     "pos": "x 5873 y -1617 grid 30",
+     "count": "0 pieces",
+     "out": null,
+     "stored": 0,
+     "cam": 5872.68,
+     "camY": -1610.22
+    }
+   },
+   {
+    "label": "drawn on 30",
+    "t": 193,
+    "sounds": [
+     [
+      192,
+      "blip",
+      520,
+      0.08,
+      "sine",
+      0.04,
+      700
+     ]
+    ],
+    "flashes": [],
+    "player": {
+     "x": 6301.58,
+     "y": -1106,
+     "vx": 0,
+     "vy": 0,
+     "hp": 156,
+     "maxhp": 156,
+     "face": 1,
+     "form": "H",
+     "dead": false,
+     "st": {},
+     "who": "aqua"
+    },
+    "hps": {
+     "aqua": 156,
+     "wick": 109,
+     "oxa": 215,
+     "lume": 109
+    },
+    "lvls": {
+     "aqua": "8:0",
+     "wick": "8:0",
+     "oxa": "8:0",
+     "lume": "8:0"
+    },
+    "xp": 0,
+    "kills": 0,
+    "electrons": 999,
+    "hplus": 40,
+    "enemies": [
+     {
+      "kind": "radical",
+      "x": 6180,
+      "y": 876,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 5900,
+      "y": 427.93,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4700,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4400,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 4900,
+      "y": 427.93,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 3980,
+      "y": 1336,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     }
+    ],
+    "boss": null,
+    "buffs": {
+     "dmg": 1,
+     "def": 1,
+     "redirect": null
+    },
+    "zones": 0,
+    "bolts": 0,
+    "beams": 0,
+    "warns": 0,
+    "drops": 0,
+    "ions": 0,
+    "story": {
+     "state": "play",
+     "beat": 41,
+     "hold": null,
+     "prompt": null,
+     "toast": null,
+     "npcs": [
+      [
+       "brine",
+       8520,
+       false,
+       false,
+       false
+      ],
+      [
+       "bram",
+       7760,
+       false,
+       false,
+       false
+      ],
+      [
+       "pip",
+       8080,
+       false,
+       false,
+       false
+      ],
+      [
+       "fen",
+       8240,
+       false,
+       false,
+       false
+      ],
+      [
+       "marl",
+       8400,
+       false,
+       false,
+       false
+      ]
+     ],
+     "ions": [],
+     "nodes": [
+      [
+       8780,
+       -1080,
+       false
+      ],
+      [
+       6300,
+       -1080,
+       true
+      ],
+      [
+       2400,
+       460,
+       false
+      ],
+      [
+       5000,
+       460,
+       false
+      ],
+      [
+       8000,
+       -1080,
+       false
+      ]
+     ],
+     "roster": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume",
+      "kohl",
+      "rust",
+      "vesper",
+      "tallow",
+      "corri",
+      "aurum"
+     ],
+     "party": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume"
+     ],
+     "stock": {
+      "H": 4,
+      "He": 4,
+      "C": 4,
+      "N": 4,
+      "O": 4,
+      "Ne": 4,
+      "Mg": 4,
+      "Si": 4,
+      "S": 4,
+      "Fe": 4,
+      "Na": 4,
+      "Al": 4,
+      "P": 4,
+      "Cl": 4,
+      "Ar": 4,
+      "K": 4,
+      "Ca": 4,
+      "Cu": 4,
+      "Zn": 4,
+      "Ag": 4,
+      "Sn": 4,
+      "Pt": 4,
+      "Au": 4,
+      "Hg": 4,
+      "Pb": 4,
+      "U": 4
+     },
+     "discovered": [
+      "water",
+      "dioxygen",
+      "methane",
+      "ammonia",
+      "carbonDioxide",
+      "salt",
+      "caffeine"
+     ],
+     "pulls": 0,
+     "forced": [],
+     "flags": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true
+     ],
+     "menus": [
+      false,
+      false,
+      false,
+      0,
+      null,
+      null
+     ],
+     "bossbar": [
+      false,
+      "THE OXIDIZER",
+      "UNPAIRED · SEEKING",
+      "Lv 4"
+     ],
+     "memory": false,
+     "read": [],
+     "terminals": 21,
+     "dlg": false,
+     "line": null,
+     "swaps": 0,
+     "moved": 2,
+     "cp": [
+      6289,
+      -1140
+     ]
+    },
+    "editor": {
+     "editing": true,
+     "brush": "solid",
+     "grid": 30,
+     "drag": null,
+     "map": [
+      [
+       "solid",
+       6000,
+       -1260,
+       90,
+       90
+      ]
+     ],
+     "erased": [],
+     "solids": 130,
+     "user": [
+      [
+       6000,
+       -1260,
+       90,
+       90,
+       false,
+       false,
+       false,
+       false
+      ]
+     ],
+     "hazards": 14,
+     "deposits": 31,
+     "pos": "x 6085 y -1171 grid 30",
+     "count": "1 piece",
+     "out": null,
+     "stored": 1,
+     "cam": 5872.63,
+     "camY": -1580.82
+    }
+   },
+   {
+    "label": "grid at its least",
+    "t": 202,
+    "sounds": [],
+    "flashes": [],
+    "player": {
+     "x": 6301.58,
+     "y": -1106,
+     "vx": 0,
+     "vy": 0,
+     "hp": 156,
+     "maxhp": 156,
+     "face": 1,
+     "form": "H",
+     "dead": false,
+     "st": {},
+     "who": "aqua"
+    },
+    "hps": {
+     "aqua": 156,
+     "wick": 109,
+     "oxa": 215,
+     "lume": 109
+    },
+    "lvls": {
+     "aqua": "8:0",
+     "wick": "8:0",
+     "oxa": "8:0",
+     "lume": "8:0"
+    },
+    "xp": 0,
+    "kills": 0,
+    "electrons": 999,
+    "hplus": 40,
+    "enemies": [
+     {
+      "kind": "radical",
+      "x": 6180,
+      "y": 876,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 5900,
+      "y": 427.93,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4700,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4400,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 4900,
+      "y": 427.93,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 3980,
+      "y": 1336,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     }
+    ],
+    "boss": null,
+    "buffs": {
+     "dmg": 1,
+     "def": 1,
+     "redirect": null
+    },
+    "zones": 0,
+    "bolts": 0,
+    "beams": 0,
+    "warns": 0,
+    "drops": 0,
+    "ions": 0,
+    "story": {
+     "state": "play",
+     "beat": 41,
+     "hold": null,
+     "prompt": null,
+     "toast": null,
+     "npcs": [
+      [
+       "brine",
+       8520,
+       false,
+       false,
+       false
+      ],
+      [
+       "bram",
+       7760,
+       false,
+       false,
+       false
+      ],
+      [
+       "pip",
+       8080,
+       false,
+       false,
+       false
+      ],
+      [
+       "fen",
+       8240,
+       false,
+       false,
+       false
+      ],
+      [
+       "marl",
+       8400,
+       false,
+       false,
+       false
+      ]
+     ],
+     "ions": [],
+     "nodes": [
+      [
+       8780,
+       -1080,
+       false
+      ],
+      [
+       6300,
+       -1080,
+       true
+      ],
+      [
+       2400,
+       460,
+       false
+      ],
+      [
+       5000,
+       460,
+       false
+      ],
+      [
+       8000,
+       -1080,
+       false
+      ]
+     ],
+     "roster": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume",
+      "kohl",
+      "rust",
+      "vesper",
+      "tallow",
+      "corri",
+      "aurum"
+     ],
+     "party": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume"
+     ],
+     "stock": {
+      "H": 4,
+      "He": 4,
+      "C": 4,
+      "N": 4,
+      "O": 4,
+      "Ne": 4,
+      "Mg": 4,
+      "Si": 4,
+      "S": 4,
+      "Fe": 4,
+      "Na": 4,
+      "Al": 4,
+      "P": 4,
+      "Cl": 4,
+      "Ar": 4,
+      "K": 4,
+      "Ca": 4,
+      "Cu": 4,
+      "Zn": 4,
+      "Ag": 4,
+      "Sn": 4,
+      "Pt": 4,
+      "Au": 4,
+      "Hg": 4,
+      "Pb": 4,
+      "U": 4
+     },
+     "discovered": [
+      "water",
+      "dioxygen",
+      "methane",
+      "ammonia",
+      "carbonDioxide",
+      "salt",
+      "caffeine"
+     ],
+     "pulls": 0,
+     "forced": [],
+     "flags": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true
+     ],
+     "menus": [
+      false,
+      false,
+      false,
+      0,
+      null,
+      null
+     ],
+     "bossbar": [
+      false,
+      "THE OXIDIZER",
+      "UNPAIRED · SEEKING",
+      "Lv 4"
+     ],
+     "memory": false,
+     "read": [],
+     "terminals": 21,
+     "dlg": false,
+     "line": null,
+     "swaps": 0,
+     "moved": 2,
+     "cp": [
+      6289,
+      -1140
+     ]
+    },
+    "editor": {
+     "editing": true,
+     "brush": "solid",
+     "grid": 5,
+     "drag": null,
+     "map": [
+      [
+       "solid",
+       6000,
+       -1260,
+       90,
+       90
+      ]
+     ],
+     "erased": [],
+     "solids": 130,
+     "user": [
+      [
+       6000,
+       -1260,
+       90,
+       90,
+       false,
+       false,
+       false,
+       false
+      ]
+     ],
+     "hazards": 14,
+     "deposits": 31,
+     "pos": "x 6085 y -1147 grid 5",
+     "count": "1 piece",
+     "out": null,
+     "stored": 1,
+     "cam": 5872.6,
+     "camY": -1559.91
+    }
+   },
+   {
+    "label": "grid at its most",
+    "t": 223,
+    "sounds": [],
+    "flashes": [],
+    "player": {
+     "x": 6301.58,
+     "y": -1106,
+     "vx": 0,
+     "vy": 0,
+     "hp": 156,
+     "maxhp": 156,
+     "face": 1,
+     "form": "H",
+     "dead": false,
+     "st": {},
+     "who": "aqua"
+    },
+    "hps": {
+     "aqua": 156,
+     "wick": 109,
+     "oxa": 215,
+     "lume": 109
+    },
+    "lvls": {
+     "aqua": "8:0",
+     "wick": "8:0",
+     "oxa": "8:0",
+     "lume": "8:0"
+    },
+    "xp": 0,
+    "kills": 0,
+    "electrons": 999,
+    "hplus": 40,
+    "enemies": [
+     {
+      "kind": "radical",
+      "x": 6180,
+      "y": 876,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 5900,
+      "y": 427.93,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4700,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4400,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 4900,
+      "y": 427.93,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 3980,
+      "y": 1336,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     }
+    ],
+    "boss": null,
+    "buffs": {
+     "dmg": 1,
+     "def": 1,
+     "redirect": null
+    },
+    "zones": 0,
+    "bolts": 0,
+    "beams": 0,
+    "warns": 0,
+    "drops": 0,
+    "ions": 0,
+    "story": {
+     "state": "play",
+     "beat": 41,
+     "hold": null,
+     "prompt": null,
+     "toast": null,
+     "npcs": [
+      [
+       "brine",
+       8520,
+       false,
+       false,
+       false
+      ],
+      [
+       "bram",
+       7760,
+       false,
+       false,
+       false
+      ],
+      [
+       "pip",
+       8080,
+       false,
+       false,
+       false
+      ],
+      [
+       "fen",
+       8240,
+       false,
+       false,
+       false
+      ],
+      [
+       "marl",
+       8400,
+       false,
+       false,
+       false
+      ]
+     ],
+     "ions": [],
+     "nodes": [
+      [
+       8780,
+       -1080,
+       false
+      ],
+      [
+       6300,
+       -1080,
+       true
+      ],
+      [
+       2400,
+       460,
+       false
+      ],
+      [
+       5000,
+       460,
+       false
+      ],
+      [
+       8000,
+       -1080,
+       false
+      ]
+     ],
+     "roster": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume",
+      "kohl",
+      "rust",
+      "vesper",
+      "tallow",
+      "corri",
+      "aurum"
+     ],
+     "party": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume"
+     ],
+     "stock": {
+      "H": 4,
+      "He": 4,
+      "C": 4,
+      "N": 4,
+      "O": 4,
+      "Ne": 4,
+      "Mg": 4,
+      "Si": 4,
+      "S": 4,
+      "Fe": 4,
+      "Na": 4,
+      "Al": 4,
+      "P": 4,
+      "Cl": 4,
+      "Ar": 4,
+      "K": 4,
+      "Ca": 4,
+      "Cu": 4,
+      "Zn": 4,
+      "Ag": 4,
+      "Sn": 4,
+      "Pt": 4,
+      "Au": 4,
+      "Hg": 4,
+      "Pb": 4,
+      "U": 4
+     },
+     "discovered": [
+      "water",
+      "dioxygen",
+      "methane",
+      "ammonia",
+      "carbonDioxide",
+      "salt",
+      "caffeine"
+     ],
+     "pulls": 0,
+     "forced": [],
+     "flags": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true
+     ],
+     "menus": [
+      false,
+      false,
+      false,
+      0,
+      null,
+      null
+     ],
+     "bossbar": [
+      false,
+      "THE OXIDIZER",
+      "UNPAIRED · SEEKING",
+      "Lv 4"
+     ],
+     "memory": false,
+     "read": [],
+     "terminals": 21,
+     "dlg": false,
+     "line": null,
+     "swaps": 0,
+     "moved": 2,
+     "cp": [
+      6289,
+      -1140
+     ]
+    },
+    "editor": {
+     "editing": true,
+     "brush": "solid",
+     "grid": 80,
+     "drag": null,
+     "map": [
+      [
+       "solid",
+       6000,
+       -1260,
+       90,
+       90
+      ]
+     ],
+     "erased": [],
+     "solids": 130,
+     "user": [
+      [
+       6000,
+       -1260,
+       90,
+       90,
+       false,
+       false,
+       false,
+       false
+      ]
+     ],
+     "hazards": 14,
+     "deposits": 31,
+     "pos": "x 6085 y -1134 grid 80",
+     "count": "1 piece",
+     "out": null,
+     "stored": 1,
+     "cam": 5872.59,
+     "camY": -1547.63
+    }
+   },
+   {
+    "label": "back to the player",
+    "t": 373,
+    "sounds": [
+     [
+      253,
+      "blip",
+      320,
+      0.12,
+      "sine",
+      0.05
+     ],
+     [
+      260,
+      "blip",
+      1200,
+      0.14,
+      "sawtooth",
+      0.035,
+      300
+     ],
+     [
+      263,
+      "blip",
+      1200,
+      0.14,
+      "sawtooth",
+      0.035,
+      300
+     ],
+     [
+      264,
+      "blip",
+      1200,
+      0.14,
+      "sawtooth",
+      0.035,
+      300
+     ],
+     [
+      266,
+      "blip",
+      1200,
+      0.14,
+      "sawtooth",
+      0.035,
+      300
+     ],
+     [
+      271,
+      "blip",
+      1200,
+      0.14,
+      "sawtooth",
+      0.035,
+      300
+     ],
+     [
+      274,
+      "blip",
+      1200,
+      0.14,
+      "sawtooth",
+      0.035,
+      300
+     ],
+     [
+      277,
+      "blip",
+      1200,
+      0.14,
+      "sawtooth",
+      0.035,
+      300
+     ],
+     [
+      285,
+      "blip",
+      1200,
+      0.14,
+      "sawtooth",
+      0.035,
+      300
+     ],
+     [
+      308,
+      "blip",
+      1200,
+      0.14,
+      "sawtooth",
+      0.035,
+      300
+     ],
+     [
+      320,
+      "blip",
+      1200,
+      0.14,
+      "sawtooth",
+      0.035,
+      300
+     ],
+     [
+      328,
+      "blip",
+      1200,
+      0.14,
+      "sawtooth",
+      0.035,
+      300
+     ],
+     [
+      352,
+      "blip",
+      1200,
+      0.14,
+      "sawtooth",
+      0.035,
+      300
+     ],
+     [
+      354,
+      "blip",
+      1200,
+      0.14,
+      "sawtooth",
+      0.035,
+      300
+     ],
+     [
+      360,
+      "blip",
+      1200,
+      0.14,
+      "sawtooth",
+      0.035,
+      300
+     ],
+     [
+      369,
+      "blip",
+      1200,
+      0.14,
+      "sawtooth",
+      0.035,
+      300
+     ]
+    ],
+    "flashes": [],
+    "player": {
+     "x": 6301.58,
+     "y": -1106,
+     "vx": 0,
+     "vy": 0,
+     "hp": 156,
+     "maxhp": 156,
+     "face": 1,
+     "form": "H",
+     "dead": false,
+     "st": {},
+     "who": "aqua"
+    },
+    "hps": {
+     "aqua": 156,
+     "wick": 109,
+     "oxa": 215,
+     "lume": 109
+    },
+    "lvls": {
+     "aqua": "8:0",
+     "wick": "8:0",
+     "oxa": "8:0",
+     "lume": "8:0"
+    },
+    "xp": 0,
+    "kills": 0,
+    "electrons": 999,
+    "hplus": 40,
+    "enemies": [
+     {
+      "kind": "radical",
+      "x": 6180,
+      "y": 876,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 5900,
+      "y": 433.73,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4700,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4400,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 4900,
+      "y": 433.73,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 3980,
+      "y": 1336,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     }
+    ],
+    "boss": null,
+    "buffs": {
+     "dmg": 1,
+     "def": 1,
+     "redirect": null
+    },
+    "zones": 0,
+    "bolts": 0,
+    "beams": 0,
+    "warns": 0,
+    "drops": 0,
+    "ions": 0,
+    "story": {
+     "state": "play",
+     "beat": 41,
+     "hold": null,
+     "prompt": null,
+     "toast": null,
+     "npcs": [
+      [
+       "brine",
+       8520,
+       false,
+       false,
+       false
+      ],
+      [
+       "bram",
+       7760,
+       false,
+       false,
+       false
+      ],
+      [
+       "pip",
+       8080,
+       false,
+       false,
+       false
+      ],
+      [
+       "fen",
+       8240,
+       false,
+       false,
+       false
+      ],
+      [
+       "marl",
+       8400,
+       false,
+       false,
+       false
+      ]
+     ],
+     "ions": [],
+     "nodes": [
+      [
+       8780,
+       -1080,
+       false
+      ],
+      [
+       6300,
+       -1080,
+       true
+      ],
+      [
+       2400,
+       460,
+       false
+      ],
+      [
+       5000,
+       460,
+       false
+      ],
+      [
+       8000,
+       -1080,
+       false
+      ]
+     ],
+     "roster": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume",
+      "kohl",
+      "rust",
+      "vesper",
+      "tallow",
+      "corri",
+      "aurum"
+     ],
+     "party": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume"
+     ],
+     "stock": {
+      "H": 4,
+      "He": 4,
+      "C": 4,
+      "N": 4,
+      "O": 4,
+      "Ne": 4,
+      "Mg": 4,
+      "Si": 4,
+      "S": 4,
+      "Fe": 4,
+      "Na": 4,
+      "Al": 4,
+      "P": 4,
+      "Cl": 4,
+      "Ar": 4,
+      "K": 4,
+      "Ca": 4,
+      "Cu": 4,
+      "Zn": 4,
+      "Ag": 4,
+      "Sn": 4,
+      "Pt": 4,
+      "Au": 4,
+      "Hg": 4,
+      "Pb": 4,
+      "U": 4
+     },
+     "discovered": [
+      "water",
+      "dioxygen",
+      "methane",
+      "ammonia",
+      "carbonDioxide",
+      "salt",
+      "caffeine"
+     ],
+     "pulls": 0,
+     "forced": [],
+     "flags": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true
+     ],
+     "menus": [
+      false,
+      false,
+      false,
+      0,
+      null,
+      null
+     ],
+     "bossbar": [
+      false,
+      "THE OXIDIZER",
+      "UNPAIRED · SEEKING",
+      "Lv 4"
+     ],
+     "memory": false,
+     "read": [],
+     "terminals": 21,
+     "dlg": false,
+     "line": null,
+     "swaps": 0,
+     "moved": 2,
+     "cp": [
+      6289,
+      -1140
+     ]
+    },
+    "editor": {
+     "editing": false,
+     "brush": "solid",
+     "grid": 80,
+     "drag": null,
+     "map": [
+      [
+       "solid",
+       6000,
+       -1260,
+       90,
+       90
+      ]
+     ],
+     "erased": [],
+     "solids": 130,
+     "user": [
+      [
+       6000,
+       -1260,
+       90,
+       90,
+       false,
+       false,
+       false,
+       false
+      ]
+     ],
+     "hazards": 14,
+     "deposits": 31,
+     "pos": "x 5975 y -1132 grid 80",
+     "count": "1 piece",
+     "out": null,
+     "stored": 1,
+     "cam": 5872.58,
+     "camY": -1546
+    }
+   }
+  ],
+  "copy-the-map": [
+   {
+    "label": "copied",
+    "t": 19,
+    "sounds": [
+     [
+      0,
+      "blip",
+      620,
+      0.12,
+      "sine",
+      0.05
+     ],
+     [
+      8,
+      "blip",
+      520,
+      0.08,
+      "sine",
+      0.04,
+      700
+     ],
+     [
+      15,
+      "blip",
+      520,
+      0.08,
+      "sine",
+      0.04,
+      700
+     ],
+     [
+      17,
+      "blip",
+      180,
+      0.12,
+      "square",
+      0.05,
+      80
+     ]
+    ],
+    "flashes": [],
+    "player": {
+     "x": 6301.58,
+     "y": -1106,
+     "vx": 0,
+     "vy": 0,
+     "hp": 156,
+     "maxhp": 156,
+     "face": 1,
+     "form": "H",
+     "dead": false,
+     "st": {},
+     "who": "aqua"
+    },
+    "hps": {
+     "aqua": 156,
+     "wick": 109,
+     "oxa": 215,
+     "lume": 109
+    },
+    "lvls": {
+     "aqua": "8:0",
+     "wick": "8:0",
+     "oxa": "8:0",
+     "lume": "8:0"
+    },
+    "xp": 0,
+    "kills": 0,
+    "electrons": 999,
+    "hplus": 40,
+    "enemies": [
+     {
+      "kind": "radical",
+      "x": 6180,
+      "y": 876,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 5900,
+      "y": 427.93,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4700,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4400,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 4900,
+      "y": 427.93,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 3980,
+      "y": 1336,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     }
+    ],
+    "boss": null,
+    "buffs": {
+     "dmg": 1,
+     "def": 1,
+     "redirect": null
+    },
+    "zones": 0,
+    "bolts": 0,
+    "beams": 0,
+    "warns": 0,
+    "drops": 0,
+    "ions": 0,
+    "story": {
+     "state": "play",
+     "beat": 41,
+     "hold": null,
+     "prompt": null,
+     "toast": "copied — paste it to Claude",
+     "npcs": [
+      [
+       "brine",
+       8520,
+       false,
+       false,
+       false
+      ],
+      [
+       "bram",
+       7760,
+       false,
+       false,
+       false
+      ],
+      [
+       "pip",
+       8080,
+       false,
+       false,
+       false
+      ],
+      [
+       "fen",
+       8240,
+       false,
+       false,
+       false
+      ],
+      [
+       "marl",
+       8400,
+       false,
+       false,
+       false
+      ]
+     ],
+     "ions": [],
+     "nodes": [
+      [
+       8780,
+       -1080,
+       false
+      ],
+      [
+       6300,
+       -1080,
+       true
+      ],
+      [
+       2400,
+       460,
+       false
+      ],
+      [
+       5000,
+       460,
+       false
+      ],
+      [
+       8000,
+       -1080,
+       false
+      ]
+     ],
+     "roster": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume",
+      "kohl",
+      "rust",
+      "vesper",
+      "tallow",
+      "corri",
+      "aurum"
+     ],
+     "party": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume"
+     ],
+     "stock": {
+      "H": 4,
+      "He": 4,
+      "C": 4,
+      "N": 4,
+      "O": 4,
+      "Ne": 4,
+      "Mg": 4,
+      "Si": 4,
+      "S": 4,
+      "Fe": 4,
+      "Na": 4,
+      "Al": 4,
+      "P": 4,
+      "Cl": 4,
+      "Ar": 4,
+      "K": 4,
+      "Ca": 4,
+      "Cu": 4,
+      "Zn": 4,
+      "Ag": 4,
+      "Sn": 4,
+      "Pt": 4,
+      "Au": 4,
+      "Hg": 4,
+      "Pb": 4,
+      "U": 4
+     },
+     "discovered": [
+      "water",
+      "dioxygen",
+      "methane",
+      "ammonia",
+      "carbonDioxide",
+      "salt",
+      "caffeine"
+     ],
+     "pulls": 0,
+     "forced": [],
+     "flags": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true
+     ],
+     "menus": [
+      false,
+      false,
+      false,
+      0,
+      null,
+      null
+     ],
+     "bossbar": [
+      false,
+      "THE OXIDIZER",
+      "UNPAIRED · SEEKING",
+      "Lv 4"
+     ],
+     "memory": false,
+     "read": [],
+     "terminals": 21,
+     "dlg": false,
+     "line": null,
+     "swaps": 0,
+     "moved": 2,
+     "cp": [
+      6289,
+      -1140
+     ]
+    },
+    "editor": {
+     "editing": true,
+     "brush": "spike",
+     "grid": 20,
+     "drag": null,
+     "map": [
+      [
+       "oneway",
+       6020,
+       -1300,
+       100,
+       20
+      ],
+      [
+       "spike",
+       6460,
+       -1120,
+       100,
+       40
+      ],
+      [
+       "erase",
+       5040,
+       1104,
+       120,
+       16
+      ]
+     ],
+     "erased": [
+      "5040,1104,120,16"
+     ],
+     "solids": 130,
+     "user": [
+      [
+       6020,
+       -1300,
+       100,
+       20,
+       true,
+       false,
+       false,
+       false
+      ]
+     ],
+     "hazards": 14,
+     "deposits": 31,
+     "pos": "x 5100 y 1110 grid 20",
+     "count": "2 pieces · 1 erased",
+     "out": "/* 2 pieces drawn, 1 erased */\n[{\"t\":\"oneway\",\"x\":6020,\"y\":-1300,\"w\":100,\"h\":20},{\"t\":\"spike\",\"x\":6460,\"y\":-1120,\"w\":100,\"h\":40},{\"t\":\"erase\",\"x\":5040,\"y\":1104,\"w\":120,\"h\":16}]",
+     "stored": 3,
+     "cam": 5872.31,
+     "camY": -1320
+    }
+   },
+   {
+    "label": "closed",
+    "t": 20,
+    "sounds": [
+     [
+      19,
+      "blip",
+      320,
+      0.12,
+      "sine",
+      0.05
+     ]
+    ],
+    "flashes": [],
+    "player": {
+     "x": 6301.58,
+     "y": -1106,
+     "vx": 0,
+     "vy": 0,
+     "hp": 156,
+     "maxhp": 156,
+     "face": 1,
+     "form": "H",
+     "dead": false,
+     "st": {},
+     "who": "aqua"
+    },
+    "hps": {
+     "aqua": 156,
+     "wick": 109,
+     "oxa": 215,
+     "lume": 109
+    },
+    "lvls": {
+     "aqua": "8:0",
+     "wick": "8:0",
+     "oxa": "8:0",
+     "lume": "8:0"
+    },
+    "xp": 0,
+    "kills": 0,
+    "electrons": 999,
+    "hplus": 40,
+    "enemies": [
+     {
+      "kind": "radical",
+      "x": 6180,
+      "y": 876,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 5900,
+      "y": 427.58,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4700,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4400,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 4900,
+      "y": 427.58,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 3980,
+      "y": 1336,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     }
+    ],
+    "boss": null,
+    "buffs": {
+     "dmg": 1,
+     "def": 1,
+     "redirect": null
+    },
+    "zones": 0,
+    "bolts": 0,
+    "beams": 0,
+    "warns": 0,
+    "drops": 0,
+    "ions": 0,
+    "story": {
+     "state": "play",
+     "beat": 41,
+     "hold": null,
+     "prompt": null,
+     "toast": "copied — paste it to Claude",
+     "npcs": [
+      [
+       "brine",
+       8520,
+       false,
+       false,
+       false
+      ],
+      [
+       "bram",
+       7760,
+       false,
+       false,
+       false
+      ],
+      [
+       "pip",
+       8080,
+       false,
+       false,
+       false
+      ],
+      [
+       "fen",
+       8240,
+       false,
+       false,
+       false
+      ],
+      [
+       "marl",
+       8400,
+       false,
+       false,
+       false
+      ]
+     ],
+     "ions": [],
+     "nodes": [
+      [
+       8780,
+       -1080,
+       false
+      ],
+      [
+       6300,
+       -1080,
+       true
+      ],
+      [
+       2400,
+       460,
+       false
+      ],
+      [
+       5000,
+       460,
+       false
+      ],
+      [
+       8000,
+       -1080,
+       false
+      ]
+     ],
+     "roster": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume",
+      "kohl",
+      "rust",
+      "vesper",
+      "tallow",
+      "corri",
+      "aurum"
+     ],
+     "party": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume"
+     ],
+     "stock": {
+      "H": 4,
+      "He": 4,
+      "C": 4,
+      "N": 4,
+      "O": 4,
+      "Ne": 4,
+      "Mg": 4,
+      "Si": 4,
+      "S": 4,
+      "Fe": 4,
+      "Na": 4,
+      "Al": 4,
+      "P": 4,
+      "Cl": 4,
+      "Ar": 4,
+      "K": 4,
+      "Ca": 4,
+      "Cu": 4,
+      "Zn": 4,
+      "Ag": 4,
+      "Sn": 4,
+      "Pt": 4,
+      "Au": 4,
+      "Hg": 4,
+      "Pb": 4,
+      "U": 4
+     },
+     "discovered": [
+      "water",
+      "dioxygen",
+      "methane",
+      "ammonia",
+      "carbonDioxide",
+      "salt",
+      "caffeine"
+     ],
+     "pulls": 0,
+     "forced": [],
+     "flags": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true
+     ],
+     "menus": [
+      false,
+      false,
+      false,
+      0,
+      null,
+      null
+     ],
+     "bossbar": [
+      false,
+      "THE OXIDIZER",
+      "UNPAIRED · SEEKING",
+      "Lv 4"
+     ],
+     "memory": false,
+     "read": [],
+     "terminals": 21,
+     "dlg": false,
+     "line": null,
+     "swaps": 0,
+     "moved": 2,
+     "cp": [
+      6289,
+      -1140
+     ]
+    },
+    "editor": {
+     "editing": false,
+     "brush": "spike",
+     "grid": 20,
+     "drag": null,
+     "map": [
+      [
+       "oneway",
+       6020,
+       -1300,
+       100,
+       20
+      ],
+      [
+       "spike",
+       6460,
+       -1120,
+       100,
+       40
+      ],
+      [
+       "erase",
+       5040,
+       1104,
+       120,
+       16
+      ]
+     ],
+     "erased": [
+      "5040,1104,120,16"
+     ],
+     "solids": 130,
+     "user": [
+      [
+       6020,
+       -1300,
+       100,
+       20,
+       true,
+       false,
+       false,
+       false
+      ]
+     ],
+     "hazards": 14,
+     "deposits": 31,
+     "pos": "x 5100 y 1110 grid 20",
+     "count": "2 pieces · 1 erased",
+     "out": null,
+     "stored": 3,
+     "cam": 5872.34,
+     "camY": -1320
+    }
+   },
+   {
+    "label": "open again, nothing copied",
+    "t": 21,
+    "sounds": [
+     [
+      20,
+      "blip",
+      620,
+      0.12,
+      "sine",
+      0.05
+     ]
+    ],
+    "flashes": [],
+    "player": {
+     "x": 6301.58,
+     "y": -1106,
+     "vx": 0,
+     "vy": 0,
+     "hp": 156,
+     "maxhp": 156,
+     "face": 1,
+     "form": "H",
+     "dead": false,
+     "st": {},
+     "who": "aqua"
+    },
+    "hps": {
+     "aqua": 156,
+     "wick": 109,
+     "oxa": 215,
+     "lume": 109
+    },
+    "lvls": {
+     "aqua": "8:0",
+     "wick": "8:0",
+     "oxa": "8:0",
+     "lume": "8:0"
+    },
+    "xp": 0,
+    "kills": 0,
+    "electrons": 999,
+    "hplus": 40,
+    "enemies": [
+     {
+      "kind": "radical",
+      "x": 6180,
+      "y": 876,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 5900,
+      "y": 427.58,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4700,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 4400,
+      "y": 1096,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "drifter",
+      "x": 4900,
+      "y": 427.58,
+      "hp": 6,
+      "lvl": 6,
+      "st": {}
+     },
+     {
+      "kind": "radical",
+      "x": 3980,
+      "y": 1336,
+      "hp": 8,
+      "lvl": 6,
+      "st": {}
+     }
+    ],
+    "boss": null,
+    "buffs": {
+     "dmg": 1,
+     "def": 1,
+     "redirect": null
+    },
+    "zones": 0,
+    "bolts": 0,
+    "beams": 0,
+    "warns": 0,
+    "drops": 0,
+    "ions": 0,
+    "story": {
+     "state": "play",
+     "beat": 41,
+     "hold": null,
+     "prompt": null,
+     "toast": "copied — paste it to Claude",
+     "npcs": [
+      [
+       "brine",
+       8520,
+       false,
+       false,
+       false
+      ],
+      [
+       "bram",
+       7760,
+       false,
+       false,
+       false
+      ],
+      [
+       "pip",
+       8080,
+       false,
+       false,
+       false
+      ],
+      [
+       "fen",
+       8240,
+       false,
+       false,
+       false
+      ],
+      [
+       "marl",
+       8400,
+       false,
+       false,
+       false
+      ]
+     ],
+     "ions": [],
+     "nodes": [
+      [
+       8780,
+       -1080,
+       false
+      ],
+      [
+       6300,
+       -1080,
+       true
+      ],
+      [
+       2400,
+       460,
+       false
+      ],
+      [
+       5000,
+       460,
+       false
+      ],
+      [
+       8000,
+       -1080,
+       false
+      ]
+     ],
+     "roster": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume",
+      "kohl",
+      "rust",
+      "vesper",
+      "tallow",
+      "corri",
+      "aurum"
+     ],
+     "party": [
+      "aqua",
+      "wick",
+      "oxa",
+      "lume"
+     ],
+     "stock": {
+      "H": 4,
+      "He": 4,
+      "C": 4,
+      "N": 4,
+      "O": 4,
+      "Ne": 4,
+      "Mg": 4,
+      "Si": 4,
+      "S": 4,
+      "Fe": 4,
+      "Na": 4,
+      "Al": 4,
+      "P": 4,
+      "Cl": 4,
+      "Ar": 4,
+      "K": 4,
+      "Ca": 4,
+      "Cu": 4,
+      "Zn": 4,
+      "Ag": 4,
+      "Sn": 4,
+      "Pt": 4,
+      "Au": 4,
+      "Hg": 4,
+      "Pb": 4,
+      "U": 4
+     },
+     "discovered": [
+      "water",
+      "dioxygen",
+      "methane",
+      "ammonia",
+      "carbonDioxide",
+      "salt",
+      "caffeine"
+     ],
+     "pulls": 0,
+     "forced": [],
+     "flags": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true
+     ],
+     "menus": [
+      false,
+      false,
+      false,
+      0,
+      null,
+      null
+     ],
+     "bossbar": [
+      false,
+      "THE OXIDIZER",
+      "UNPAIRED · SEEKING",
+      "Lv 4"
+     ],
+     "memory": false,
+     "read": [],
+     "terminals": 21,
+     "dlg": false,
+     "line": null,
+     "swaps": 0,
+     "moved": 2,
+     "cp": [
+      6289,
+      -1140
+     ]
+    },
+    "editor": {
+     "editing": true,
+     "brush": "spike",
+     "grid": 20,
+     "drag": null,
+     "map": [
+      [
+       "oneway",
+       6020,
+       -1300,
+       100,
+       20
+      ],
+      [
+       "spike",
+       6460,
+       -1120,
+       100,
+       40
+      ],
+      [
+       "erase",
+       5040,
+       1104,
+       120,
+       16
+      ]
+     ],
+     "erased": [
+      "5040,1104,120,16"
+     ],
+     "solids": 130,
+     "user": [
+      [
+       6020,
+       -1300,
+       100,
+       20,
+       true,
+       false,
+       false,
+       false
+      ]
+     ],
+     "hazards": 14,
+     "deposits": 31,
+     "pos": "x 5100 y 1110 grid 20",
+     "count": "2 pieces · 1 erased",
+     "out": null,
+     "stored": 3,
+     "cam": 5872.36,
+     "camY": -1320
+    }
+   }
+  ]
+ }
+}

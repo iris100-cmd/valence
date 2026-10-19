@@ -1,12 +1,13 @@
 extends Node2D
-## The running game: owns the simulation, feeds it this tick's input, and
-## draws what it left behind. Stage 1 starts the way the prototype's SANDBOX
-## did — everyone at level 8, every shutter up, on the works floor — with a
-## few dev keys to get around a world that has no story in it yet.
+## The running game: owns the simulation, feeds it this tick's input, draws
+## the world it left behind, and puts the interface over it (ui/screen.gd).
+## It starts where the prototype's page did — at the title card, with the
+## files saved on this machine — and the end card's R starts it over, as the
+## prototype's reload did. A handful of dev keys sit alongside (H lists them).
 ##
 ## The drawing order is the prototype's step(), with the same transforms:
 ## translate(shake), background, translate(0, -camY), the world, restore,
-## vignette. Enemies, NPCs and the rest join in the stages that port them.
+## vignette, the pull animation; then the HTML that sat over its canvas.
 
 const Sim := preload("res://core/sim/sim.gd")
 const Dev := preload("res://dev/dev.gd")
@@ -15,12 +16,23 @@ const Canvas2D := preload("res://render/canvas2d.gd")
 const View := preload("res://render/view.gd")
 const Frame := preload("res://render/frame.gd")
 const Hud := preload("res://ui/hud.gd")
+const Screen := preload("res://ui/screen.gd")
+const Saves := preload("res://core/sim/saves.gd")
+const Sfx := preload("res://audio/sfx.gd")
 
 var sim: Sim
+var screen: Screen
+var ui_layer: CanvasLayer
+var store = Saves.FileStore.new()
+## a click the interface took: the physics frame its press lands on, which the
+## game mustn't see as an attack. (An event read during frame N is "just
+## pressed" on frame N + 1 — measured — so that's the one to keep from it.)
+var _ui_click_frame := -1
 var dev: Dev
 var canvas: Canvas2D
 var view: View
 var hud: Hud
+var sfx: Sfx = null          # none while the tools are photographing or timing it
 
 var lineup := 0          # dev: which four of the ten are fielded
 var god_mode := false    # dev: nothing lands
@@ -30,22 +42,53 @@ var places: Array = []
 
 func _ready() -> void:
 	Controls.install()
-	sim = Sim.new()
-	dev = Dev.new(sim)
-	sim.setup_sandbox()
 	canvas = Canvas2D.new(self)
-	view = View.new(canvas, sim)
-	places = dev.landmarks().filter(func(m): return not is_nan(m.x))
+	ui_layer = CanvasLayer.new()
+	ui_layer.layer = 10
+	add_child(ui_layer)
+	screen = Screen.new()
+	ui_layer.add_child(screen)
+	screen.on_new = func(name: String): sim.new_game(name)
+	screen.on_sandbox = func(): sim.start_sandbox()
+	screen.on_load = func(name: String):
+		if sim.load_game(name):
+			sim.start_game(true)
+	_boot()
 	hud = Hud.new()
 	add_child(hud)
 	hud.help_lines = HELP
 	get_tree().root.size_changed.connect(_fit)
 	_fit()
+	var tool_run := false
+	for a in OS.get_cmdline_user_args():
+		tool_run = tool_run or a.begins_with("--shots=") or a == "--bench" or a.begins_with("--ui-shots=")
+	if not tool_run:
+		sfx = Sfx.new()
+		add_child(sfx)
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--shots="):
 			_shots(a.substr(8))
 		elif a == "--bench":
 			_bench()
+		elif a.begins_with("--ui-shots="):
+			_ui_shots(a.substr(11))
+
+
+## the page loading: a fresh world, at the title card
+func _boot() -> void:
+	sim = Sim.new()
+	sim.store = store
+	sim.state = "title"
+	sim.Editor.load_user_map(sim)            # the map you drew, laid over the world before anything else
+	dev = Dev.new(sim)
+	view = View.new(canvas, sim)
+	screen.attach(sim)
+	screen.anim.clear()
+	places = dev.landmarks().filter(func(m): return not is_nan(m.x))
+	lineup = 0
+	place = -1
+	if is_inside_tree():
+		_fit()
 
 
 # ── how long a frame costs ────────────────────────────────────────────────
@@ -57,6 +100,9 @@ func _ready() -> void:
 func _bench() -> void:
 	set_physics_process(false)
 	hud.visible = false
+	ui_layer.visible = false
+	sim.start_sandbox()
+	sim.story_on = false             # the sandbox's beat-41 conversation would freeze the walk
 	var worst := {"draw": 0.0, "step": 0.0}
 	print("place                draw ms   step ms")
 	for m in places:
@@ -100,6 +146,7 @@ func _bench() -> void:
 func _shots(spec_path: String) -> void:
 	set_physics_process(false)
 	hud.visible = false
+	ui_layer.visible = false
 	var spec: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(spec_path))
 	# faithful: photographed against the prototype, so its bugs are drawn too —
 	# unless the spec asks for the game as shipped
@@ -125,6 +172,46 @@ func _shots(spec_path: String) -> void:
 		if img.get_size() != want:
 			img.resize(want.x, want.y, Image.INTERPOLATE_BILINEAR)
 		img.save_png(spec.out.path_join(s.name + (".godot.png" if width == 960 else ".wide%d.png" % width)))
+	get_tree().quit()
+
+
+# ── the interface, photographed, for tools/ui-shots.js ──────────────────
+# `godot --path game -- --ui-shots=spec.json` stands the game in each state
+# reference/ui.js photographed the prototype in — the same scenario, replayed
+# by the same runner up to that moment — draws the world and the interface,
+# and saves the window.
+
+func _ui_shots(spec_path: String) -> void:
+	const Scenarios := preload("res://tests/lib/scenarios.gd")
+	set_physics_process(false)
+	hud.visible = false
+	var spec: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(spec_path))
+	for sc in spec.scenarios:
+		if spec.get("only", "") != "" and not sc.name.contains(spec.only):
+			continue
+		for k in sc.ops.size():
+			if sc.ops[k].op != "ui":
+				continue
+			var upto: Dictionary = sc.duplicate(true)
+			upto.ops = sc.ops.slice(0, k)
+			var r := Scenarios.new()
+			r.run(upto)
+			sim = r.dev.sim
+			dev = r.dev
+			view = View.new(canvas, sim)
+			screen.attach(sim)
+			screen.anim.clear()
+			screen._fades.clear()
+			screen.paint(0.0)
+			screen.paint(1.3)
+			queue_redraw()
+			screen.queue_redraw()
+			await get_tree().process_frame
+			await RenderingServer.frame_post_draw
+			var img := get_viewport().get_texture().get_image()
+			if img.get_size() != Vector2i(960, 540):
+				img.resize(960, 540, Image.INTERPOLATE_BILINEAR)
+			img.save_png(spec.out.path_join("%s--%s.godot.png" % [sc.name, sc.ops[k].label]))
 	get_tree().quit()
 
 
@@ -168,6 +255,11 @@ static func pose(sm: Sim, s: Dictionary) -> void:
 		sm.set(k, [])
 	sm.hold = null
 	sm.gacha = null
+	sm.editing = false
+	sm.ed_drag = null
+	sm.grid = 20
+	sm.user_map = []
+	sm.Editor.apply_user_map(sm)
 	for n in sm.npcs:
 		n.ph = 1.3
 		n.near = false
@@ -199,6 +291,13 @@ static func pose(sm: Sim, s: Dictionary) -> void:
 				sm.npcs[sm.npcs.size() - 1].merge(f, true)
 			"hold":
 				sm.hold = {"why": "", "bump": 0.0, "side": 1, "nag": 0.0, "armed": true, "baseY": null}.merged(f, true)
+			"editor":
+				sm.editing = true
+				sm.ed_brush = f.brush
+				sm.ed_mouse = Vector2(f.mouse[0], f.mouse[1])
+				sm.ed_drag = {"x0": float(f.drag[0]), "y0": float(f.drag[1])} if f.drag != null else null
+				sm.user_map = f.map.map(func(m): return m.duplicate())
+				sm.Editor.apply_user_map(sm)
 			"gacha":
 				# the electrons' paths are written into the spec: each game rolls its own
 				var pl: Dictionary = sm.Gacha.pull_of_char(sm, f.charId) if f.has("charId") else sm.Gacha.pull_of_element(sm, f.sym)
@@ -215,30 +314,65 @@ static func pose(sm: Sim, s: Dictionary) -> void:
 				g.settled = int(f.get("settled", 0))
 
 
+func _input(e: InputEvent) -> void:
+	if e is InputEventKey and screen.title_key(e):
+		get_viewport().set_input_as_handled()
+		return
+	if e is InputEventMouseMotion:
+		screen.mouse = e.position
+	if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+		screen.mouse = e.position
+		screen.anim.name_focus = false          # a click anywhere else leaves the name field
+		if screen.click(e.position):
+			_ui_click_frame = Engine.get_physics_frames() + 1
+
+
 func _physics_process(delta: float) -> void:
+	# the end card: R plays it again (the prototype reloaded the page)
+	if sim.state == "end" and Input.is_physical_key_pressed(KEY_R) and not _r_down:
+		_r_down = true
+		_boot()
+		return
+	_r_down = Input.is_physical_key_pressed(KEY_R)
 	for a in Controls.SIM_ACTIONS:
 		sim.input.set_action(a, Input.is_action_pressed(a), Input.is_action_just_pressed(a))
 	# a Mac trackpad has one button: ctrl+click is the right click
 	var ctrl := Input.is_key_pressed(KEY_CTRL)
 	var click_held := Input.is_action_pressed("light")
 	var click_now := Input.is_action_just_pressed("light")
+	if Engine.get_physics_frames() <= _ui_click_frame:
+		# AMENDMENT — a click on the interface is only a click on the
+		# interface. The prototype's menus took the click AND its mousedown
+		# reached the game as an attack: in the bond menu, where a click is
+		# also "bond", pressing ◀ or ▶ to browse bonded you into whatever was
+		# showing first. (In faithful mode nothing here differs: the parity
+		# runners drive the simulation directly.)
+		click_held = false
+		click_now = false
 	sim.input.set_action("light", click_held and not ctrl, click_now and not ctrl)
 	sim.input.set_action("heavy", Input.is_action_pressed("heavy") or (click_held and ctrl),
 		Input.is_action_just_pressed("heavy") or (click_now and ctrl))
+	# the editor draws with the mouse alone, and erases with the other button
+	var draw_held := Input.is_action_pressed("ed_draw") and Engine.get_physics_frames() > _ui_click_frame
+	var draw_now := Input.is_action_just_pressed("ed_draw") and Engine.get_physics_frames() > _ui_click_frame
+	sim.input.set_action("ed_draw", draw_held and not ctrl, draw_now and not ctrl)
+	sim.input.set_action("ed_erase", Input.is_action_pressed("ed_erase") or (draw_held and ctrl),
+		Input.is_action_just_pressed("ed_erase") or (draw_now and ctrl))
 	sim.aim = _aim()
-	_dev_keys()
-	var shown_t := sim.toast_t
+	sim.ed_mouse = get_local_mouse_position()
+	if sim.state == "play" and not sim.editing:
+		_dev_keys()
 	sim.step(delta)
-	if sim.toast_t > shown_t:
-		hud.toast(sim.toast_text)       # interim: the stage-4 HUD reads sim.toast_* itself
-	sim.sounds.clear()      # sound is stage 4
-	sim.hud_events.clear()
+	if sfx != null:
+		sfx.play_all(sim.sounds, sim.muted)
+	sim.sounds.clear()
 
 
-func _process(delta: float) -> void:
+var _r_down := false
+
+
+func _process(_delta: float) -> void:
 	queue_redraw()
-	hud.show_area(sim.area_now)
-	hud.status = _status()
 
 
 var _draw_us := 0
@@ -307,9 +441,9 @@ func _fit() -> void:
 const HELP := [
 	"A D / arrows  move        SPACE W  jump (hold for height)        S + SPACE  drop through a grating",
 	"CLICK J Z  attack        RIGHT-CLICK K X  heavy (ctrl+click on a trackpad)        1-4  swap   TAB Q  next",
-	"[ ]  change who's in the party        B  bond        P  party        G  summon        T  next place   SHIFT+T  previous",
-	"R  radical   F  drifter   O  fight the Oxidizer   I  fight Brine   C  clear   = -  party level   V  invincible",
-	"E  use / read        N  map        Y  the memory (its story trigger is stage 4)        H  hide this",
+	"E  talk / use / read     B  bond     P  party     G  summon     N  map     M  mute     ESC  close     F2 or `  map editor",
+	"dev:  [ ]  change who's in the party   T  next place   SHIFT+T  previous   Y  the memory",
+	"dev:  R  radical   F  drifter   O  fight the Oxidizer   I  fight Brine   C  clear   = -  party level   V  invincible   H  hide this",
 ]
 
 

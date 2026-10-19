@@ -272,3 +272,174 @@ func test_the_ions_are_called_h_plus() -> void:
 			check(text.contains("H&#8314; ions"), "prototype: the box says the code — %s" % text)
 		else:
 			check(text.contains("H⁺ ions") and not text.contains("&#"), "shipped: it says H⁺ — %s" % text)
+
+
+# ── the bond menu's arrows browse ─────────────────────────────────────────
+
+## The prototype's bond menu let every click through to the game (its CSS
+## never turned pointer-events back on), and a click there means "bond": a
+## real click on ▶ bonded you into whatever was showing — measured on the
+## prototype with a real mouse, water, 10 electrons gone. The port's arrows
+## are buttons, and a click a button takes stays out of the game. Through the
+## game's own window, as a mouse would.
+func test_the_bond_arrows_browse() -> void:
+	var main = load("res://main.tscn").instantiate()
+	main.store = preload("res://core/sim/saves.gd").MemoryStore.new()
+	tree.root.add_child(main)
+	await frames(2)
+	main.sim.start_sandbox()
+	main.sim.story_on = false
+	await frames(10)
+	main.sim.input.set_action("bond", true, true)
+	await frames(1)
+	main.sim.input.set_action("bond", false, false)
+	await frames(3)
+	var s = main.sim
+	if not check(s.bond_open and s.bond_index == 0, "the bond menu is open on water, which can be made"):
+		main.queue_free()
+		return
+	var b: Dictionary = main.screen.css.boxes.get("#bondmenu>bm-panel>bm-card>bm-row>bm-arrow[1]", {})
+	var at: Vector2 = tree.root.get_final_transform() * Vector2(b.x + b.w / 2, b.y + b.h / 2)
+	for pressed in [true, false]:
+		var e := InputEventMouseButton.new()
+		e.button_index = MOUSE_BUTTON_LEFT
+		e.position = at
+		e.global_position = at
+		e.pressed = pressed
+		Input.parse_input_event(e)
+		Input.flush_buffered_events()
+		await frames(2)
+	await frames(6)
+	eq([s.player.form, s.electrons, s.bond_index, s.bond_open], ["H", 999, 1, true],
+		"▶ shows the next one, and nothing bonded (form, electrons, showing, menu)")
+	main.queue_free()
+	await frames(2)
+
+
+# ── the map editor ────────────────────────────────────────────────────────
+
+## the camera stays where you pan it — the prototype's followed the player
+## all the while, so two seconds of D got you 105px of the 1400 you asked for
+func test_the_editor_camera_stays_where_you_pan_it() -> void:
+	for faithful in [true, false]:
+		var dev := world(faithful)
+		dev.tick(30)
+		var s = dev.sim
+		var cam0: float = s.cam
+		s.Editor.toggle(s, true)
+		s.input.set_action("right", true, true)
+		dev.tick(120)
+		s.input.set_action("right", false, false)
+		var moved: float = s.cam - cam0
+		s.input.set_action("ed_up", true, true)
+		dev.tick(60)
+		s.input.set_action("ed_up", false, false)
+		var cam_y: float = s.cam_y
+		dev.tick(120)
+		if faithful:
+			check(moved < 150, "the prototype: two seconds of panning moved the view %dpx" % moved)
+			check(s.cam_y > cam_y + 50, "the prototype: let go, and the view drifts home (%d → %d)" % [cam_y, s.cam_y])
+		else:
+			near(moved, 1400, 1, "panned the full 700px a second for two seconds")
+			near(s.cam_y, cam_y, 0.001, "and it stays there when you let go")
+		# and leaving the editor brings the camera back to the player
+		s.Editor.toggle(s, false)
+		dev.tick(240)
+		var p = s.player
+		near(s.cam, clampf(p.x + 11 - s.W / 2 + p.face * 40, 0, s.WORLD_W - s.W), 2.0,
+			"%s: out of the editor, the camera finds the player again" % ("faithful" if faithful else "shipped"))
+
+
+## the editor's overlay is drawn where the world is — the prototype's took
+## the camera's height off twice, and at the sandbox (camY -1320) drew all of
+## it 1320px below the bottom of the screen
+func test_the_editor_draws_on_the_screen() -> void:
+	var Canvas2D := load("res://render/canvas2d.gd")
+	var View := load("res://render/view.gd")
+	var EditorPaint := load("res://render/paint/editor.gd")
+	for faithful in [true, false]:
+		var dev := world(faithful)
+		dev.tick(30)
+		var s = dev.sim
+		s.Editor.toggle(s, true)
+		s.ed_mouse = Vector2(480, 270)
+		s.user_map = [{"t": "rock", "x": s.cam + 400, "y": s.cam_y + 200, "w": 60.0, "h": 40.0}]
+		dev.tick(1)
+		var node := Node2D.new()
+		var c = Canvas2D.new(node)
+		var v = View.new(c, s)
+		v.frame()
+		c.trace = []
+		c.translate(0, -v.cam_y)                 # inside the world's transform, as frame.gd draws it
+		EditorPaint.draw_editor(v)
+		var screen := Rect2(0, 0, s.W, s.H)
+		var fills: Array = c.trace.filter(func(t): return t[0] == "fill")
+		var cell: Rect2 = fills[-1][1]           # the cell under the cursor, drawn last
+		var outline: Array = c.trace.filter(func(t): return t[0] == "stroke" and t[1].size == Vector2(60, 40))
+		if faithful:
+			check(not screen.intersects(cell), "the prototype: the cursor's cell is off the screen (at y %d)" % cell.position.y)
+		else:
+			check(screen.encloses(cell), "the cursor's cell is on the screen")
+			near(cell.position.y, Editor_snap(s, 270.0 + s.cam_y) - s.cam_y, 0.01, "under the cursor")
+			check(outline.size() == 0 or screen.encloses(outline[0][1]), "and your piece's outline is too")
+		node.free()
+
+
+static func Editor_snap(s, v: float) -> float:
+	return s.Editor.snap(s, v)
+
+
+## the brush in your hand is lit — the prototype's .sel rule was outranked by
+## #edit button, so all eight looked the same
+func test_the_brush_in_hand_is_lit() -> void:
+	var Screen := load("res://ui/screen.gd")
+	for faithful in [true, false]:
+		var dev := world(faithful)
+		dev.tick(4)
+		var s = dev.sim
+		s.Editor.toggle(s, true)
+		s.ed_brush = "rock"
+		var ui = Screen.new()
+		ui.attach(s)
+		ui.paint(0.0)
+		var sel: Dictionary = ui.css.boxes.get("#edBrushes>sel", {})
+		var other: Dictionary = ui.css.boxes.get("#edBrushes>button", {})
+		check(not sel.is_empty() and not other.is_empty(), "both kinds of brush button are drawn")
+		if faithful:
+			eq(sel.color, other.color, "the prototype: the brush in hand is the colour of the rest")
+		else:
+			check(sel.color != other.color, "the brush in hand is lit (%s, the rest %s)" % [sel.color, other.color])
+		ui.free()
+
+
+# ── the record floor ──────────────────────────────────────────────────────
+
+## beat 41 asks you to read the terminals on the record floor — four logs. The
+## prototype waited for every terminal in the world, the seventeen marks in
+## the rock included (one behind spikes in the flooded pocket): read the four
+## and the story never moved again.
+func test_the_record_floor_asks_for_its_four() -> void:
+	for faithful in [true, false]:
+		var dev := Dev.new(null, faithful)
+		dev.new_game("REF")
+		dev.god()
+		dev.skip_to(41)
+		dev.warp(8840, -1106)
+		dev.tick(30)
+		dev.close_dlg()
+		var s = dev.sim
+		for t in s.terminals:
+			if t.id in ["r1", "r2", "r3", "r4"]:
+				s.Machinery.read_terminal(s, t)
+				for i in 40:
+					if not s.dlg_active:
+						break
+					dev.close_dlg()
+					dev.tick(2)
+		dev.tick(120)
+		var unread: int = s.terminals.filter(func(t): return not t.read).size()
+		if faithful:
+			check(unread >= 17, "the prototype: %d terminals elsewhere still unread" % unread)
+			eq(s.beat, 41, "the prototype: the four records read, and the story waits for ever")
+		else:
+			check(s.beat > 41, "the four records read, and the story goes on (beat %d)" % s.beat)

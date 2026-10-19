@@ -1,0 +1,910 @@
+[
+ {
+  "name": "draw-every-brush",
+  "story": true,
+  "start": "sandbox",
+  "editor": true,
+  "ops": [
+   {
+    "op": "editor",
+    "on": true
+   },
+   {
+    "op": "tick",
+    "n": 2
+   },
+   {
+    "op": "snap",
+    "label": "open"
+   },
+   {
+    "op": "press",
+    "action": "ed_1"
+   },
+   {
+    "op": "mouseWorld",
+    "x": 5900,
+    "y": -1300
+   },
+   {
+    "op": "hold",
+    "action": "ed_draw"
+   },
+   {
+    "op": "tick",
+    "n": 1
+   },
+   {
+    "op": "mouseWorld",
+    "x": 6000,
+    "y": -1260
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "release",
+    "action": "ed_draw"
+   },
+   {
+    "op": "tick",
+    "n": 2
+   },
+   {
+    "op": "snap",
+    "label": "ground"
+   },
+   {
+    "op": "press",
+    "action": "ed_2"
+   },
+   {
+    "op": "mouseWorld",
+    "x": 6020,
+    "y": -1300
+   },
+   {
+    "op": "hold",
+    "action": "ed_draw"
+   },
+   {
+    "op": "tick",
+    "n": 1
+   },
+   {
+    "op": "mouseWorld",
+    "x": 6120,
+    "y": -1280
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "release",
+    "action": "ed_draw"
+   },
+   {
+    "op": "tick",
+    "n": 2
+   },
+   {
+    "op": "snap",
+    "label": "platform"
+   },
+   {
+    "op": "press",
+    "action": "ed_3"
+   },
+   {
+    "op": "mouseWorld",
+    "x": 6140,
+    "y": -1300
+   },
+   {
+    "op": "hold",
+    "action": "ed_draw"
+   },
+   {
+    "op": "tick",
+    "n": 1
+   },
+   {
+    "op": "mouseWorld",
+    "x": 6200,
+    "y": -1240
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "release",
+    "action": "ed_draw"
+   },
+   {
+    "op": "tick",
+    "n": 2
+   },
+   {
+    "op": "snap",
+    "label": "stone"
+   },
+   {
+    "op": "press",
+    "action": "ed_4"
+   },
+   {
+    "op": "mouseWorld",
+    "x": 6220,
+    "y": -1300
+   },
+   {
+    "op": "hold",
+    "action": "ed_draw"
+   },
+   {
+    "op": "tick",
+    "n": 1
+   },
+   {
+    "op": "mouseWorld",
+    "x": 6320,
+    "y": -1280
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "release",
+    "action": "ed_draw"
+   },
+   {
+    "op": "tick",
+    "n": 2
+   },
+   {
+    "op": "snap",
+    "label": "cracked"
+   },
+   {
+    "op": "press",
+    "action": "ed_5"
+   },
+   {
+    "op": "mouseWorld",
+    "x": 6340,
+    "y": -1300
+   },
+   {
+    "op": "hold",
+    "action": "ed_draw"
+   },
+   {
+    "op": "tick",
+    "n": 1
+   },
+   {
+    "op": "mouseWorld",
+    "x": 6440,
+    "y": -1260
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "release",
+    "action": "ed_draw"
+   },
+   {
+    "op": "tick",
+    "n": 2
+   },
+   {
+    "op": "snap",
+    "label": "metal"
+   },
+   {
+    "op": "press",
+    "action": "ed_6"
+   },
+   {
+    "op": "mouseWorld",
+    "x": 6460,
+    "y": -1120
+   },
+   {
+    "op": "hold",
+    "action": "ed_draw"
+   },
+   {
+    "op": "tick",
+    "n": 1
+   },
+   {
+    "op": "mouseWorld",
+    "x": 6560,
+    "y": -1080
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "release",
+    "action": "ed_draw"
+   },
+   {
+    "op": "tick",
+    "n": 2
+   },
+   {
+    "op": "snap",
+    "label": "spikes"
+   },
+   {
+    "op": "press",
+    "action": "ed_7"
+   },
+   {
+    "op": "mouseWorld",
+    "x": 6600,
+    "y": -1160
+   },
+   {
+    "op": "hold",
+    "action": "ed_draw"
+   },
+   {
+    "op": "tick",
+    "n": 1
+   },
+   {
+    "op": "mouseWorld",
+    "x": 6640,
+    "y": -1120
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "release",
+    "action": "ed_draw"
+   },
+   {
+    "op": "tick",
+    "n": 2
+   },
+   {
+    "op": "snap",
+    "label": "deposit"
+   },
+   {
+    "op": "press",
+    "action": "ed_2"
+   },
+   {
+    "op": "mouseWorld",
+    "x": 6700,
+    "y": -1200
+   },
+   {
+    "op": "press",
+    "action": "ed_draw"
+   },
+   {
+    "op": "tick",
+    "n": 2
+   },
+   {
+    "op": "snap",
+    "label": "a click"
+   },
+   {
+    "op": "press",
+    "action": "ed_8"
+   },
+   {
+    "op": "mouseWorld",
+    "x": 5950,
+    "y": -1280
+   },
+   {
+    "op": "press",
+    "action": "ed_draw"
+   },
+   {
+    "op": "tick",
+    "n": 2
+   },
+   {
+    "op": "snap",
+    "label": "one taken away"
+   },
+   {
+    "op": "editor",
+    "on": false
+   },
+   {
+    "op": "tick",
+    "n": 90
+   },
+   {
+    "op": "snap",
+    "label": "playing on it"
+   }
+  ]
+ },
+ {
+  "name": "erase-and-put-back",
+  "story": true,
+  "start": "sandbox",
+  "editor": true,
+  "ops": [
+   {
+    "op": "editor",
+    "on": true
+   },
+   {
+    "op": "tick",
+    "n": 2
+   },
+   {
+    "op": "mouseWorld",
+    "x": 5100,
+    "y": 1110
+   },
+   {
+    "op": "press",
+    "action": "ed_erase"
+   },
+   {
+    "op": "tick",
+    "n": 1
+   },
+   {
+    "op": "snap",
+    "label": "a spike rubbed out"
+   },
+   {
+    "op": "mouseWorld",
+    "x": 6300,
+    "y": -1050
+   },
+   {
+    "op": "press",
+    "action": "ed_erase"
+   },
+   {
+    "op": "tick",
+    "n": 1
+   },
+   {
+    "op": "snap",
+    "label": "the floor rubbed out"
+   },
+   {
+    "op": "editor",
+    "on": false
+   },
+   {
+    "op": "tick",
+    "n": 60
+   },
+   {
+    "op": "snap",
+    "label": "standing on nothing"
+   },
+   {
+    "op": "editor",
+    "on": true
+   },
+   {
+    "op": "tick",
+    "n": 1
+   },
+   {
+    "op": "press",
+    "action": "ed_8"
+   },
+   {
+    "op": "mouseWorld",
+    "x": 6300,
+    "y": -1050
+   },
+   {
+    "op": "press",
+    "action": "ed_draw"
+   },
+   {
+    "op": "tick",
+    "n": 1
+   },
+   {
+    "op": "snap",
+    "label": "the floor put back"
+   },
+   {
+    "op": "mouseWorld",
+    "x": 5100,
+    "y": 1110
+   },
+   {
+    "op": "press",
+    "action": "ed_draw"
+   },
+   {
+    "op": "tick",
+    "n": 1
+   },
+   {
+    "op": "snap",
+    "label": "the spike put back"
+   },
+   {
+    "op": "mouseWorld",
+    "x": 6300,
+    "y": -1050
+   },
+   {
+    "op": "press",
+    "action": "ed_erase"
+   },
+   {
+    "op": "tick",
+    "n": 1
+   },
+   {
+    "op": "press",
+    "action": "ed_1"
+   },
+   {
+    "op": "mouseWorld",
+    "x": 6000,
+    "y": -1200
+   },
+   {
+    "op": "hold",
+    "action": "ed_draw"
+   },
+   {
+    "op": "tick",
+    "n": 1
+   },
+   {
+    "op": "mouseWorld",
+    "x": 6100,
+    "y": -1160
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "release",
+    "action": "ed_draw"
+   },
+   {
+    "op": "tick",
+    "n": 2
+   },
+   {
+    "op": "edClear"
+   },
+   {
+    "op": "tick",
+    "n": 1
+   },
+   {
+    "op": "snap",
+    "label": "cleared"
+   },
+   {
+    "op": "editor",
+    "on": false
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "snap",
+    "label": "as it was"
+   }
+  ]
+ },
+ {
+  "name": "pan-and-grid",
+  "story": true,
+  "start": "sandbox",
+  "editor": true,
+  "ops": [
+   {
+    "op": "editor",
+    "on": true
+   },
+   {
+    "op": "tick",
+    "n": 2
+   },
+   {
+    "op": "hold",
+    "action": "right"
+   },
+   {
+    "op": "tick",
+    "n": 120
+   },
+   {
+    "op": "release",
+    "action": "right"
+   },
+   {
+    "op": "snap",
+    "label": "panned east"
+   },
+   {
+    "op": "hold",
+    "action": "ed_up"
+   },
+   {
+    "op": "tick",
+    "n": 60
+   },
+   {
+    "op": "release",
+    "action": "ed_up"
+   },
+   {
+    "op": "snap",
+    "label": "panned up"
+   },
+   {
+    "op": "press",
+    "action": "ed_grid_up"
+   },
+   {
+    "op": "press",
+    "action": "ed_grid_up"
+   },
+   {
+    "op": "press",
+    "action": "ed_grid_up"
+   },
+   {
+    "op": "press",
+    "action": "ed_grid_down"
+   },
+   {
+    "op": "tick",
+    "n": 1
+   },
+   {
+    "op": "snap",
+    "label": "grid 30"
+   },
+   {
+    "op": "mouseWorld",
+    "x": 6000,
+    "y": -1250
+   },
+   {
+    "op": "hold",
+    "action": "ed_draw"
+   },
+   {
+    "op": "tick",
+    "n": 1
+   },
+   {
+    "op": "mouseWorld",
+    "x": 6085,
+    "y": -1190
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "release",
+    "action": "ed_draw"
+   },
+   {
+    "op": "tick",
+    "n": 2
+   },
+   {
+    "op": "snap",
+    "label": "drawn on 30"
+   },
+   {
+    "op": "press",
+    "action": "ed_grid_down"
+   },
+   {
+    "op": "press",
+    "action": "ed_grid_down"
+   },
+   {
+    "op": "press",
+    "action": "ed_grid_down"
+   },
+   {
+    "op": "press",
+    "action": "ed_grid_down"
+   },
+   {
+    "op": "press",
+    "action": "ed_grid_down"
+   },
+   {
+    "op": "press",
+    "action": "ed_grid_down"
+   },
+   {
+    "op": "press",
+    "action": "ed_grid_down"
+   },
+   {
+    "op": "press",
+    "action": "ed_grid_down"
+   },
+   {
+    "op": "tick",
+    "n": 1
+   },
+   {
+    "op": "snap",
+    "label": "grid at its least"
+   },
+   {
+    "op": "press",
+    "action": "ed_grid_up"
+   },
+   {
+    "op": "press",
+    "action": "ed_grid_up"
+   },
+   {
+    "op": "press",
+    "action": "ed_grid_up"
+   },
+   {
+    "op": "press",
+    "action": "ed_grid_up"
+   },
+   {
+    "op": "press",
+    "action": "ed_grid_up"
+   },
+   {
+    "op": "press",
+    "action": "ed_grid_up"
+   },
+   {
+    "op": "press",
+    "action": "ed_grid_up"
+   },
+   {
+    "op": "press",
+    "action": "ed_grid_up"
+   },
+   {
+    "op": "press",
+    "action": "ed_grid_up"
+   },
+   {
+    "op": "press",
+    "action": "ed_grid_up"
+   },
+   {
+    "op": "press",
+    "action": "ed_grid_up"
+   },
+   {
+    "op": "press",
+    "action": "ed_grid_up"
+   },
+   {
+    "op": "press",
+    "action": "ed_grid_up"
+   },
+   {
+    "op": "press",
+    "action": "ed_grid_up"
+   },
+   {
+    "op": "press",
+    "action": "ed_grid_up"
+   },
+   {
+    "op": "press",
+    "action": "ed_grid_up"
+   },
+   {
+    "op": "press",
+    "action": "ed_grid_up"
+   },
+   {
+    "op": "press",
+    "action": "ed_grid_up"
+   },
+   {
+    "op": "press",
+    "action": "ed_grid_up"
+   },
+   {
+    "op": "press",
+    "action": "ed_grid_up"
+   },
+   {
+    "op": "tick",
+    "n": 1
+   },
+   {
+    "op": "snap",
+    "label": "grid at its most"
+   },
+   {
+    "op": "hold",
+    "action": "left"
+   },
+   {
+    "op": "tick",
+    "n": 30
+   },
+   {
+    "op": "release",
+    "action": "left"
+   },
+   {
+    "op": "editor",
+    "on": false
+   },
+   {
+    "op": "tick",
+    "n": 120
+   },
+   {
+    "op": "snap",
+    "label": "back to the player"
+   }
+  ]
+ },
+ {
+  "name": "copy-the-map",
+  "story": true,
+  "start": "sandbox",
+  "editor": true,
+  "ops": [
+   {
+    "op": "editor",
+    "on": true
+   },
+   {
+    "op": "tick",
+    "n": 2
+   },
+   {
+    "op": "press",
+    "action": "ed_2"
+   },
+   {
+    "op": "mouseWorld",
+    "x": 6020,
+    "y": -1300
+   },
+   {
+    "op": "hold",
+    "action": "ed_draw"
+   },
+   {
+    "op": "tick",
+    "n": 1
+   },
+   {
+    "op": "mouseWorld",
+    "x": 6120,
+    "y": -1280
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "release",
+    "action": "ed_draw"
+   },
+   {
+    "op": "tick",
+    "n": 2
+   },
+   {
+    "op": "press",
+    "action": "ed_6"
+   },
+   {
+    "op": "mouseWorld",
+    "x": 6460,
+    "y": -1120
+   },
+   {
+    "op": "hold",
+    "action": "ed_draw"
+   },
+   {
+    "op": "tick",
+    "n": 1
+   },
+   {
+    "op": "mouseWorld",
+    "x": 6560,
+    "y": -1080
+   },
+   {
+    "op": "tick",
+    "n": 3
+   },
+   {
+    "op": "release",
+    "action": "ed_draw"
+   },
+   {
+    "op": "tick",
+    "n": 2
+   },
+   {
+    "op": "mouseWorld",
+    "x": 5100,
+    "y": 1110
+   },
+   {
+    "op": "press",
+    "action": "ed_erase"
+   },
+   {
+    "op": "tick",
+    "n": 1
+   },
+   {
+    "op": "edCopy"
+   },
+   {
+    "op": "tick",
+    "n": 1
+   },
+   {
+    "op": "snap",
+    "label": "copied"
+   },
+   {
+    "op": "editor",
+    "on": false
+   },
+   {
+    "op": "tick",
+    "n": 1
+   },
+   {
+    "op": "snap",
+    "label": "closed"
+   },
+   {
+    "op": "editor",
+    "on": true
+   },
+   {
+    "op": "tick",
+    "n": 1
+   },
+   {
+    "op": "snap",
+    "label": "open again, nothing copied"
+   }
+  ]
+ }
+]

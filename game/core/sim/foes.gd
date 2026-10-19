@@ -382,7 +382,7 @@ static func warn(s, x: float, y: float, w: float, h: float, dur: float, dmg: flo
 		col := "#ff4d6d", steal := 0) -> void:
 	s.warns.append({"x": x, "y": y, "w": w, "h": h, "t": 0.0, "dur": dur, "dmg": dmg,
 		"col": col if col else "#ff4d6d", "steal": steal if steal else 0, "fired": 0.0})
-	s.sfx("warn")
+	s.sfx("warn:%s" % str(dur))
 
 
 static func update_warns(s, dt: float) -> void:

@@ -26,7 +26,7 @@ static func spike_bite(s) -> int:
 static func near_hazard(s, x: float, y: float, pad: float) -> bool:
 	var box := {"x": x - pad, "y": y - pad, "w": s.player.w + pad * 2, "h": s.player.h + pad * 2}
 	for hz in s.hazards:
-		if s.overlap(box, hz):
+		if not s.erased(hz) and s.overlap(box, hz):
 			return true
 	return false
 
@@ -54,7 +54,7 @@ static func touch_hazards(s) -> void:
 	if p.iframe > 0 or p.dead > 0:
 		return
 	for hz in s.hazards:
-		if not s.overlap(p, hz):
+		if s.erased(hz) or not s.overlap(p, hz):
 			continue
 		var cx: float = hz.x + hz.w / 2
 		_combat().hurt_player(s, maxf(1, ceilf(p.maxhp * hz.bite)) if hz.get("bite", 0) else spike_bite(s), cx)
@@ -137,7 +137,7 @@ static func crack_deposit(s, d: Dictionary, dmg: float, dir: float) -> void:
 	d.hp -= dmg
 	d.flash = 0.16
 	s.shake_it(5, 0.14)
-	s.sfx("deposit_crack")
+	s.sfx("deposit_crack:%s" % str(d.maxhp - d.hp))
 	for i in 8:
 		s.P(d.x + d.w / 2 + s.rnd(-12, 12), d.y + d.h / 2 + s.rnd(-12, 12),
 			s.rnd(-140, 140) + dir * 90, s.rnd(-160, 10), s.rnd(0.3, 0.7), s.rnd(2, 4), "#9fe8ff", 420)
@@ -219,6 +219,7 @@ static func touch_node(s, n: Dictionary) -> void:
 		s.P(n.x + cos(a) * 20, n.y - 34 + sin(a) * 20, cos(a) * s.rnd(40, 180), s.rnd(-260, -60),
 			s.rnd(0.5, 1.1), s.rnd(2, 5), "#8fe7ff" if s.fxr() < 0.5 else "#eafdff", 120)
 	s.sfx("node_first" if first else "node")
+	s.flash_screen(0.18)
 	var reformed := 0
 	for i in range(s.respawn_queue.size() - 1, -1, -1):
 		var q: Dictionary = s.respawn_queue[i]
@@ -456,6 +457,9 @@ static func update_memory(s, dt: float) -> void:
 	if s.memory.alarm <= 0:
 		s.memory.alarm = 0.92
 		s.sfx("alarm")
+		s.later(0.19, func(s2):
+			if s2.memory != null:
+				s2.sfx("alarm2"))
 
 
 # ═══ talking ══════════════════════════════════════════════════════════════

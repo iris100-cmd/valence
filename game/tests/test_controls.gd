@@ -22,11 +22,37 @@ func tap(code: Key) -> void:
 	await frames(2)
 
 
+func click(at: Vector2) -> void:
+	var e := InputEventMouseButton.new()
+	e.button_index = MOUSE_BUTTON_LEFT
+	e.position = at
+	e.global_position = at
+	e.pressed = true
+	Input.parse_input_event(e)
+	Input.flush_buffered_events()
+	e = e.duplicate()
+	e.pressed = false
+	Input.parse_input_event(e)
+	Input.flush_buffered_events()
+
+
 func test_keys_reach_the_game() -> void:
 	var main := Main.instantiate()
+	main.store = preload("res://core/sim/saves.gd").MemoryStore.new()   # never the player's own files
 	tree.root.add_child(main)
 	await frames(2)
 	var sim = main.sim
+	check(sim.state == "title", "it opens on the title card")
+	# SANDBOX, clicked where the title card drew it
+	var b: Dictionary = main.screen.css.boxes.get("#sandbox", {})
+	if not check(not b.is_empty(), "the title card has a SANDBOX button"):
+		main.queue_free()
+		return
+	# (in window coordinates, as the OS would send it: the view is scaled to the window)
+	click(tree.root.get_final_transform() * Vector2(b.x + b.w / 2, b.y + b.h / 2))
+	await frames(2)
+	check(sim.state == "play" and sim.profile == "SANDBOX", "clicking SANDBOX starts the sandbox")
+	sim.story_on = false          # its beat-41 conversation would freeze the T warp below
 	var p = sim.player
 	await frames(30)                           # land on the works floor
 	check(p.grounded, "standing at the start")
@@ -87,8 +113,12 @@ func test_keys_reach_the_game() -> void:
 func test_everything_you_do_is_on_a_controller() -> void:
 	const Controls := preload("res://core/controls.gd")
 	Controls.install()
+	# the desk's own: the map editor is drawn with a mouse (its keys with it),
+	# and mute is a keyboard's M
 	var desk := ["editor", "mute"]
-	var needed: Array = Controls.SIM_ACTIONS.filter(func(a): return (not a.begins_with("swap_") or a == "swap_next") and not desk.has(a)) + ["light", "heavy"]
+	var pad_too := func(a: String) -> bool:
+		return (not a.begins_with("swap_") or a == "swap_next") and not desk.has(a) and not a.begins_with("ed_")
+	var needed: Array = Controls.SIM_ACTIONS.filter(pad_too) + ["light", "heavy"]
 	var missing: Array = needed.filter(func(a): return not InputMap.action_get_events(a).any(
 		func(ev): return ev is InputEventJoypadButton or ev is InputEventJoypadMotion))
 	eq(missing, [], "actions with no controller button (of %d)" % needed.size())

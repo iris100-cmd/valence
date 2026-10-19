@@ -15,6 +15,7 @@ const Story := preload("res://core/sim/story.gd")
 class MemoryStore:
 	extends RefCounted
 	var all := {}
+	var map: Array = []
 
 	func read_all() -> Dictionary:
 		return all.duplicate(true)
@@ -23,14 +24,25 @@ class MemoryStore:
 		all = o.duplicate(true)
 		return true
 
+	## the map editor's pieces, which the prototype kept apart from the files
+	## (valence.usermap.v1): a map you drew is the same in every file
+	func read_map() -> Array:
+		return map.duplicate(true)
+
+	func write_map(a: Array) -> bool:
+		map = a.duplicate(true)
+		return true
+
 
 ## files on disk, in one JSON file — what the game gets
 class FileStore:
 	extends RefCounted
 	var path := "user://saves.json"
+	var map_path := "user://usermap.json"
 
-	func _init(p := "user://saves.json") -> void:
+	func _init(p := "user://saves.json", m := "user://usermap.json") -> void:
 		path = p
+		map_path = m
 
 	func read_all() -> Dictionary:
 		if not FileAccess.file_exists(path):
@@ -43,6 +55,19 @@ class FileStore:
 		if f == null:
 			return false
 		f.store_string(JSON.stringify(o, " "))
+		return true
+
+	func read_map() -> Array:
+		if not FileAccess.file_exists(map_path):
+			return []
+		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(map_path))
+		return parsed if parsed is Array else []
+
+	func write_map(a: Array) -> bool:
+		var f := FileAccess.open(map_path, FileAccess.WRITE)
+		if f == null:
+			return false
+		f.store_string(JSON.stringify(a))
 		return true
 
 

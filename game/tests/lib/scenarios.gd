@@ -8,14 +8,46 @@ extends RefCounted
 const Story := preload("res://core/sim/story.gd")
 const Dev := preload("res://dev/dev.gd")
 const Sim := preload("res://core/sim/sim.gd")
+const Screen := preload("res://ui/screen.gd")
+const Sounds := preload("res://core/sounds.gd")
 
 var dev: Dev
 var ticks := 0
+var sounds: Array = []      # [tick, "blip", …] — the calls the prototype's synth would have had
+var flashes: Array = []     # [tick, alpha]
+var _flash_n := 0
 
 
+## Ticks one at a time, so every sound is put down against the tick it came
+## on — the prototype's log counts the same way (reference/lib/proto.js):
+## anything an op does between ticks belongs to the tick before.
 func tick(n := 1) -> void:
-	dev.tick(n)
-	ticks += n
+	for i in n:
+		listen()
+		dev.tick(1)
+		ticks += 1
+		listen()
+
+
+## what the sim has said since the last look, as the prototype's synth calls
+func listen() -> void:
+	var s := dev.sim
+	for name in s.sounds:
+		var calls := Sounds.calls(name)
+		if calls.is_empty():
+			calls = [["unknown", name]]          # a name the table hasn't got shows up as itself
+		for c in calls:
+			sounds.append([ticks] + c.map(r4))
+	s.sounds.clear()
+	# (two level-ups in one tick are two flashes, at the same brightness)
+	var n: int = s.flash.get("n", 0)
+	for k in n - _flash_n:
+		flashes.append([ticks, r4(s.flash.a)])
+	_flash_n = n
+
+
+static func r4(v: Variant) -> Variant:
+	return floorf(v * 1e4 + 0.5) / 1e4 if (v is float or v is int) else v
 
 
 func key(action: String, down: bool) -> void:
@@ -36,6 +68,8 @@ static func st(o: Dictionary) -> Dictionary:
 
 var world := false
 var story := false
+var editor := false
+var screen: Screen = null           # the interface, for 'ui' snapshots
 
 
 ## ticks for a wait the prototype's real-time tests wrote in milliseconds
@@ -56,7 +90,12 @@ func snap(label: String) -> Dictionary:
 	if s.boss != null:
 		b = {"who": s.boss.who, "hp": r2(s.boss.hp), "state": s.boss.state, "x": r2(s.boss.x), "y": r2(s.boss.y),
 			"dead": s.boss.dead}
-	var out := {"label": label, "t": ticks,
+	listen()
+	var snd := sounds
+	var fl := flashes
+	sounds = []
+	flashes = []
+	var out := {"label": label, "t": ticks, "sounds": snd, "flashes": fl,
 		"player": {"x": r2(p.x), "y": r2(p.y), "vx": r2(p.vx), "vy": r2(p.vy), "hp": r2(p.hp), "maxhp": p.maxhp,
 			"face": p.face, "form": p.form, "dead": p.dead > 0, "st": st(p.st), "who": s.party[s.active]},
 		"hps": hps, "lvls": lvls, "xp": s.xp_tally, "kills": s.kill_tally, "electrons": s.electrons, "hplus": s.hplus,
@@ -100,6 +139,15 @@ func snap(label: String) -> Dictionary:
 			"terminals": s.terminals.size(),
 			"dlg": s.dlg_active, "line": ("%s:%d" % [s.d_line[0], s.d_chars]) if (s.dlg_active and s.d_line != null) else null,
 			"swaps": s.swap_count, "moved": floorf(s.moved_dist + 0.5), "cp": [r2(s.checkpoint.x), r2(s.checkpoint.y)]}
+	if editor:
+		out.editor = {"editing": s.editing, "brush": s.ed_brush, "grid": s.grid,
+			"drag": [s.ed_drag.x0, s.ed_drag.y0] if s.ed_drag != null else null,
+			"map": s.user_map.map(func(m): return [m.t, m.x, m.y, m.w, m.h]), "erased": s.erase_keys.keys(),
+			"solids": s.all_solids().size(),
+			"user": s.user_solids.map(func(u): return [u.x, u.y, u.w, u.h, u.oneway, u.rock, u.works, u.crumble]),
+			"hazards": s.hazards.filter(func(h): return not s.erased(h)).size(), "deposits": s.deposits.size(),
+			"pos": s.ed_pos, "count": s.Editor.count_text(s), "out": s.ed_out, "stored": s.store.read_map().size(),
+			"cam": r2(s.cam), "camY": r2(s.cam_y)}
 	return out
 
 
@@ -140,10 +188,15 @@ func become(id: String) -> void:
 func run(sc: Dictionary) -> Array:
 	world = sc.get("world", false)
 	story = sc.get("story", false)
+	editor = sc.get("editor", false)
 	dev = Dev.new(null, true)      # faithful: the prototype exactly
 	dev.sim.const_random = sc.get("random", 0.5)
 	if story and sc.get("start", "") == "sandbox":
 		dev.sim.start_sandbox()          # the SANDBOX button, then thirty ticks, as proto.js's sandbox()
+		# and the click on it, which the prototype's page also took as a swing
+		# (its mousedown reached the game: Aqua lunged 1.58px on the first
+		# tick). The port's interface eats the click (main.gd); faithful is this.
+		dev.sim.input.set_action("light", false, true)
 		dev.tick(30)
 	elif story and sc.get("start", "") == "title":
 		dev.sim.state = "title"
@@ -156,7 +209,11 @@ func run(sc: Dictionary) -> Array:
 	else:
 		dev.sandbox()
 		clean(dev.sim, sc.get("world", false))
+	if editor:
+		dev.sim.ed_mouse = Vector2.ZERO
 	ticks = 0
+	dev.sim.sounds.clear()
+	_flash_n = dev.sim.flash.get("n", 0)
 	var out: Array = []
 	var s := dev.sim
 	for o in sc.ops:
@@ -266,6 +323,31 @@ func run(sc: Dictionary) -> Array:
 				s.load_game(o.get("name", "REF"))
 				s.start_game(true)
 			"storybot": out.append_array(_storybot())
+			# ── the map editor ──
+			"editor": s.Editor.toggle(s, o.get("on"))
+			"mouse": s.ed_mouse = Vector2(o.x, o.y)
+			"mouseWorld": s.ed_mouse = Vector2(o.x - s.cam, o.y - s.cam_y)
+			"edCopy": s.Editor.copy_map(s)
+			"edClear": s.Editor.clear_edits(s)
+			"ui": out.append({"label": o.label, "t": ticks, "ui": ui_layout()})
+	if screen != null:
+		screen.free()
+		screen = null
+	return out
+
+
+## the interface laid out in this state, the CSS transitions run to rest — as
+## the prototype's runner waits 1.3s before it reads the page
+func ui_layout() -> Dictionary:
+	if screen == null:
+		screen = Screen.new()
+		screen.attach(dev.sim)
+	screen.paint(0.0)
+	screen.paint(1.3)
+	var out := {}
+	for k in screen.css.boxes:
+		var b: Dictionary = screen.css.boxes[k]
+		out[k] = {"x": b.x, "y": b.y, "w": b.w, "h": b.h, "op": b.op, "text": b.text, "color": b.color, "font": b.font}
 	return out
 
 

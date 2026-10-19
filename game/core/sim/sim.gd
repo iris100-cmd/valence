@@ -184,8 +184,20 @@ var summon_open := false
 var party_menu_open := false
 var bond_open := false
 var bond_index := 0
-var editing := false
 var muted := false
+
+# ── the map editor — editor.gd ──────────────────────────────────────────
+var editing := false
+var user_map: Array = []          # what you drew, {t, x, y, w, h}, and what you rubbed out (t "erase")
+var user_solids: Array = []       # the ground in it
+var erase_keys := {}              # "x,y,w,h" of every built-in piece rubbed out
+var grid := 20
+var ed_brush := "solid"
+var ed_drag: Variant = null       # where a drag started, snapped
+var ed_mouse := Vector2.ZERO      # the pointer, in the view (the prototype's mouse.sx, sy)
+var ed_out: Variant = null        # COPY THE MAP's text, while it is showing
+var ed_pos := "—"                 # where the pointer was, the last tick the editor ran
+var ed_out_focus := false         # the copied text is focused and selected, as the copy left it
 
 # ── saves — saves.gd ────────────────────────────────────────────────────
 var profile := ""
@@ -457,7 +469,7 @@ func sfx(name: String) -> void:
 
 ## the white flash over everything (#flash): it jumps to `a` and fades
 func flash_screen(a: float) -> void:
-	flash = {"a": a, "at": time}
+	flash = {"a": a, "at": time, "n": int(flash.get("n", 0)) + 1}   # n: how many there have been
 
 
 ## one of the HUD's little animations: the tile shaking, the electron count
@@ -530,6 +542,11 @@ func all_solids() -> Array:
 	var list: Array = solids
 	if crumbled_out:
 		list = solids.filter(func(s): return not (s.crumble and s.gone > 0))
+	# the map editor's: what you rubbed out is gone, what you drew is in
+	if not erase_keys.is_empty():
+		list = list.filter(func(s): return not erase_keys.has(rect_key(s)))
+	if not user_solids.is_empty():
+		list = list + user_solids.filter(func(s): return not (s.crumble and s.gone > 0))
 	var extra: Array = []
 	for d in doors:
 		if not d.open:
@@ -542,6 +559,21 @@ func all_solids() -> Array:
 	if works_gate:
 		extra.append(WORKS_GATE)
 	return list + extra if extra.size() else list
+
+
+## a rectangle as the editor names it: "x,y,w,h", the way JavaScript wrote
+## the numbers — 460, not the 460.0 a float prints as here
+static func rect_key(r) -> String:
+	return "%s,%s,%s,%s" % [js_num(r.x), js_num(r.y), js_num(r.w), js_num(r.h)]
+
+
+static func js_num(v: float) -> String:
+	return str(int(v)) if v == floorf(v) and absf(v) < 1e15 else str(v)
+
+
+## rubbed out in the editor
+func erased(r) -> bool:
+	return not erase_keys.is_empty() and erase_keys.has(rect_key(r))
 
 
 static func overlap(a, b) -> bool:
@@ -641,12 +673,13 @@ func update_crumbles(dt: float) -> void:
 	# A cracked ledge is meant to punish RESTING on it, not opening a menu.
 	# Any frame the game spent paused hands back a full window, so you are
 	# never dumped off a ledge the moment you finish bonding.
+	var all: Array = solids if user_solids.is_empty() else solids + user_solids
 	if was_paused:
 		was_paused = false
-		for s in solids:
+		for s in all:
 			if s.crumble and s.gone <= 0:
 				s.t = 0.0
-	for s in solids:
+	for s in all:
 		if not s.crumble:
 			continue
 		if s.gone > 0:
@@ -680,7 +713,7 @@ func update_crumbles(dt: float) -> void:
 
 
 func reset_crumbles() -> void:
-	for s in solids:
+	for s in (solids if user_solids.is_empty() else solids + user_solids):
 		if s.crumble:
 			s.gone = 0.0
 			s.t = 0.0
@@ -1147,6 +1180,17 @@ func step(dt: float) -> void:
 
 
 func update_camera(dt: float) -> void:
+	# AMENDMENT — the map editor's camera stays where you pan it. The
+	# prototype ran the follow every frame, editing or not, so it dragged the
+	# view back to the player against the pan: holding D for two seconds
+	# moved it 105px of the 1400 asked for, and it drifted home when you let
+	# go — you could only ever draw within a screen of where you stood.
+	if editing and not faithful:
+		if shake_t > 0:
+			shake_t -= dt
+		else:
+			shake = lerpf(shake, 0.0, 1.0 - pow(0.0001, dt))
+		return
 	var target_cam := clampf(player.x + 11 - W / 2 + player.face * 40, 0, WORLD_W - W)
 	cam = target_cam if state == "title" else lerpf(cam, target_cam, 1.0 - pow(0.0016, dt))
 	# vertical: hold still through normal play, follow when you climb or drop
@@ -1323,6 +1367,13 @@ func setup_sandbox() -> void:
 	safe_spot = {"x": float(sb.safeSpot.x), "y": float(sb.safeSpot.y)} if sb.safeSpot != null else null
 	grate_hinted = sb.grateHinted
 	slip_t = sb.slipT
+	# the place's name went up on the first of those thirty ticks
+	area_key = sb.areaKey
+	area_t = sb.areaT
+	area_now = null
+	for z in AREAS:
+		if z.key == area_key and area_t > 0:
+			area_now = z
 	sync_active()
 	player.x = 6300.0
 	player.y = WORKS_Y - 26

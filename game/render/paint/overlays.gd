@@ -102,7 +102,8 @@ static func draw_map(v: View) -> void:
 		clipped.call(Rect2(mx.call(s2.x), my.call(s2.y), maxf(1.2, s2.w * sc), maxf(1.2, s2.h * sc)))
 	c.fill_style = "#b9d6df"
 	for hz in sim.hazards:
-		clipped.call(Rect2(mx.call(hz.x), my.call(hz.y), maxf(1, hz.w * sc), 2))
+		if not sim.erased(hz):
+			clipped.call(Rect2(mx.call(hz.x), my.call(hz.y), maxf(1, hz.w * sc), 2))
 	for n in sim.nodes:
 		c.fill_style = "#ffcf7a" if n.lit else "rgba(255,207,122,.35)"
 		var nx: float = mx.call(n.x)

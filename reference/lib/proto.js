@@ -53,6 +53,23 @@ window.__REF = (() => {
     },
     run(src){ return safe(eval(src)); },
     keys, pressed, released,
+    /* every sound the game makes, once listen() has replaced its synth: the
+       tick it came on, then blip(freq, dur, type, vol, slide) or noise(dur, vol)
+       with exactly the arguments it was called with. The white flash too,
+       which is the same kind of thing — a moment, not a state. */
+    frame: 0,
+    sounds: [],
+    flashes: [],
+    listen(){
+      const R = window.__REF;
+      if (R.listening) return 0;
+      R.listening = true;
+      blip = (...a) => { if (!muted) R.sounds.push([R.frame, 'blip', ...a]); };
+      noise = (...a) => { if (!muted) R.sounds.push([R.frame, 'noise', ...a]); };
+      const fs = flashScreen;
+      flashScreen = a => { R.flashes.push([R.frame, a]); fs(a); };
+      return 0;
+    },
     /* Every frame gets the identical dt: the game computes dt as
        (now - last) / 1000, so pinning last to 0 and now to 1000/60 gives
        exactly (1000/60)/1000 every time. A running clock doesn't — the same
@@ -63,6 +80,7 @@ window.__REF = (() => {
        game/dev/dev.gd steps the port with the same expression. */
     tick(n){
       for (let i = 0; i < (n || 1); i++){
+        window.__REF.frame++;
         if (window.__CLOCK) window.__CLOCK.advance(1000 / 60);
         last = 0; step(1000 / 60);
       }

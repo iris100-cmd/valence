@@ -196,6 +196,12 @@ Playing it: the title card is the prototype's — type a name and NEW FILE (or E
 - Export to both phones. There are no touch controls yet, so drive it with a Bluetooth controller or the playthrough bot.
 - Measure frame rate in the heaviest scenes; choose the renderer (Godot's *Compatibility* renderer reaches the most Android phones; *Mobile* is newer) on the numbers.
 
+Progress:
+
+- **Android is set up and proved** (2026-10-18): Java 17 and the Android SDK Godot 4.7 asks for (platform-tools, build-tools 35.0.1 and 36.0.0, platform 35, NDK r28b, CMake 3.10.2) are installed under `~/Library/Android/sdk`, with Godot's 4.7.2 export templates (checksum checked against the release's). `game/export_presets.cfg` has an Android preset — arm64, immersive, the data files included, package `com.iris100.valence`. The debug APK builds, signs and verifies, and on an emulated Pixel 7 (Android 16, software GL) it opens on the title card and SANDBOX starts the game at 20:9, no errors in the log. Emulator frame rates mean nothing; the real numbers come from the phones.
+- **iOS is waiting on Xcode**, which needs your Apple ID to install.
+- Still to do before a real install: a project icon (the export warns without one).
+
 ### Milestone 1 is done when
 
 1. every ported test passes headless,

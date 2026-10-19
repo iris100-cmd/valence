@@ -140,7 +140,10 @@ npm run data              # copy reference/ tables into game/data/
 npm run test:proto        # the prototype: town + reach + moves + levels (~3 min)
 node prototype/tests/<name>.js
 npm run reference         # re-extract reference/ — only if the prototype changes, which it shouldn't
+godot --headless --path game --export-debug "Android" ../build/export/valence-debug.apk   # a phone build
 ```
+
+Android: the SDK is in `~/Library/Android/sdk` (adb is in its `platform-tools/`), Java 17 is Homebrew's `openjdk@17` (keg-only — set `JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home` for the SDK's own tools). An emulated Pixel 7 is the AVD `valence`: `emulator -avd valence -no-window -gpu swiftshader_indirect`, then `adb install -r` and `adb shell am start -n com.iris100.valence/com.godot.game.GodotAppLauncher`. It proves a build runs; its frame rate proves nothing.
 
 `npm test` runs `tools/godot-test.js`, which also fails the run on any script error or engine `ERROR:` in Godot's log — Godot prints those and carries on, so its exit code alone can't be trusted. Run `godot --headless --path game --import` once after adding assets (fonts etc.).
 

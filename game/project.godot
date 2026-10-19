@@ -31,3 +31,6 @@ common/physics_ticks_per_second=60
 ; provisional: reaches the most Android phones; stage 5 chooses on measured numbers
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+; phones' texture formats, which an Android export won't go without (the
+; game draws in code; this only changes how imports are stored)
+textures/vram_compression/import_etc2_astc=true

@@ -143,9 +143,9 @@ async function prototypeShots(){
   await p.close();
 }
 
-function godotShots(){
+function godotShots(extra = {}){
   const spec = path.join(OUT, 'spec.json');
-  fs.writeFileSync(spec, JSON.stringify({ out: OUT, spots: SPOTS }, null, 1));
+  fs.writeFileSync(spec, JSON.stringify({ out: OUT, spots: SPOTS, ...extra }, null, 1));
   const r = spawnSync(GODOT, ['--path', path.resolve(__dirname, '..', 'game'), '--', '--shots=' + spec],
                       { encoding: 'utf8', timeout: 120000 });
   const errs = (r.stdout + r.stderr).split('\n').filter(l => /ERROR|SCRIPT ERROR/.test(l));
@@ -153,17 +153,19 @@ function godotShots(){
   return r.status;
 }
 
-/* compare in a browser page: it already decodes PNGs and has canvases */
-async function compare(){
+/* compare in a browser page: it already decodes PNGs and has canvases.
+   By default the prototype's frames against the port's; `a` and `b` name
+   other pairs. */
+async function compare(a_ = 'proto', b_ = 'godot', labels = ['prototype', 'godot'], tag = ''){
   const b = await chromium.launch();
   const page = await b.newPage();
   const report = [];
   for (const s of SPOTS){
-    const a = fs.readFileSync(path.join(OUT, s.name + '.proto.png')).toString('base64');
-    const gp = path.join(OUT, s.name + '.godot.png');
+    const a = fs.readFileSync(path.join(OUT, `${s.name}.${a_}.png`)).toString('base64');
+    const gp = path.join(OUT, `${s.name}.${b_}.png`);
     if (!fs.existsSync(gp)){ report.push({ name: s.name, missing: true }); continue; }
     const g = fs.readFileSync(gp).toString('base64');
-    const r = await page.evaluate(async ([a, g]) => {
+    const r = await page.evaluate(async ([a, g, labels]) => {
       const load = src => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.src = 'data:image/png;base64,' + src; });
       const [ia, ig] = await Promise.all([load(a), load(g)]);
       const W = 960, H = 540;
@@ -175,21 +177,22 @@ async function compare(){
       ox.fillStyle = '#000'; ox.fillRect(0, 0, W * 2, H * 2);
       ox.drawImage(ia, 0, 0, W, H); ox.drawImage(ig, W, 0, W, H);
       const diff = ox.createImageData(W, H);
-      let sum = 0, off = 0;
+      let sum = 0, off = 0, any = 0, max = 0;
       for (let i = 0; i < da.data.length; i += 4){
         const d = Math.max(Math.abs(da.data[i] - dg.data[i]), Math.abs(da.data[i+1] - dg.data[i+1]),
                            Math.abs(da.data[i+2] - dg.data[i+2]));
-        sum += d; if (d > 48) off++;
+        sum += d; if (d > 48) off++; if (d > 0) any++; if (d > max) max = d;
         const k = Math.min(255, d * 3);
         diff.data[i] = k; diff.data[i+1] = k * .35; diff.data[i+2] = 255 - k; diff.data[i+3] = 255;
       }
       ox.putImageData(diff, 0, H);
       ox.fillStyle = '#fff'; ox.font = '20px monospace';
-      ox.fillText('prototype', 12, 26); ox.fillText('godot', W + 12, 26); ox.fillText('difference', 12, H + 26);
-      return { mean: sum / (W * H), off: off / (W * H), png: out.toDataURL('image/png') };
-    }, [a, g]);
-    fs.writeFileSync(path.join(OUT, s.name + '.compare.png'), Buffer.from(r.png.split(',')[1], 'base64'));
-    report.push({ name: s.name, meanDiff: +r.mean.toFixed(2), pixelsOff: +(r.off * 100).toFixed(2) });
+      ox.fillText(labels[0], 12, 26); ox.fillText(labels[1], W + 12, 26); ox.fillText('difference', 12, H + 26);
+      return { mean: sum / (W * H), off: off / (W * H), any, max, png: out.toDataURL('image/png') };
+    }, [a, g, labels]);
+    fs.writeFileSync(path.join(OUT, `${s.name}.compare${tag}.png`), Buffer.from(r.png.split(',')[1], 'base64'));
+    report.push({ name: s.name, meanDiff: +r.mean.toFixed(2), pixelsOff: +(r.off * 100).toFixed(2),
+                  pixelsDiffer: r.any, maxDiff: r.max });
   }
   await b.close();
   return report;
@@ -251,5 +254,62 @@ async function wideShots(){
       `${r.name.padEnd(15)}${String(r.meanDiff).padStart(10)}       ${String(r.pixelsOff).padStart(8)}%   ${ok ? 'PASS' : 'FAIL'}`);
   }
   console.log(`limits: mean ≤ ${MAX_MEAN}, pixels off ≤ ${MAX_OFF}% | godot exit ${status} | images in ${path.relative(process.cwd(), OUT)}`);
+  if (!process.env.SKIP_KEPT) bad = (await keptMatchesLive()) || bad;
+  if (!process.env.SKIP_SHADER) bad = (await shaderMatchesCpu()) || bad;
   process.exit(bad ? 1 : 0);
 })();
+
+/* The ground is drawn once and kept, then only moved with the camera
+   (game/render/view.gd, View.kept). That must change nothing on screen, so
+   the port photographs every place twice more - kept, and drawn fresh every
+   frame as it used to be - with the camera a fraction of a pixel off the
+   grid, which the poses above never are (they snap to the player), and the
+   two must match. */
+async function keptMatchesLive(){
+  const nudge = 0.37;
+  const s1 = godotShots({ keep: true, nudge, suffix: 'kept' });
+  const s2 = godotShots({ keep: false, nudge, suffix: 'live' });
+  const report = await compare('live', 'kept', ['drawn fresh', 'kept'], '-kept');
+  fs.writeFileSync(path.join(OUT, 'report-kept.json'), JSON.stringify(report, null, 1));
+  /* measured: 0 at every place. Moving the kept ground by 1px puts 529
+     pixels out at the town alone, so any error worth the name blows past this. */
+  const MAX_DIFFER = 0;
+  let bad = s1 !== 0 || s2 !== 0;
+  console.log(`\nkept ground vs drawn fresh, camera ${nudge}px off the grid: pixels that differ at all`);
+  for (const r of report){
+    const ok = !r.missing && r.pixelsDiffer <= MAX_DIFFER;
+    if (!ok) bad = true;
+    console.log(r.missing ? `${r.name.padEnd(15)}MISSING  FAIL` :
+      `${r.name.padEnd(15)}${String(r.pixelsDiffer).padStart(8)}   (most by ${r.maxDiff} of 255)   ${ok ? 'PASS' : 'FAIL'}`);
+  }
+  console.log(`limit: ${MAX_DIFFER} pixels`);
+  return bad;
+}
+
+
+/* An atom's highlight - a radial gradient between two circles that don't
+   share a centre - is worked out per pixel by a shader (Canvas2D's
+   TWO_CIRCLE). Atoms are a sliver of any frame, so the comparison with the
+   prototype above can't vouch for it: painted solid red, the town still
+   passed. So the shader is held to the way it was drawn before, on the CPU -
+   the same formula, evaluated at the corners of 4px triangles and blended
+   between - which it must match up to that blending. */
+async function shaderMatchesCpu(){
+  const s1 = godotShots({ shade: true, suffix: 'shaded' });
+  const s2 = godotShots({ shade: false, suffix: 'cpu' });
+  const report = await compare('cpu', 'shaded', ['on the CPU', 'shader'], '-shader');
+  fs.writeFileSync(path.join(OUT, 'report-shader.json'), JSON.stringify(report, null, 1));
+  /* measured: at most 21, a few hundred pixels a frame, none off by 48; painted
+     solid red, the shader is out by 200 and more */
+  const MAX_DIFF = 28;
+  let bad = s1 !== 0 || s2 !== 0;
+  console.log('\ngradient shader vs the CPU: pixels that differ at all, and by most');
+  for (const r of report){
+    const ok = !r.missing && r.pixelsOff === 0 && r.maxDiff <= MAX_DIFF;
+    if (!ok) bad = true;
+    console.log(r.missing ? `${r.name.padEnd(15)}MISSING  FAIL` :
+      `${r.name.padEnd(15)}${String(r.pixelsDiffer).padStart(8)}   (most by ${r.maxDiff} of 255)   ${ok ? 'PASS' : 'FAIL'}`);
+  }
+  console.log(`limit: none off by more than ${MAX_DIFF} of 255`);
+  return bad;
+}

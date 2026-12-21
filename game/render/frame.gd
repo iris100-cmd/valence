@@ -69,3 +69,4 @@ static func paint(v: View, shake: Vector2, layer_timer: Variant = null) -> void:
 	run.call("memory", Overlays.draw_memory)
 	run.call("vignette", Backdrop.draw_vignette)
 	run.call("gacha", Gacha.draw_gacha)
+	c.flush()

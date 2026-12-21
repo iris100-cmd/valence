@@ -193,3 +193,174 @@ func test_dashes_fall_where_the_canvas_puts_them() -> void:
 	c.stroke()
 	eq(c.trace.size(), 1, "and [] is a solid line again")
 	node.free()
+
+
+## Plain fills one after another go to the renderer as one triangle array
+## (each used to be its own, 700 to 850 a frame); anything else drawn between
+## them sends what's waiting first, so the order holds; a frame's end sends
+## the rest.
+func test_fills_go_out_together() -> void:
+	var node := Node2D.new()
+	var c := Canvas2D.new(node)
+	c.begin_frame()
+	for i in 100:
+		c.fill_style = "#418f2b" if i % 2 else "rgba(255,255,255,.5)"
+		c.fill_rect(i, 0, 1, 1)
+	eq(c.commands, 0, "nothing sent while the fills keep coming")
+	c.flush()
+	eq(c.commands, 1, "a hundred fills, two colours: one command")
+	c.begin_frame()
+	c.fill_rect(0, 0, 1, 1)
+	c.stroke_style = "#ffffff"
+	c.begin_path()
+	c.move_to(0, 0)
+	c.line_to(5, 7)
+	c.stroke()
+	eq(c.commands, 2, "a stroke sends the fill waiting before it, then itself")
+	c.fill_rect(2, 2, 1, 1)
+	c.flush()
+	eq(c.commands, 3, "and the fill after it goes after it")
+	c.flush()
+	eq(c.commands, 3, "nothing waiting, nothing sent")
+	node.free()
+
+
+## an atom's highlight (circles that don't share a centre) is drawn by the
+## shader, on an item of its own; what's drawn next goes on a fresh item above
+## it; a gradient with one centre stays where it is; and in a kept drawing,
+## which is one item, the highlight is worked out on the CPU
+func test_two_circle_gradients_draw_on_their_own_item() -> void:
+	var node := Node2D.new()
+	var c := Canvas2D.new(node)
+	var highlight := func():
+		var g := c.create_radial_gradient(5, 5, 1, 8, 8, 13)
+		g.add_color_stop(0, "#ffffff")
+		g.add_color_stop(1, "#5fbede")
+		c.fill_style = g
+		c.begin_path()
+		c.arc(8, 8, 13, 0, 6.283)
+		c.fill()
+	c.begin_frame()
+	c.fill_rect(0, 0, 4, 4)
+	highlight.call()
+	var on_shader := c._rid
+	check(on_shader != c._base and c._on == "two-circle", "the highlight goes on an item of its own")
+	highlight.call()
+	eq(c._rid, on_shader, "and the next highlight on the same one")
+	c.fill_style = "#ffffff"
+	c.fill_rect(0, 0, 4, 4)
+	check(c._rid != on_shader and c._rid != c._base and c._on == "plain", "a fill after it goes on a fresh item above it")
+	var plain := c._rid
+	var glow := c.create_radial_gradient(8, 8, 0, 8, 8, 30)
+	glow.add_color_stop(0, "#ffffff")
+	glow.add_color_stop(1, "rgba(0,0,0,0)")
+	c.fill_style = glow
+	c.fill_rect(0, 0, 16, 16)
+	eq(c._rid, plain, "a glow (one centre) stays where it is")
+	var r := RenderingServer.canvas_item_create()
+	c.record(r, highlight)
+	eq(c._rid, plain, "in a kept drawing, the highlight stays in the drawing")
+	RenderingServer.free_rid(r)
+	Canvas2D.shading = false
+	c.begin_frame()
+	highlight.call()
+	eq(c._rid, c._base, "and with the shader off, it's the CPU's, where it is")
+	Canvas2D.shading = true
+	node.free()
+
+
+## The shader's frame: each corner of the shape carries its point in a frame
+## where the first circle's centre is 0 and the second's is (1, 0), and the
+## radii in that frame's units. Worked through the shader's own formula
+## (TWO_CIRCLE's fragment(), here line for line), every point must land where
+## the canvas spec's formula on the CPU (t_at) puts it.
+func test_the_shaders_frame_agrees_with_the_canvas() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 7
+	var worst := 0.0
+	var gradients := [
+		Gradient2D.radial(-3.12, -3.9, 1, 0, 0, 13),             # every atom's highlight
+		Gradient2D.radial(100, 50, 2, 140, 20, 60),              # moved, and the other way about
+		Gradient2D.radial(0, 0, 30, 10, 0, 5),                   # shrinking
+		Gradient2D.radial(0, 0, 5, 50, 0, 5),                    # a cone: the two radii the same
+	]
+	var nans := 0
+	for g in gradients:
+		var f: Array = g.two_circle_frame()
+		for i in 400:
+			var p := Vector2(rng.randf_range(-80, 200), rng.randf_range(-80, 120))
+			var want: float = g.t_at(p)
+			var got := _shader_w(f[0] * p, f[1], f[2])
+			if is_nan(want) or is_nan(got):
+				nans += 1
+				check(is_nan(want) and is_nan(got), "both paint nothing at %s" % p)
+				continue
+			worst = maxf(worst, absf(got - want))
+	# (to within Godot's 32-bit vectors: a ten-thousandth of the way across a
+	# gradient is a thirtieth of one shade of 255)
+	near(worst, 0.0, 1e-4, "the shader's frame puts every point where the canvas does")
+	check(nans > 0, "and the points that paint nothing were tried too (%d)" % nans)
+
+
+## TWO_CIRCLE's fragment(), line for line: w for a point in the frame, NAN for nothing
+static func _shader_w(p: Vector2, r0: float, dr: float) -> float:
+	var a := 1.0 - dr * dr
+	var b := p.x + r0 * dr
+	var c := p.dot(p) - r0 * r0
+	var w := 0.0
+	var paint := true
+	if absf(a) < 1e-9:
+		paint = absf(b) > 1e-12
+		w = c / (2.0 * b) if paint else 0.0
+	else:
+		var disc := b * b - a * c
+		paint = disc >= 0.0
+		var s := sqrt(maxf(disc, 0.0))
+		var wa := (b + s) / a
+		var wb := (b - s) / a
+		w = maxf(wa, wb)
+		if r0 + w * dr < 0.0:
+			w = minf(wa, wb)
+	paint = paint and r0 + w * dr >= 0.0
+	return w if paint else NAN
+
+
+## Kept drawing: drawn once, then only put back in the order - moved, and
+## hidden on a frame nobody asks for it; what's drawn after it goes above it;
+## what can't be moved off the pixel grid it was drawn on (text) isn't kept;
+## and what nobody has asked for in ten seconds is let go
+func test_kept_drawing_is_drawn_once_and_put_back() -> void:
+	var node := Node2D.new()
+	var c := Canvas2D.new(node)
+	var times := [0]
+	var square := func():
+		times[0] += 1
+		c.fill_style = "#418f2b"
+		c.fill_rect(0, 0, 10, 10)
+	c.begin_frame()
+	check(c.keep("square", square, Transform2D.IDENTITY), "kept")
+	eq(c.drawn, 0, "and nothing drawn into the frame")
+	var rid: RID = c._kept["square"].rid
+	c.fill_rect(20, 0, 10, 10)
+	check(c._rid != c._base, "what's drawn after it goes on an item above it")
+	for i in 3:
+		c.begin_frame()
+		check(c.keep("square", square, Transform2D(0.0, Vector2(i * 5.0, 0))), "put back, frame %d" % i)
+	eq(times[0], 1, "drawn once, however often it's put back")
+	check(c._placed.has(rid), "in the order this frame")
+	c.begin_frame()
+	check(not c._placed.has(rid), "and out of it (hidden) on a frame nobody asked")
+	var words := func(): c.fill_text("hi", 0, 10)
+	check(not c.keep("words", words, Transform2D.IDENTITY), "text isn't kept: it's placed on the pixel grid")
+	var line := func(): c.stroke_rect(0.5, 0.5, 10, 10)
+	check(not c.keep("line", line, Transform2D.IDENTITY), "nor is a line drawn as exact pixel coverage")
+	c.trace = []
+	check(not c.keep("square", square, Transform2D.IDENTITY), "nor anything while a test is tracing the frame")
+	c.trace = null
+	for i in 540:
+		c.begin_frame()
+	check(c._kept.has("square"), "kept through nine seconds unasked for")
+	for i in 120:
+		c.begin_frame()
+	check(not c._kept.has("square"), "and let go by eleven")
+	node.free()

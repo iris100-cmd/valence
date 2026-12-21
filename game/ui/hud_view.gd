@@ -80,13 +80,13 @@ static func _ls(f: F, em: float) -> F:
 
 static func _tl(ui, s) -> void:
 	var op := _child(ui, "tl", true, 0.0)
-	# (the signature moves its fades on even while it's hidden: a CSS
-	# transition runs whether you can see it or not, so the tile comes back
-	# showing who you are now, not sliding over from who you were)
-	var sig := _tl_sig(ui, s, op)
+	# (the fades move on even while it's hidden: a CSS transition runs whether
+	# you can see it or not, so the tile comes back showing who you are now,
+	# not sliding over from who you were)
+	_tl_fades(ui, s)
 	if op <= 0.0:
 		return
-	ui.block("tl", sig, func(): _tl_draw(ui, s, op))
+	_tl_draw(ui, s, op)
 	# the electron going round the orb moves every frame, so it isn't kept
 	var css: Css = ui.css
 	css.push_opacity(op)
@@ -95,49 +95,37 @@ static func _tl(ui, s) -> void:
 	css.pop_opacity()
 
 
-## everything the top left shows, to know when it has to be drawn again: who
-## you are, health, level, the bars (their fades' values, as they move), the
-## electrons and H⁺, the moves, the party — and the animations while they run
-static func _tl_sig(ui, s, op: float) -> Array:
+## every fade the top left runs, moved on whether it's showing or not; and the
+## party switcher's pop, which starts again whenever it's rebuilt: the lineup,
+## who's active, who's down, anyone's level, or bonding, changing
+static func _tl_fades(ui, s) -> void:
 	var p = s.player
-	var ch: Dictionary = s.char_now()
 	var cf = s.compound_now()
-	var id: String = ch.id
+	var id: String = s.char_now().id
 	var lv: int = s.lvl_of(id)
-	var maxed: bool = lv >= s.MAX_LEVEL
-	var frac := clampf(p.hp / p.maxhp, 0, 1) if p.maxhp > 0 else 0.0
-	var fill: float = ui.fade("tile:fill", frac, 0.18)
-	var xk: float = 1.0 if maxed else minf(1, float(s.xp_of(id)) / s.xp_need(lv))
-	var xfill: float = ui.fade("xp:fill", xk, 0.25)
-	var form_op: float = ui.fade("form:op", 1.0 if cf else 0.0, 0.3)
 	var wet: bool = cf != null
-	var party_op: float = ui.fade("party:op", 0.32 if wet else 1.0, 0.25)
-	var ph: Array = []
+	ui.fade("tile:fill", clampf(p.hp / p.maxhp, 0, 1) if p.maxhp > 0 else 0.0, 0.18)
+	ui.fade("xp:fill", 1.0 if lv >= s.MAX_LEVEL else minf(1, float(s.xp_of(id)) / s.xp_need(lv)), 0.25)
+	ui.fade("form:op", 1.0 if wet else 0.0, 0.3)
+	ui.fade("party:op", 0.32 if wet else 1.0, 0.25)
 	for pid in s.party:
-		ph.append(roundi(54 * ui.fade("ph:" + pid, clampf(s.hp_pool[pid] / float(s.CHARS[pid].maxhp), 0, 1), 0.18) * 4))
-	# the party switcher pops in again whenever it's rebuilt: the lineup, who's
-	# active, who's down, anyone's level, or bonding, changing
+		ui.fade("ph:" + pid, clampf(s.hp_pool[pid] / float(s.CHARS[pid].maxhp), 0, 1), 0.18)
 	var psig := ",".join(s.party) + "|%d|" % s.active + "".join(s.party.map(func(i): return "x" if s.hp_pool[i] <= 0 else "o")) \
 		+ "|" + ".".join(s.party.map(func(i): return str(s.lvl_of(i)))) + "|" + ("w" if wet else "")
 	if ui.anim.get("party_sig", "") != psig:
 		ui.anim.party_sig = psig
 		ui.anim.party_at = ui.now
-	var pop: float = ui.now - ui.anim.get("party_at", -10.0)
-	var hurt: float = ui.now - ui.anim.get("tile_hurt", -10.0)
-	var ev: Array = ui.anim.get("ecount", ["", -10.0])
-	var ecount: float = ui.now - ev[1]
-	var k: float = (1.0 - p.cd / p.cd_max) if s.flare_unlocked and p.cd_max > 0 else 1.0
-	return [op, id, cf.key if wet else "", roundi(fill * 86 * 4), lv, s.xp_of(id), roundi(xfill * 76 * 4),
-		snappedf(form_op, 0.01), roundi(p.form_t * 10) if wet else 0, s.electrons, s.hplus, _hplus_on(s),
-		s.flare_unlocked, s.bond_unlocked, roundi(clampf(k, 0, 1) * 90 * 2), s.flare_unlocked and p.cd <= 0,
-		psig, ph, snappedf(party_op, 0.01), s.party.map(func(i): return s.xp_of(i)), s.roster.size(),
-		snappedf(pop, 1.0 / 60) if pop < 0.45 else -1.0, snappedf(hurt, 1.0 / 60) if hurt < 0.34 else -1.0,
-		[ev[0], snappedf(ecount, 1.0 / 60)] if ecount < 0.4 else -1.0]
 
 
+## The top left, in the prototype's order. It used to be one kept drawing with
+## everything it shows in its signature - so every hit, every kill, every
+## frame of a cooldown drew all of it again, 4.7ms on a laptop. Now the words
+## and the glows are kept in parts, each drawn again only when what it says
+## changes, and the bars, the fills and the borders that move are drawn live
+## in their places, where nothing kept is drawn over them. The whole of it
+## fades (a menu up, the memory) as each kept part's opacity (Screen.block).
 static func _tl_draw(ui, s, op: float) -> void:
 	var css: Css = ui.css
-	css.push_opacity(op)
 	var x0 := 16.0
 	var y0 := 14.0
 	# the readouts' width is their widest row: the moves, the electron line, the party
@@ -146,17 +134,32 @@ static func _tl_draw(ui, s, op: float) -> void:
 	var rw := maxf(324.0, maxf(er, pw))
 	var eh := 23.0 if _hplus_on(s) else 22.0
 	var rh := 2 + eh + 7 + 42 + 7 + 44
+	css.push_opacity(op)
 	css.record("#hud>hud-tl", Rect2(x0, y0, 78 + 12 + rw, maxf(122, rh)))
 	css.record("#hud>hud-tl>tilewrap", Rect2(x0, y0, 78, 122))
-	_tile(ui, s, x0, y0)
-	_xpbar(ui, s, x0, y0 + 88 + 5)
-	_formbar(ui, s, x0, y0 + 88 + 5 + 11 + 5)
-	var rx := x0 + 78 + 12
-	css.record("#hud>hud-tl>readouts", Rect2(rx, y0, rw, rh))
-	_eread(ui, s, rx, y0 + 2, rw, eh)
-	_moves(ui, s, rx, y0 + 2 + eh + 7, rw)
-	_party(ui, s, rx, y0 + 2 + eh + 7 + 42 + 7, rw)
 	css.pop_opacity()
+	_tile(ui, s, x0, y0, op)
+	var id: String = s.char_now().id
+	var lv: int = s.lvl_of(id)
+	ui.block("tl:xp", [lv >= s.MAX_LEVEL, s.xp_of(id), s.xp_need(lv), roundi(ui.faded("xp:fill") * 76 * 4)],
+		func(): _xpbar(ui, s, x0, y0 + 88 + 5), op)
+	var cf = s.compound_now()
+	var p = s.player
+	ui.block("tl:form", [snappedf(ui.faded("form:op"), 0.01), cf.key if cf else "",
+		roundi(p.form_t * 10) if cf else 0, roundi(clampf(p.form_t / (cf.dur if cf else 22.0), 0, 1) * 76 * 4)],
+		func(): _formbar(ui, s, x0, y0 + 88 + 5 + 11 + 5), op)
+	var rx := x0 + 78 + 12
+	css.push_opacity(op)
+	css.record("#hud>hud-tl>readouts", Rect2(rx, y0, rw, rh))
+	css.pop_opacity()
+	# the electron count pops on a gain and shudders on a loss: while it does,
+	# it's drawn again each frame
+	var ev: Array = ui.anim.get("ecount", ["", -10.0])
+	var since: float = ui.now - ev[1]
+	ui.block("tl:eread", [s.electrons, s.hplus, _hplus_on(s), rx, rw, eh,
+		[ev[0], snappedf(since, 1.0 / 60)] if since < 0.4 else -1.0], func(): _eread(ui, s, rx, y0 + 2, rw, eh), op)
+	_moves(ui, s, rx, y0 + 2 + eh + 7, rw, op)
+	_party(ui, s, rx, y0 + 2 + eh + 7 + 42 + 7, rw, op)
 
 
 ## the colour the tile is wearing — whoever you are, or the compound
@@ -165,9 +168,8 @@ static func _tile_col(s) -> String:
 	return cf.tint if cf else s.char_now().color
 
 
-static func _tile(ui, s, x: float, y: float) -> void:
+static func _tile(ui, s, x: float, y: float, op: float) -> void:
 	var css: Css = ui.css
-	var c = ui.c
 	var cf = s.compound_now()
 	var ch: Dictionary = s.char_now()
 	var col := _tile_col(s)
@@ -181,16 +183,28 @@ static func _tile(ui, s, x: float, y: float) -> void:
 		var e: float = ui.ease_out(k)
 		bcol = Color("#ff4d6d").lerp(Color(143 / 255.0, 231 / 255.0, 1.0, 0.55), e)
 	x += shake
-	css.box(x, y, 78, 88, "rgba(8,16,26,.72)", 1, bcol)
-	css.record("#tile", Rect2(x, y, 78, 88))
 	# the fill drains: a .18s ease-out on its height
 	var frac := clampf(s.player.hp / s.player.maxhp, 0, 1) if s.player.maxhp > 0 else 0.0
 	var fh: float = 86 * ui.fade("tile:fill", frac, 0.18)
-	if fh > 0:
-		var fy := y + 1 + 86 - fh
-		css.gradient(x + 1, fy, 76, fh, 180, [[0, Color(col, 0x44 / 255.0)], [1, Color(col, 0x18 / 255.0)]])
-		css.fill(x + 1, fy, 76, 1, col)
-		css.record("#tileFill", Rect2(x + 1, fy, 76, fh))
+	var box := func():
+		css.box(x, y, 78, 88, "rgba(8,16,26,.72)", 1, bcol)
+		css.record("#tile", Rect2(x, y, 78, 88))
+		if fh > 0:
+			var fy := y + 1 + 86 - fh
+			css.gradient(x + 1, fy, 76, fh, 180, [[0, Color(col, 0x44 / 255.0)], [1, Color(col, 0x18 / 255.0)]])
+			css.fill(x + 1, fy, 76, 1, col)
+			css.record("#tileFill", Rect2(x + 1, fy, 76, fh))
+	ui.block("tl:tilebox", [x, bcol, col, roundi(fh * 4)], box, op)
+	# the words and the glowing symbol over the fill: kept, and shaken with the tile
+	ui.block("tl:tile", [ch.id, cf.key if cf else "", s.lvl_of(ch.id)], func(): _tile_words(ui, s, x - shake, y), op,
+		Vector2(shake, 0))
+
+
+static func _tile_words(ui, s, x: float, y: float) -> void:
+	var css: Css = ui.css
+	var cf = s.compound_now()
+	var ch: Dictionary = s.char_now()
+	var col := _tile_col(s)
 	var num := "—" if cf else str(int(ch.num))
 	var fnum := F.new("plex-mono", 400, 11)
 	css.text_box("#tileNum", fnum, num, x + 1 + 6, y + 1 + 4, col)
@@ -398,23 +412,42 @@ static func _dashed_circle(ui, x: float, y: float, r: float, col: Variant, phase
 
 # ── the move boxes ──
 
-static func _moves(ui, s, x: float, y: float, w: float) -> void:
+static func _moves(ui, s, x: float, y: float, w: float, op: float) -> void:
 	var css: Css = ui.css
-	css.record("#hud>hud-tl>readouts>moves", Rect2(x, y, w, 42))
 	var cf = s.compound_now()
 	var ch: Dictionary = s.char_now()
 	var p = s.player
 	var light: String = cf.lightName if cf else ch.lightName
 	var heavy: String = cf.heavyName if cf else ch.heavyName
 	var k: float = (1.0 - p.cd / p.cd_max) if s.flare_unlocked and p.cd_max > 0 else 1.0
-	_move(ui, "#mv1", "#mv1name", "#mv1>move-cd>i", x, y, "LEFT CLICK", light, true, 1.0, true)
-	_move(ui, "#mv2", "#mv2name", "#cdBar", x + 110, y, "RIGHT CLICK", heavy, s.flare_unlocked, k,
-		s.flare_unlocked and p.cd <= 0)
-	_move(ui, "#mv3", "#mv3>move-name", "#mv3>move-cd>i", x + 220, y, "B", "Bond", s.bond_unlocked, 1.0, false)
+	var moves := [
+		["#mv1", "#mv1name", "#mv1>move-cd>i", x, "LEFT CLICK", light, true, 1.0, true],
+		["#mv2", "#mv2name", "#cdBar", x + 110, "RIGHT CLICK", heavy, s.flare_unlocked, k, s.flare_unlocked and p.cd <= 0],
+		["#mv3", "#mv3>move-name", "#mv3>move-cd>i", x + 220, "B", "Bond", s.bond_unlocked, 1.0, false],
+	]
+	# The boxes and their words are kept, and so is a bar that's full. A bar
+	# filling through a cooldown changes every frame: it's drawn live, over
+	# its own box's track (nothing kept after it reaches that far).
+	var full := moves.map(func(m): return m[7] >= 1.0)
+	var words := func():
+		css.record("#hud>hud-tl>readouts>moves", Rect2(x, y, w, 42))
+		for i in moves.size():
+			var m: Array = moves[i]
+			_move(ui, m[0], m[1], m[3], y, m[4], m[5], m[6])
+			if full[i]:
+				_move_bar(ui, m[0], m[2], m[3], y, m[6], m[7], m[8])
+	ui.block("tl:moves", [x, y, w, light, heavy, s.flare_unlocked, s.bond_unlocked, full, moves.map(func(m): return m[8])],
+		words, op)
+	css.push_opacity(op)
+	for i in moves.size():
+		var m: Array = moves[i]
+		if not full[i]:
+			_move_bar(ui, m[0], m[2], m[3], y, m[6], m[7], m[8])
+	css.pop_opacity()
 
 
-static func _move(ui, key: String, name_key: String, bar_key: String, x: float, y: float, keytext: String,
-		name: String, unlocked: bool, k: float, ready: bool) -> void:
+static func _move(ui, key: String, name_key: String, x: float, y: float, keytext: String, name: String,
+		unlocked: bool) -> void:
 	var css: Css = ui.css
 	css.push_opacity(1.0 if unlocked else 0.28)
 	css.box(x, y, 104, 42, "rgba(8,16,26,.6)", 1, "rgba(79,214,224,.2)")
@@ -427,6 +460,13 @@ static func _move(ui, key: String, name_key: String, bar_key: String, x: float, 
 	css.record(name_key, Rect2(x + 7, y + 17, 90, 14), name, INK, fn)
 	css.fill(x + 7, y + 34, 90, 2, "rgba(79,214,224,.16)")
 	css.record(key + ">move-cd", Rect2(x + 7, y + 34, 90, 2))
+	css.pop_opacity()
+
+
+static func _move_bar(ui, key: String, bar_key: String, x: float, y: float, unlocked: bool, k: float,
+		ready: bool) -> void:
+	var css: Css = ui.css
+	css.push_opacity(1.0 if unlocked else 0.28)
 	var bw := 90.0 * clampf(k, 0, 1)
 	if bw > 0:
 		if ready:
@@ -457,53 +497,82 @@ static func _swaphint_width(s) -> float:
 	return maxf(Css.width(f, lines[0]), Css.width(f, lines[1]))
 
 
-static func _party(ui, s, x: float, y: float, w: float) -> void:
+static func _party(ui, s, x: float, y: float, w: float, op: float) -> void:
 	var css: Css = ui.css
 	var wet: bool = s.compound_now() != null
-	var op: float = ui.fade("party:op", 0.32 if wet else 1.0, 0.25)
-	css.push_opacity(op)
+	var pop: float = ui.fade("party:op", 0.32 if wet else 1.0, 0.25)
+	css.push_opacity(op * pop)
 	css.record("#party", Rect2(x, y, w, 44))
+	css.pop_opacity()
 	if s.party.size() >= 2:
 		# the tiles pop in (.45s) whenever the switcher is rebuilt: the lineup,
 		# who's active, who's down, anyone's level, or bonding, changing
 		var since: float = ui.now - ui.anim.get("party_at", -10.0)
 		var px := x
 		for i in s.party.size():
-			_ptile(ui, s, i, px, y, since)
+			# each tile kept, then its health and XP lines - kept apart, as they
+			# change far more often - before the next tile, whose glow reaches
+			# over this one's end
+			var id: String = s.party[i]
+			var look := _ptile_look(ui, s, i, since)
+			# drawn as it rests (dimmed if down), and popped in as a whole
+			var mid := Vector2(px + 32, y + 22)
+			ui.block("tl:ptile:%d" % i, [id, i == s.active, s.hp_pool[id] <= 0, s.lvl_of(id), px, y],
+				func(): _ptile(ui, s, i, px, y, [look[1], 1.0]), op * pop * look[0], Vector2.ZERO,
+				Transform2D(0.0, mid) * Transform2D(0.0, Vector2(look[2], look[2]), 0.0, Vector2.ZERO) * Transform2D(0.0, -mid))
+			var lines_look := [look[0] * look[1], look[2]]
+			ui.block("tl:plines:%d" % i, [px, y, lines_look, roundi(ui.faded("ph:" + id) * 54 * 4), s.xp_of(id),
+				s.lvl_of(id), id], func(): _ptile_lines(ui, s, i, px, y, lines_look), op * pop)
 			px += 64 + 5
-		var f := _ls(F.new("plex-mono", 400, 8), 0.1)
 		var lines := _swaphint_lines(s)
 		var hx := px + 2
 		var hy := y + (44 - 24) / 2.0
-		css.text_at(f, lines[0], hx, Css.baseline(f, hy, 12), "#5b6e80")
-		css.text_at(f, lines[1], hx, Css.baseline(f, hy + 12, 12), "#5b6e80")
-		css.record("#party>swaphint", Rect2(hx, hy, _swaphint_width(s), 24 if lines[1] != "" else 12), lines[0] + lines[1],
-			"#5b6e80", f)
-	css.pop_opacity()
+		var hint := func():
+			var f := _ls(F.new("plex-mono", 400, 8), 0.1)
+			css.text_at(f, lines[0], hx, Css.baseline(f, hy, 12), "#5b6e80")
+			css.text_at(f, lines[1], hx, Css.baseline(f, hy + 12, 12), "#5b6e80")
+			css.record("#party>swaphint", Rect2(hx, hy, _swaphint_width(s), 24 if lines[1] != "" else 12),
+				lines[0] + lines[1], "#5b6e80", f)
+		ui.block("tl:swaphint", [lines, hx, hy], hint, op * pop)
 
 
-static func _ptile(ui, s, i: int, x: float, y: float, since: float) -> void:
-	var css: Css = ui.css
-	var c = ui.c
-	var id: String = s.party[i]
-	var ch: Dictionary = s.CHARS[id]
-	var col: String = ch.color
-	var on: bool = i == s.active
-	var down: bool = s.hp_pool[id] <= 0
-	var key := "#party>ptile" + ("" if i == 0 else "[%d]" % i)
-	# ptileIn: from .55 scale and invisible, past 1.1 at 60%, to 1
+## a party tile popping in - ptileIn: from .55 scale and invisible, past 1.1
+## at 60%, to 1 - and dimmed while that one is down: [the pop's opacity, the
+## dimming, the pop's scale]
+static func _ptile_look(ui, s, i: int, since: float) -> Array:
 	var a := 1.0
 	var sc := 1.0
 	if since < 0.45:
 		var k: float = ui.ease_css(since / 0.45)
 		a = minf(1, k / 0.6)
 		sc = (0.55 + (1.1 - 0.55) * k / 0.6) if k < 0.6 else (1.1 - 0.1 * (k - 0.6) / 0.4)
-	css.push_opacity(a * (0.3 if down else 1.0))
+	return [a, 0.3 if s.hp_pool[s.party[i]] <= 0 else 1.0, sc]
+
+
+## (an opacity and a scale about the tile's middle, around a tile's drawing)
+static func _ptile_begin(ui, x: float, y: float, look: Array) -> void:
+	ui.css.push_opacity(look[0])
+	var c = ui.c
 	c.save()
-	if sc != 1.0:
+	if look[1] != 1.0:
 		c.translate(x + 32, y + 22)
-		c.scale(sc, sc)
+		c.scale(look[1], look[1])
 		c.translate(-x - 32, -y - 22)
+
+
+static func _ptile_end(ui) -> void:
+	ui.c.restore()
+	ui.css.pop_opacity()
+
+
+static func _ptile(ui, s, i: int, x: float, y: float, look: Array) -> void:
+	var css: Css = ui.css
+	var id: String = s.party[i]
+	var ch: Dictionary = s.CHARS[id]
+	var col: String = ch.color
+	var on: bool = i == s.active
+	var key := "#party>ptile" + ("" if i == 0 else "[%d]" % i)
+	_ptile_begin(ui, x, y, look)
 	if on:
 		css.box_shadow(x, y, 64, 44, 0, 0, 14, -3, col)
 	css.box(x, y, 64, 44, "rgba(8,16,26,.66)", 1, col if on else "rgba(120,150,175,.3)")
@@ -526,21 +595,33 @@ static func _ptile(ui, s, i: int, x: float, y: float, since: float) -> void:
 	css.push_opacity(0.95)
 	_centred(css, key + ">pc", _ls(F.new("chakra", 400, 6), 0.18), cl.name, x + 1, 62, y + 1 + 42 - 6, cl.tint, true)
 	css.pop_opacity()
+	# the tracks the two lines run in
 	css.fill(x + 5, y + 1 + 42 - 3 - 2, 54, 2, "rgba(255,255,255,.12)")
 	css.record(key + ">ph", Rect2(x + 5, y + 38, 54, 2))
+	css.fill(x + 5, y + 42, 54, 1, "rgba(255,208,138,.15)")
+	css.record(key + ">pxp", Rect2(x + 5, y + 42, 54, 1))
+	_ptile_end(ui)
+
+
+## a tile's health line, which drains over .18s, and its XP line. (The XP
+## track is drawn before the health line in the prototype; the two don't
+## touch, so the tracks are kept with the tile and the lines drawn after.)
+static func _ptile_lines(ui, s, i: int, x: float, y: float, look: Array) -> void:
+	var css: Css = ui.css
+	var id: String = s.party[i]
+	var ch: Dictionary = s.CHARS[id]
+	var key := "#party>ptile" + ("" if i == 0 else "[%d]" % i)
+	_ptile_begin(ui, x, y, look)
 	var hk := clampf(s.hp_pool[id] / float(ch.maxhp), 0, 1)
 	var hw: float = 54 * ui.fade("ph:" + id, hk, 0.18)
 	if hw > 0:
-		css.fill(x + 5, y + 38, hw, 2, col)
+		css.fill(x + 5, y + 38, hw, 2, ch.color)
 		css.record(key + ">ph>i", Rect2(x + 5, y + 38, hw, 2))
-	css.fill(x + 5, y + 42, 54, 1, "rgba(255,208,138,.15)")
-	css.record(key + ">pxp", Rect2(x + 5, y + 42, 54, 1))
 	var xk := minf(1, float(s.xp_of(id)) / s.xp_need(s.lvl_of(id)))
 	if xk > 0:
 		css.fill(x + 5, y + 42, roundf(100 * xk) / 100 * 54, 1, "rgba(255,208,138,.75)")
 		css.record(key + ">pxp>i", Rect2(x + 5, y + 42, roundf(100 * xk) / 100 * 54, 1))
-	c.restore()
-	css.pop_opacity()
+	_ptile_end(ui)
 
 
 # ═══ the boss bar ═════════════════════════════════════════════════════════
@@ -633,8 +714,8 @@ static func _area(ui, s) -> void:
 	var shown: Variant = ui.anim.get("area")
 	if op <= 0.0 or shown == null:
 		return
-	ui.block("area", [snappedf(op, 0.01), snappedf(y, 0.05), shown.name, String(shown.get("sub", ""))],
-		func(): _area_draw(ui, s))
+	# drawn at rest, and faded and slid as a whole (Screen.block)
+	ui.block("area", [shown.name, String(shown.get("sub", ""))], func(): _area_draw(ui, shown), op, Vector2(0, y))
 
 
 ## a line of inline runs (from Html.runs), laid out from x along baseline y;
@@ -702,18 +783,10 @@ static func _toast_draw(ui, s) -> void:
 	css.pop_opacity()
 
 
-static func _area_draw(ui, s) -> void:
-	var a: Variant = s.area_now
-	if a != null:
-		ui.anim.area = a
-	var on: bool = a != null
-	var op := _child(ui, "area", on, 0.8)
-	var shown: Variant = ui.anim.get("area")
-	if op <= 0.0 or shown == null:
-		return
+## the place's name, fully shown and where it rests; _area fades and slides it
+static func _area_draw(ui, shown: Dictionary) -> void:
 	var css: Css = ui.css
-	css.push_opacity(op)
-	var y: float = 296 + ui.fade("area:y", 0.0 if on else 10.0, 0.8)
+	var y := 296.0
 	var fb := _ls(F.new("chakra", 700, 30), 0.34)
 	var name := Html.decode(shown.name)
 	var sub := Html.decode(String(shown.get("sub", "")))
@@ -737,7 +810,6 @@ static func _area_draw(ui, s) -> void:
 		css.record("#area>span", Rect2(0, sy, ui.W, Css.line_height(fsub)), sub, INK, fsub)
 		h += 8 + Css.line_height(fsub)
 	css.record("#area", Rect2(0, y, ui.W, h))
-	css.pop_opacity()
 
 
 # ═══ the dialogue box ═════════════════════════════════════════════════════

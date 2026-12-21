@@ -27,9 +27,33 @@ extends RefCounted
 ## node's own item would draw *under* what the child holds). Only the memory
 ## uses this - 'saturation' to drain the room, 'lighter' for the light behind
 ## her. begin_frame() empties the children; the node's own item Godot empties.
+##
+## Fills go out together. Every fill used to be its own triangle array, and
+## the renderer makes a vertex buffer and a draw call for each one: 700 to 850
+## a frame at Firstlight and on the roads, which is what made drawing with a
+## real window cost twice what it costs headless. Now plain fills that follow
+## one another are gathered into one array (triangles in one array paint in
+## the order they're listed, so nothing changes on screen) and handed over
+## when anything else is drawn, the item changes, or the frame ends - so a
+## frame must end with flush(), which Frame.paint and Screen.paint do.
+##
+## Kept drawing: keep() draws something once into a canvas item of its own and
+## from then on only puts that item back in its place in the order, moved.
+## The world's ground is drawn this way (View.kept); see there for why.
+##
+## A radial gradient whose two circles don't share a centre (every atom's
+## highlight) is worked out per pixel by a shader (TWO_CIRCLE below) on an
+## item of its own. Doing it on the CPU - cutting the shape into 4px
+## triangles and colouring every corner by the canvas spec's formula - cost
+## 2.6ms of the player's 3 every frame.
 
 const Gradient2D := preload("res://render/gradient2d.gd")
 const Fonts := preload("res://render/fonts.gd")
+
+## switches for measuring each saving against the drawing without it
+## (tools/shots.js photographs both ways): kept drawing, and the gradient shader
+static var keeping := true
+static var shading := true
 
 var _item: CanvasItem
 var _rid: RID                   # where drawing goes now
@@ -37,6 +61,25 @@ var _base: RID                  # the node's own item
 var _layers: Array[RID] = []    # child items for composite changes, reused frame to frame
 var _layer_i := 0               # how many are in use this frame
 var order := 0                  # the next child item's place in the drawing order, this frame
+var _on := "plain"              # what the item drawing goes to is for: "plain", or "two-circle" gradients
+var _fresh := false             # something kept was put in the order after it: draw on a new one
+
+# the fills waiting to go out together (see above)
+var _bp := PackedVector2Array()
+var _bc := PackedColorArray()
+var _bi := PackedInt32Array()
+
+# kept drawing
+var _kept := {}                 # key -> {rid, movable, last}
+var _placed: Array[RID] = []    # what was put in the order this frame
+var _frame := 0
+var _recording := false         # drawing into a kept item: everything stays on it
+var _movable := true            # and nothing drawn so far depends on where it lands on the pixel grid
+
+## counted for the tests, since begin_frame: commands handed to the
+## RenderingServer, and shapes drawn into the frame (not into a kept item)
+var commands := 0
+var drawn := 0
 
 # state
 var fill_style: Variant = Color.BLACK     # Color, "#rrggbb", "rgba(...)" or a Gradient2D
@@ -45,7 +88,7 @@ var line_width := 1.0
 var line_cap := "butt"
 var global_alpha := 1.0
 var _dash: Array = []          # setLineDash: on, off, on, off … in user units
-## a test's probe: when an Array, every fill and stroke adds [what, device-space bounds]
+## a test's probe: when an Array, every fill and stroke adds [what, device-space bounds, colour]
 var trace: Variant = null
 var font := "10px sans-serif"
 var text_align := "left"
@@ -59,6 +102,10 @@ var global_composite_operation: String:
 	set(v):
 		if v != _op:
 			_op = v
+			if _recording:
+				push_error("canvas2d: a kept drawing can't change how it blends")
+				return
+			_on = "plain"
 			_next_layer()
 var _op := "source-over"
 var _xf := Transform2D.IDENTITY
@@ -86,9 +133,12 @@ func _notification(what: int) -> void:
 	if what == NOTIFICATION_PREDELETE:
 		for r in _layers:
 			RenderingServer.free_rid(r)
+		for k in _kept:
+			RenderingServer.free_rid(_kept[k].rid)
 
 
-## start a frame: back on the node's own item, the composite children empty
+## start a frame: back on the node's own item, the composite children empty,
+## nothing kept in the order yet
 func begin_frame() -> void:
 	_op = "source-over"
 	order = 0
@@ -96,6 +146,29 @@ func begin_frame() -> void:
 		RenderingServer.canvas_item_clear(_layers[i])
 	_layer_i = 0
 	_rid = _base
+	_on = "plain"
+	_fresh = false
+	commands = 0
+	drawn = 0
+	_bp.clear()
+	_bc.clear()
+	_bi.clear()
+	for r in _placed:
+		RenderingServer.canvas_item_set_visible(r, false)
+	_placed.clear()
+	_frame += 1
+	# what hasn't been on screen for ten seconds goes (the map editor makes a
+	# new piece of ground for every change you make); looked at once a second
+	if _frame % 60 == 0:
+		for k in _kept.keys():
+			if _kept[k].last < _frame - 600:
+				RenderingServer.free_rid(_kept[k].rid)
+				_kept.erase(k)
+
+
+## the frame is drawn: hand over the fills still waiting
+func flush() -> void:
+	_flush()
 
 
 ## carry on drawing in a fresh child item, after whatever was just placed
@@ -104,6 +177,8 @@ func next_layer() -> void:
 
 
 func _next_layer() -> void:
+	_flush()
+	_fresh = false
 	if _layer_i == _layers.size():
 		var r := RenderingServer.canvas_item_create()
 		RenderingServer.canvas_item_set_parent(r, _base)
@@ -112,7 +187,115 @@ func _next_layer() -> void:
 	RenderingServer.canvas_item_set_draw_index(_rid, order)
 	order += 1
 	_layer_i += 1
-	RenderingServer.canvas_item_set_material(_rid, _blend(_op))
+	RenderingServer.canvas_item_set_material(_rid, _two_circle().get_rid() if _on == "two-circle" else _blend(_op))
+
+
+## The item the next thing drawn goes on, for anything that isn't a plain
+## fill: the fills waiting go out first, so the order holds. (ui/css.gd draws
+## its glyphs through this too.)
+func out(kind := "plain") -> RID:
+	var r := _target(kind)
+	_flush()
+	commands += 1
+	return r
+
+
+func _target(kind: String) -> RID:
+	if not _recording and (_fresh or kind != _on):
+		_on = kind
+		_next_layer()
+	return _rid
+
+
+func _flush() -> void:
+	if _bi.is_empty():
+		return
+	RenderingServer.canvas_item_add_triangle_array(_rid, _bi, _bp, _bc)
+	commands += 1
+	_bp.clear()
+	_bc.clear()
+	_bi.clear()
+
+
+## a plain fill joins the ones waiting
+func _batch(pts: PackedVector2Array, idx: PackedInt32Array, col: Color) -> void:
+	_target("plain")
+	if _bp.size() > 60000:
+		_flush()
+	var base := _bp.size()
+	_bp.append_array(pts)
+	var cs := PackedColorArray()
+	cs.resize(pts.size())
+	cs.fill(col)
+	_bc.append_array(cs)
+	if base == 0:
+		_bi.append_array(idx)
+		return
+	var at := _bi.size()
+	_bi.resize(at + idx.size())
+	for i in idx.size():
+		_bi[at + i] = idx[i] + base
+
+
+# ═══ kept drawing ═════════════════════════════════════════════════════════
+
+## Draw `fn` into `rid` instead of the frame, with nothing leaving it for a
+## layer of its own. Returns whether what was drawn can be moved off the
+## pixel grid it was drawn on and still be what the canvas would have drawn
+## there: lines drawn as exact pixel coverage, and text, can't.
+func record(rid: RID, fn: Callable) -> bool:
+	_flush()
+	var keep := [_rid, _on, _fresh, _recording, _movable]
+	_rid = rid
+	_recording = true
+	_movable = true
+	fn.call()
+	_flush()
+	var movable := _movable
+	_rid = keep[0]; _on = keep[1]; _fresh = keep[2]; _recording = keep[3]; _movable = keep[4]
+	return movable
+
+
+## Draw `fn` once - from the origin, with no clip - into an item of its own,
+## and from then on put that item in the order wherever it's asked for,
+## moved by `at` on top of the transform in force. Returns false if it can't
+## be kept (see record), or keeping is off: the caller draws it as it is.
+func keep(key: Variant, fn: Callable, at: Transform2D) -> bool:
+	if not keeping or trace != null or _recording:
+		return false
+	var k: Variant = _kept.get(key)
+	if k == null:
+		var r := RenderingServer.canvas_item_create()
+		RenderingServer.canvas_item_set_parent(r, _base)
+		RenderingServer.canvas_item_set_visible(r, false)
+		save()
+		_xf = Transform2D.IDENTITY
+		_clip = PackedVector2Array()
+		_clip_box = Rect2()
+		_clip_is_box = false
+		var movable := record(r, fn)
+		restore()
+		if not movable:
+			RenderingServer.canvas_item_clear(r)
+		k = {"rid": r, "movable": movable, "last": 0}
+		_kept[key] = k
+	k.last = _frame
+	if not k.movable:
+		return false
+	place(k.rid, _xf * at)
+	return true
+
+
+## put a kept item in the order here, where `xf` puts it; anything drawn
+## after goes in front of it
+func place(rid: RID, xf := Transform2D.IDENTITY) -> void:
+	_flush()
+	RenderingServer.canvas_item_set_transform(rid, xf)
+	RenderingServer.canvas_item_set_visible(rid, true)
+	RenderingServer.canvas_item_set_draw_index(rid, order)
+	order += 1
+	_placed.append(rid)
+	_fresh = true
 
 
 ## the canvas spec's blends over an opaque backdrop: mix(backdrop,
@@ -138,6 +321,62 @@ static func _blend(op: String) -> RID:
 		m.shader.code = code
 		_blends[op] = m
 	return _blends[op].get_rid()
+
+
+static var _two_circle_mat: ShaderMaterial
+
+
+static func _two_circle() -> ShaderMaterial:
+	if _two_circle_mat == null:
+		_two_circle_mat = ShaderMaterial.new()
+		_two_circle_mat.shader = Shader.new()
+		_two_circle_mat.shader.code = TWO_CIRCLE
+	return _two_circle_mat
+
+
+## The canvas spec's radial gradient between two circles, for every pixel:
+## the largest w for which the pixel lies on the circle w of the way from the
+## first to the second, with a radius that isn't negative; nothing where there
+## is none. (Gradient2D.t_at is the same formula, on the CPU.) Each vertex
+## brings its point in a frame where the first circle's centre is 0 and the
+## second's is (1, 0) as UV, and in its colour the first radius, the change
+## in radius - both in that frame's units - and the alpha. Vertex colours
+## reach a shader as floats, unclamped: measured, in the Compatibility
+## renderer. TEXTURE is the stops, 256 across, texel i at offset i / 255.
+const TWO_CIRCLE := """shader_type canvas_item;
+varying vec4 g;
+void vertex() {
+	g = COLOR;
+}
+void fragment() {
+	float r0 = g.r;
+	float dr = g.g;
+	vec2 p = UV;
+	float a = 1.0 - dr * dr;
+	float b = p.x + r0 * dr;
+	float c = dot(p, p) - r0 * r0;
+	float w = 0.0;
+	bool paint = true;
+	if (abs(a) < 1e-9) {
+		paint = abs(b) > 1e-12;
+		w = paint ? c / (2.0 * b) : 0.0;
+	} else {
+		float disc = b * b - a * c;
+		paint = disc >= 0.0;
+		float s = sqrt(max(disc, 0.0));
+		float wa = (b + s) / a;
+		float wb = (b - s) / a;
+		w = max(wa, wb);
+		if (r0 + w * dr < 0.0) {
+			w = min(wa, wb);
+		}
+	}
+	paint = paint && r0 + w * dr >= 0.0;
+	float px = TEXTURE_PIXEL_SIZE.x;
+	vec4 col = texture(TEXTURE, vec2(clamp(w, 0.0, 1.0) * (1.0 - px) + 0.5 * px, 0.5));
+	COLOR = paint ? vec4(col.rgb, col.a * g.b) : vec4(0.0);
+}
+"""
 
 
 const SATURATION := """shader_type canvas_item;
@@ -360,7 +599,7 @@ func stroke_rect(x: float, y: float, w: float, h: float) -> void:
 		var hi := a.max(b)
 		var hw := line_width * absf(_xf.x.x) / 2
 		if trace != null:
-			trace.append(["stroke", Rect2(lo, hi - lo)])
+			trace.append(["stroke", Rect2(lo, hi - lo), col])
 		_cover_rect(lo.x - hw, lo.y - hw, hi.x + hw, lo.y + hw, col)          # top
 		_cover_rect(lo.x - hw, hi.y - hw, hi.x + hw, hi.y + hw, col)          # bottom
 		_cover_rect(lo.x - hw, lo.y + hw, lo.x + hw, hi.y - hw, col)          # left
@@ -377,6 +616,7 @@ func stroke_rect(x: float, y: float, w: float, h: float) -> void:
 func _cover_rect(x0: float, y0: float, x1: float, y1: float, col: Color) -> void:
 	if x1 <= x0 or y1 <= y0:
 		return
+	_movable = false            # the coverage is worked out for these pixels, and only these
 	var xs := _cover_spans(x0, x1)
 	var ys := _cover_spans(y0, y1)
 	for sx in xs:
@@ -384,8 +624,11 @@ func _cover_rect(x0: float, y0: float, x1: float, y1: float, col: Color) -> void
 			var k: float = sx[2] * sy[2]
 			if k <= 0.002:
 				continue
-			RenderingServer.canvas_item_add_rect(_rid, Rect2(sx[0], sy[0], sx[1] - sx[0], sy[1] - sy[0]),
-				Color(col, col.a * k))
+			_batch(PackedVector2Array([Vector2(sx[0], sy[0]), Vector2(sx[1], sy[0]), Vector2(sx[1], sy[1]),
+				Vector2(sx[0], sy[1])]), QUAD, Color(col, col.a * k))
+
+
+static var QUAD := PackedInt32Array([0, 1, 2, 0, 2, 3])
 
 
 ## [from, to, coverage] runs along one axis: a partial pixel, the whole ones, a partial pixel
@@ -464,10 +707,11 @@ func fill_text(text: String, x: float, y: float) -> void:
 	elif text_align == "right" or text_align == "end":
 		p.x -= width
 	var col := _style_color(fill_style)
+	_movable = false            # glyphs are placed on the pixel grid
 	if shadow_blur > 0 and color(shadow_color).a > 0:
 		_text_shadow(f, p, text, size)
 	# straight to the canvas item, so it works outside a node's _draw() too
-	f.draw_string(_rid, p, text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, col)
+	f.draw_string(out(), p, text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, col)
 
 
 ## A blurred copy of the letters under them, as the canvas's shadowBlur draws
@@ -501,8 +745,9 @@ func _text_shadow(f: Font, p: Vector2, text: String, size: int) -> void:
 		_blur_taps[key] = taps
 	var a := sc.a * global_alpha
 	var off := Vector2(shadow_offset_x, shadow_offset_y)
+	var r := out()
 	for t in taps:
-		f.draw_string(_rid, p + off + t[0], text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, Color(sc, a * t[1]))
+		f.draw_string(r, p + off + t[0], text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, Color(sc, a * t[1]))
 
 
 static var _blur_taps := {}
@@ -547,6 +792,14 @@ static func _font_of(css: String) -> Array:
 
 # ═══ the work ═════════════════════════════════════════════════════════════
 
+## a fill's colour for the trace: a gradient as its stops and where it lies
+func _traced(style: Variant) -> Variant:
+	if style is Gradient2D:
+		var g: Gradient2D = style
+		return [g.kind, g.x0, g.y0, g.r0, g.x1, g.y1, g.r1, g.offsets, g.colors, global_alpha]
+	return _style_color(style)
+
+
 func _style_color(style: Variant) -> Color:
 	var c := color(style) if not (style is Gradient2D) else Color.WHITE
 	c.a *= global_alpha
@@ -554,8 +807,10 @@ func _style_color(style: Variant) -> Color:
 
 
 func _fill_poly(poly: PackedVector2Array, style: Variant, convex_quad := false) -> void:
+	if not _recording:
+		drawn += 1
 	if trace != null:
-		trace.append(["fill", _bounds(poly)])
+		trace.append(["fill", _bounds(poly), _traced(style)])
 	var polys: Array = [poly]
 	if not _clip.is_empty():
 		var box := _bounds(poly)
@@ -568,8 +823,7 @@ func _fill_poly(poly: PackedVector2Array, style: Variant, convex_quad := false) 
 		var pts: PackedVector2Array = pg
 		if pts.size() < 3:
 			continue
-		var idx := PackedInt32Array([0, 1, 2, 0, 2, 3]) if (convex_quad and pts.size() == 4) \
-			else Geometry2D.triangulate_polygon(pts)
+		var idx := QUAD if (convex_quad and pts.size() == 4) else Geometry2D.triangulate_polygon(pts)
 		if idx.is_empty():
 			# a self-touching outline: the canvas fills it anyway, so clean it up and try again
 			for clean in Geometry2D.offset_polygon(pts, 0.0):
@@ -585,23 +839,28 @@ func _fill_poly(poly: PackedVector2Array, style: Variant, convex_quad := false) 
 func _emit(pts: PackedVector2Array, idx: PackedInt32Array, style: Variant) -> void:
 	if style is Gradient2D:
 		var g: Gradient2D = style
-		g.emit(_rid, pts, idx, global_alpha)
+		# on the shader's own item - except in a kept drawing, which is one
+		# item and drawn once, so the CPU's way costs nothing that matters;
+		# and in the memory's blends, which an item can't do as well
+		if shading and not g.concentric() and not _recording and _op == "source-over":
+			g.emit_two_circle(out("two-circle"), pts, idx, global_alpha)
+		else:
+			g.emit(out(), pts, idx, global_alpha)
 		return
 	var c := _style_color(style)
 	if c.a <= 0.0:
 		return
-	var cols := PackedColorArray()
-	cols.resize(pts.size())
-	cols.fill(c)
-	RenderingServer.canvas_item_add_triangle_array(_rid, idx, pts, cols)
+	_batch(pts, idx, c)
 
 
 func _stroke_pts(pts: PackedVector2Array, closed: bool) -> void:
+	if not _recording:
+		drawn += 1
 	var c := _style_color(stroke_style)
 	if c.a <= 0.0:
 		return
 	if trace != null and _dash.is_empty():
-		trace.append(["stroke", _bounds(pts)])
+		trace.append(["stroke", _bounds(pts), c])
 	var w := line_width * sqrt(absf(_xf.determinant()))
 	if not _dash.is_empty():
 		# each dash is a line of its own, butt-ended; the pattern runs on
@@ -637,14 +896,15 @@ func _stroke_pts(pts: PackedVector2Array, closed: bool) -> void:
 					cap.append(end[0] + Vector2.from_angle(a0 + PI * i / 8.0) * hw)
 				_fill_poly(cap, stroke_style)
 		return
+	var r := out()
 	if not _clip.is_empty():
 		for part in Geometry2D.intersect_polyline_with_polygon(pts, _clip):
-			RenderingServer.canvas_item_add_polyline(_rid, part, PackedColorArray([c]), w)
+			RenderingServer.canvas_item_add_polyline(r, part, PackedColorArray([c]), w)
 		return
-	RenderingServer.canvas_item_add_polyline(_rid, pts, PackedColorArray([c]), w)
+	RenderingServer.canvas_item_add_polyline(r, pts, PackedColorArray([c]), w)
 	if line_cap == "round" and not closed:
-		RenderingServer.canvas_item_add_circle(_rid, pts[0], w / 2, c)
-		RenderingServer.canvas_item_add_circle(_rid, pts[pts.size() - 1], w / 2, c)
+		RenderingServer.canvas_item_add_circle(r, pts[0], w / 2, c)
+		RenderingServer.canvas_item_add_circle(r, pts[pts.size() - 1], w / 2, c)
 
 
 ## a polyline cut into its dashes (device space; the pattern scaled with it)
@@ -706,7 +966,7 @@ func _shadow(pts: PackedVector2Array) -> void:
 	var ring := PackedVector2Array()
 	for i in 24:
 		ring.append(centre + Vector2.from_angle(TAU * i / 24) * reach)
-	g.emit(_rid, ring, Geometry2D.triangulate_polygon(ring), global_alpha)
+	g.emit(out(), ring, Geometry2D.triangulate_polygon(ring), global_alpha)
 
 
 # ═══ gradients ════════════════════════════════════════════════════════════

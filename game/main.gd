@@ -19,6 +19,7 @@ const Hud := preload("res://ui/hud.gd")
 const Screen := preload("res://ui/screen.gd")
 const Saves := preload("res://core/sim/saves.gd")
 const Sfx := preload("res://audio/sfx.gd")
+const Bench := preload("res://dev/bench.gd")
 
 var sim: Sim
 var screen: Screen
@@ -33,6 +34,9 @@ var canvas: Canvas2D
 var view: View
 var hud: Hud
 var sfx: Sfx = null          # none while the tools are photographing or timing it
+
+## what the simulation and the world's drawing have cost since dev/bench.gd last looked (µs)
+var cost := {"step": 0, "draw": 0}
 
 var lineup := 0          # dev: which four of the ten are fielded
 var god_mode := false    # dev: nothing lands
@@ -61,7 +65,8 @@ func _ready() -> void:
 	_fit()
 	var tool_run := false
 	for a in OS.get_cmdline_user_args():
-		tool_run = tool_run or a.begins_with("--shots=") or a == "--bench" or a.begins_with("--ui-shots=")
+		tool_run = tool_run or a.begins_with("--shots=") or a == "--bench" or a.begins_with("--ui-shots=") \
+			or a == "--frame-bench"
 	if not tool_run:
 		sfx = Sfx.new()
 		add_child(sfx)
@@ -72,6 +77,11 @@ func _ready() -> void:
 			_bench()
 		elif a.begins_with("--ui-shots="):
 			_ui_shots(a.substr(11))
+		elif a == "--frame-bench":
+			add_child(Bench.new(self))
+	# the phone's bench build (tools/phone-bench.js): the same, with the sound on
+	if OS.has_feature("bench"):
+		add_child(Bench.new(self))
 
 
 ## the page loading: a fresh world, at the title card
@@ -128,10 +138,12 @@ func _bench() -> void:
 		var st := step_total / 1000.0 / n
 		worst.draw = maxf(worst.draw, d)
 		worst.step = maxf(worst.step, st)
+		# (per draw: waiting for each frame to be drawn takes two, so dividing
+		# by frames read every layer double)
 		var layers: Array = []
 		for k in layer_us:
-			if layer_us[k] / 1000.0 / n >= 0.5:
-				layers.append("%s %.1f" % [k, layer_us[k] / 1000.0 / n])
+			if layer_us[k] / 1000.0 / _draws >= 0.25:
+				layers.append("%s %.1f" % [k, layer_us[k] / 1000.0 / _draws])
 		layer_us.clear()
 		print("%-20s %7.2f   %7.3f   %s   (%d draws / %d frames)" % [m.name.substr(0, 20), d, st, ", ".join(layers), _draws, n])
 	print("worst                %7.2f   %7.3f" % [worst.draw, worst.step])
@@ -152,6 +164,13 @@ func _shots(spec_path: String) -> void:
 	# unless the spec asks for the game as shipped
 	sim = Sim.new(spec.get("faithful", true))
 	sim.setup_sandbox()
+	# keep: false draws the ground fresh every frame, as it used to be, for
+	# tools/shots.js to hold the kept ground to;
+	Canvas2D.keeping = spec.get("keep", true)
+	# shade: false works out two-circle gradients on the CPU, as they used to
+	# be, for tools/shots.js to hold the shader to
+	Canvas2D.shading = spec.get("shade", true)
+	var suffix: String = spec.get("suffix", "godot")
 	dev = Dev.new(sim)
 	view = View.new(canvas, sim)
 	var width := int(spec.get("width", 960))
@@ -164,6 +183,7 @@ func _shots(spec_path: String) -> void:
 	for s in spec.spots:
 		pose(sim, s)
 		sim.step(Dev.DT)
+		sim.cam += spec.get("nudge", 0.0)       # off the pixel grid, where play puts it
 		queue_redraw()
 		await get_tree().process_frame
 		await RenderingServer.frame_post_draw
@@ -171,7 +191,7 @@ func _shots(spec_path: String) -> void:
 		var want := Vector2i(int(sim.W), 540)
 		if img.get_size() != want:
 			img.resize(want.x, want.y, Image.INTERPOLATE_BILINEAR)
-		img.save_png(spec.out.path_join(s.name + (".godot.png" if width == 960 else ".wide%d.png" % width)))
+		img.save_png(spec.out.path_join(s.name + ("." + suffix + ".png" if width == 960 else ".wide%d.png" % width)))
 	get_tree().quit()
 
 
@@ -362,7 +382,9 @@ func _physics_process(delta: float) -> void:
 	sim.ed_mouse = get_local_mouse_position()
 	if sim.state == "play" and not sim.editing:
 		_dev_keys()
+	var t0 := Time.get_ticks_usec()
 	sim.step(delta)
+	cost.step += Time.get_ticks_usec() - t0
 	if sfx != null:
 		sfx.play_all(sim.sounds, sim.muted)
 	sim.sounds.clear()
@@ -384,6 +406,7 @@ func _draw() -> void:
 	var t0 := Time.get_ticks_usec()
 	_paint()
 	_draw_us = Time.get_ticks_usec() - t0
+	cost.draw += _draw_us
 
 
 ## per-layer cost, filled only while benchmarking

@@ -81,9 +81,15 @@ When you change combat, geometry or balance, **write the script that would catch
 
 **Blend modes are child canvas items.** Setting `c.global_composite_operation` moves drawing onto a fresh child item that blends that way (`lighter` adds; `saturation` reads the screen), and setting it back moves on to *another*, so order holds. Only the memory uses them. `begin_frame()` empties the children; `Frame.paint` calls it.
 
-**Looks are measured too.** `npm run shots` poses both games identically at 28 scenes (15 places, the open map, the memory twice, Kess, the townsfolk, a lesson hold, two moments of a pull, three fights, the editor twice) and compares the frames (limits: mean ≤ 1.2/255, ≤ 0.4% of pixels off). `npm run ui-shots` does the same for the interface in reference/ui.js's 20 moments (limits 2.5/255, 2%). Images land in `build/shots/` and `build/ui/` — look at the `.compare.png` files, but trust the numbers. `godot --path game -- --bench` prints per-layer drawing cost.
+**Looks are measured too.** `npm run shots` poses both games identically at 28 scenes (15 places, the open map, the memory twice, Kess, the townsfolk, a lesson hold, two moments of a pull, three fights, the editor twice) and compares the frames (limits: mean ≤ 1.2/255, ≤ 0.4% of pixels off). It then photographs the port twice more at each — the ground kept and drawn fresh, with the camera off the pixel grid (must match to the pixel), and atom highlights by the shader and on the CPU (within 28/255) — because the prototype comparison is too coarse to see either go wrong. `npm run ui-shots` does the same for the interface in reference/ui.js's 20 moments (limits 2.5/255, 2%). Images land in `build/shots/` and `build/ui/` — look at the `.compare.png` files, but trust the numbers.
 
-**The canvas stand-in covers pixels the way the browser does where it shows**: rectangle outlines and straight horizontal or vertical lines are drawn as exact pixel coverage (a 1px line on a whole coordinate is two half-bright pixels), not as Godot polylines. `c.trace = []` makes it record the device-space bounds of every fill and stroke, for a test that needs to know where something landed.
+**Speed is measured, on the phone.** `godot --path game -- --bench` prints per-layer drawing cost; `godot --path game -- --frame-bench` plays the heavy scenes in the real loop and times every frame (`game/dev/bench.gd`); `npm run bench:phone` does that on the phone adb can see, as a separate app, and pulls the report into `build/bench/`. Look at frames that missed 60 and the p95 of the code's cost, not the mean: the interface's spikes hid under a mean of 0.4ms.
+
+**Draw what doesn't change once, and keep it.** The ground is drawn once into a canvas item of its own and only moved with the camera after (`View.kept`, `Canvas2D.keep`); the interface's parts are kept while their signature holds (`Screen.block`, which can also fade, slide or scale a kept part as a whole). Anything that moves — sways with the clock, shakes, fades by being drawn again — stays out of a kept drawing and is drawn live, in its place in the order. `test_nothing_kept_moves` and `test_kept_drawing_never_goes_stale` catch the two ways this goes wrong. Text and pixel-exact lines can't be moved off the grid they were drawn on, so `keep` refuses them.
+
+**Fills go out together.** The canvas stand-in batches plain fills into one triangle array until something else is drawn, so a frame must end with `c.flush()` (Frame.paint and Screen.paint do), and anything that talks to the RenderingServer directly must get its item from `c.out()`, never `c._rid` — or it lands before fills drawn ahead of it.
+
+**The canvas stand-in covers pixels the way the browser does where it shows**: rectangle outlines and straight horizontal or vertical lines are drawn as exact pixel coverage (a 1px line on a whole coordinate is two half-bright pixels), not as Godot polylines. `c.trace = []` makes it record the device-space bounds and colour of every fill and stroke, for a test that needs to know where something landed (it also turns keeping off, so everything is drawn into the frame).
 
 ---
 
@@ -134,6 +140,7 @@ npm test                  # the Godot tests, headless (~4 min; the story and the
 ONLY=<text> npm test      # just the tests whose file::name contains <text>
 npm run game              # play the port; npm run edit opens the Godot editor
 npm run shots             # does it look like the prototype? (opens a Godot window briefly)
+npm run bench:phone       # how fast is it on the phone plugged in? (USB debugging on)
 npm run ui-shots          # does the interface? (the same, for the HUD, menus and cards)
 WIDE=1 npm run shots      # does the drawing cover a phone-width view?
 npm run data              # copy reference/ tables into game/data/
@@ -143,7 +150,7 @@ npm run reference         # re-extract reference/ — only if the prototype chan
 godot --headless --path game --export-debug "Android" ../build/export/valence-debug.apk   # a phone build
 ```
 
-Android: the SDK is in `~/Library/Android/sdk` (adb is in its `platform-tools/`), Java 17 is Homebrew's `openjdk@17` (keg-only — set `JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home` for the SDK's own tools). An emulated Pixel 7 is the AVD `valence`: `emulator -avd valence -no-window -gpu swiftshader_indirect`, then `adb install -r` and `adb shell am start -n com.iris100.valence/com.godot.game.GodotAppLauncher`. It proves a build runs; its frame rate proves nothing.
+Android: the SDK is in `~/Library/Android/sdk` (adb is in its `platform-tools/`), Java 17 is Homebrew's `openjdk@17` (keg-only — set `JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home` for the SDK's own tools). An emulated Pixel 7 is the AVD `valence`: `emulator -avd valence -no-window -gpu swiftshader_indirect`, then `adb install -r` and `adb shell am start -n com.iris100.valence/com.godot.game.GodotAppLauncher`. It proves a build runs; its frame rate proves nothing. Godot's Android export stops adb when it exits (the editor setting `export/android/shutdown_adb_on_exit`); `tools/phone-bench.js` starts it again.
 
 `npm test` runs `tools/godot-test.js`, which also fails the run on any script error or engine `ERROR:` in Godot's log — Godot prints those and carries on, so its exit code alone can't be trusted. Run `godot --headless --path game --import` once after adding assets (fonts etc.).
 

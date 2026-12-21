@@ -54,6 +54,12 @@ func attach(s) -> void:
 ## The value of an animated property: it heads for `to`, taking `dur` seconds
 ## on CSS's `ease` curve whenever the target changes. dur 0 snaps. Called
 ## every frame with the target the element's classes give it.
+## where a fade is now, without asking anything of it
+func faded(key: String) -> float:
+	var f: Variant = _fades.get(key)
+	return 0.0 if f == null else f.v
+
+
 func fade(key: String, to: float, dur: float, start := -1.0) -> float:
 	var f: Variant = _fades.get(key)
 	if f == null:
@@ -186,7 +192,18 @@ func title_key(e: InputEventKey) -> bool:
 ## expensive part of the interface, and almost none of it changes from one
 ## frame to the next. (Drawing all of it every frame cost 4ms for the HUD and
 ## 14 for the party menu, on a laptop.)
-func block(key: String, sig: Variant, fn: Callable) -> void:
+##
+## A part that fades or slides as a whole is drawn at full opacity where it
+## rests, and `opacity` and `offset` are applied to the kept item - which is
+## what drawing it at that opacity, there, comes to: the canvas stand-in
+## multiplies each shape's alpha by the opacity, and so does an item's
+## modulate. The place names fade in and out over 0.8s with their glow, and
+## drawing them fresh for every frame of it cost 17ms a frame on a laptop.
+## `around` is a transform on the canvas around the part (a party tile popping
+## in scales about its middle): it moves the drawing and, as a canvas
+## transform doesn't move the boxes the layout test reads, not the boxes.
+func block(key: String, sig: Variant, fn: Callable, opacity := 1.0, offset := Vector2.ZERO,
+		around := Transform2D.IDENTITY) -> void:
 	# a wider or narrower view moves everything centred; and a new game (the
 	# end card's R) is a new sim, which the kept buttons must act on, not the old
 	sig = [W, H, sim.get_instance_id() if sim != null else 0, sig]
@@ -198,28 +215,33 @@ func block(key: String, sig: Variant, fn: Callable) -> void:
 		_blocks[key] = b
 	if b.sig != sig or b.sig == null:
 		RenderingServer.canvas_item_clear(b.rid)
-		var keep_rid: RID = c._rid
 		var keep_boxes: Dictionary = css.boxes
 		var hits_from := _hits.size()
 		css.boxes = {}
-		c._rid = b.rid
-		fn.call()
-		c._rid = keep_rid
+		c.record(b.rid, fn)
 		b.boxes = css.boxes
-		keep_boxes.merge(css.boxes)
 		css.boxes = keep_boxes
 		b.hits = _hits.slice(hits_from)
 		_hits.resize(hits_from)
 		b.sig = sig
-	else:
+	if opacity == 1.0 and offset == Vector2.ZERO:
 		css.boxes.merge(b.boxes)
-	_hits.append_array(b.hits)
-	RenderingServer.canvas_item_set_visible(b.rid, true)
-	RenderingServer.canvas_item_set_draw_index(b.rid, c.order)
-	c.order += 1
+		_hits.append_array(b.hits)
+	else:
+		# the boxes as the layout test would read them at this opacity, here
+		for k in b.boxes:
+			if css.boxes.has(k) or b.boxes[k].op * opacity < 0.02:
+				continue
+			var bx: Dictionary = b.boxes[k].duplicate()
+			bx.x += offset.x
+			bx.y += offset.y
+			bx.op *= opacity
+			css.boxes[k] = bx
+		for h in b.hits:
+			_hits.append([Rect2(h[0].position + offset, h[0].size), h[1]])
+	RenderingServer.canvas_item_set_modulate(b.rid, Color(1, 1, 1, opacity))
 	b.used = true
-	# anything drawn after this goes in front of it
-	c.next_layer()
+	c.place(b.rid, around * Transform2D(0.0, offset))     # and anything drawn after this goes in front of it
 
 
 func _end_blocks() -> void:
@@ -255,10 +277,17 @@ func paint(dt: float) -> void:
 	HudView.paint_flash(self)
 	EditorView.paint(self)            # #edit: z-index 40, over everything
 	_end_blocks()
+	c.flush()
+
+
+## what the last frame's interface cost to draw (µs), for dev/bench.gd
+var paint_us := 0
 
 
 func _draw() -> void:
+	var t0 := Time.get_ticks_usec()
 	paint(get_process_delta_time())
+	paint_us = Time.get_ticks_usec() - t0
 
 
 func _process(_delta: float) -> void:

@@ -53,6 +53,46 @@ func frame() -> void:
 	H = sim.H
 
 
+# ═══ kept drawing ═════════════════════════════════════════════════════════
+# Ground that never changes is drawn once, the whole of it, into a canvas
+# item of its own (Canvas2D.keep), and from then on each frame only moves
+# that item to where the camera puts it. Building the ground's shapes fresh
+# every frame - only the stretch on screen, but still the wavy bands, the
+# fringe, every tuft - cost 3ms of a 10ms frame on a laptop, and was 450 to
+# 600 of the 800 fills a frame. A phone is several times slower.
+#
+# `fn` draws as it always has, subtracting `cam`; while it's being kept, cam
+# is put 1024px west of the world's west edge (the ground starts at -60) and
+# the view made a million wide, so every cull and window in it lets the whole
+# thing through. Anything in it that moves, or that depends on the camera
+# beyond being drawn where it is, must stay out of it and be drawn live, in
+# its place in the order - see Ground.draw_solids. tools/shots.js photographs
+# the world kept and not kept, and the two must match.
+
+const KEEP_ORIGIN := 1024.0
+
+## a test's probe: when an Array, every kept drawing asked for adds [key, fn]
+var kept_log: Variant = null
+
+
+func kept(key: String, fn: Callable) -> void:
+	if kept_log != null:
+		kept_log.append([key, fn])
+	var at := Transform2D(0.0, Vector2(-(cam + KEEP_ORIGIN), 0.0))
+	if not c.keep(key, func(): _whole_world(fn), at):
+		fn.call()
+
+
+func _whole_world(fn: Callable) -> void:
+	var keep_cam := cam
+	var keep_w := W
+	cam = -KEEP_ORIGIN
+	W = 1e6
+	fn.call()
+	cam = keep_cam
+	W = keep_w
+
+
 # ═══ the prototype's little helpers ═══════════════════════════════════════
 
 func seeded(seed: int) -> Seeded:

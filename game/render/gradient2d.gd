@@ -169,6 +169,49 @@ func _texture() -> Texture2D:
 	return tex
 
 
+## A two-circle gradient for Canvas2D's TWO_CIRCLE shader, which must be the
+## material of the item `rid` names: the shape as it is, each corner carrying
+## its place in the gradient's own frame (UV) and the gradient (colour).
+## The pixels are worked out on the GPU.
+func emit_two_circle(rid: RID, pts: PackedVector2Array, idx: PackedInt32Array, alpha: float) -> void:
+	var f := two_circle_frame()
+	var cols := PackedColorArray()
+	cols.resize(pts.size())
+	cols.fill(Color(f[1], f[2], alpha, 1.0))
+	RenderingServer.canvas_item_add_triangle_array(rid, idx, pts, cols, f[0] * pts, PackedInt32Array(),
+		PackedFloat32Array(), _stops().get_rid())
+
+
+## [the transform into the gradient's frame - the first centre at 0, the
+## second at (1, 0) - and the first radius and the change in radius, in it]
+func two_circle_frame() -> Array:
+	var o := Vector2(x0, y0)
+	var d := Vector2(x1 - x0, y1 - y0)
+	var l2 := d.length_squared()
+	var l := sqrt(l2)
+	var u := d / l2
+	var n := Vector2(-d.y, d.x) / l2
+	return [Transform2D(Vector2(u.x, n.x), Vector2(u.y, n.y), Vector2(-u.dot(o), -n.dot(o))), r0 / l, (r1 - r0) / l]
+
+
+static var _stop_textures := {}
+
+
+## the stops alone, 256 across, texel i the colour at i / 255 - made here,
+## and at once (a GradientTexture2D draws itself later, in a deferred call,
+## and a gradient first seen this frame would be drawn with nothing)
+func _stops() -> Texture2D:
+	var key := hash([offsets, colors])
+	if _stop_textures.has(key):
+		return _stop_textures[key]
+	var img := Image.create_empty(256, 1, false, Image.FORMAT_RGBA8)
+	for i in 256:
+		img.set_pixel(i, 0, sample(i / 255.0))
+	var tex := ImageTexture.create_from_image(img)
+	_stop_textures[key] = tex
+	return tex
+
+
 func _emit_subdivided(rid: RID, pts: PackedVector2Array, idx: PackedInt32Array, alpha: float) -> void:
 	var out_pts := PackedVector2Array()
 	var out_idx := PackedInt32Array()

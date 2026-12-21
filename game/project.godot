@@ -10,6 +10,8 @@ config/name="Valence"
 config/description="A gacha action game where every character is a chemical element."
 run/main_scene="res://main.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+; Aqua, drawn by the game itself (dev/icon.gd) - a placeholder like the rest of the art
+config/icon="res://icon.png"
 
 [display]
 

@@ -77,3 +77,75 @@ func test_fights_draw() -> void:
 					paint_frame(dev.sim, node)
 		check(true, "drew every character fighting %s" % boss)
 	node.free()
+
+
+## The ground is drawn once and kept (View.kept): at every place the solids
+## layer draws only a few things live - the caps swaying, a gate pulsing, a
+## ledge that crumbles: 4 to 38 shapes - where it drew 40 to 614 fresh every
+## frame. And keeping it draws nothing into the frame the first time either.
+func test_the_ground_is_drawn_once_and_kept() -> void:
+	var sim := Sim.new()
+	sim.setup_sandbox()
+	var node := Node2D.new()
+	var c := Canvas2D.new(node)
+	var v := View.new(c, sim)
+	var total := [0, 0]
+	for spot in SPOTS:
+		sim.cam = spot[0]
+		sim.cam_y = spot[1]
+		var counts := []
+		for keeping in [false, true, true]:
+			Canvas2D.keeping = keeping
+			v.frame()
+			var n := [0]
+			Frame.paint(v, Vector2.ZERO, func(name: String, fn: Callable):
+				var before := c.drawn
+				fn.call(v)
+				if name == "solids":
+					n[0] = c.drawn - before)
+			counts.append(n[0])
+		Canvas2D.keeping = true
+		check(counts[2] < counts[0] and counts[1] == counts[2],
+			"at %s: %d shapes of ground drawn fresh, %d kept (%d the first time)" % [spot, counts[0], counts[2], counts[1]])
+		total[0] += counts[0]
+		total[1] += counts[2]
+	check(total[1] * 10 < total[0], "across the world, %d shapes fresh, %d kept" % total)
+	node.free()
+
+
+## Nothing kept moves: every kept part of the ground, drawn at two moments of
+## the clock, covers the same shapes in the same places. A part that moved -
+## a cap swaying, a gate pulsing, a ledge crumbling - would be frozen where
+## it was first drawn.
+func test_nothing_kept_moves() -> void:
+	var sim := Sim.new()
+	sim.setup_sandbox()
+	var node := Node2D.new()
+	var c := Canvas2D.new(node)
+	var v := View.new(c, sim)
+	v.kept_log = []
+	for spot in SPOTS:
+		sim.cam = spot[0]
+		sim.cam_y = spot[1]
+		v.frame()
+		Frame.paint(v, Vector2.ZERO)
+	var keys := {}
+	var moved: Array = []
+	for k in v.kept_log:
+		if keys.has(k[0]):
+			continue
+		keys[k[0]] = true
+		var traces := []
+		for t in [1.0, 2.37]:
+			v.time = t
+			sim.time = t
+			c.trace = []
+			v._whole_world(k[1])
+			traces.append(c.trace)
+		c.trace = null
+		if str(traces[0]) != str(traces[1]):
+			moved.append(k[0])
+	check(keys.size() > 50, "%d kept parts of the ground drawn across the world" % keys.size())
+	eq(moved, [], "and none of them moves with the clock")
+	v.kept_log = null           # (it holds drawing that holds the view: let them go)
+	node.free()

@@ -221,11 +221,12 @@ func text_at(f: F, text: String, x: float, y: float, col: Variant) -> void:
 		if f.italic:
 			# the browser's synthetic italic: the glyph leans a quarter of its
 			# height to the right, about its own baseline
-			RenderingServer.canvas_item_add_set_transform(c._rid, Transform2D(Vector2(1, 0), Vector2(-0.25, 1), at))
-			fnt.draw_char(c._rid, Vector2.ZERO, ch, sz, cc)
-			RenderingServer.canvas_item_add_set_transform(c._rid, Transform2D.IDENTITY)
+			var r: RID = c.out()
+			RenderingServer.canvas_item_add_set_transform(r, Transform2D(Vector2(1, 0), Vector2(-0.25, 1), at))
+			fnt.draw_char(r, Vector2.ZERO, ch, sz, cc)
+			RenderingServer.canvas_item_add_set_transform(r, Transform2D.IDENTITY)
 		else:
-			fnt.draw_char(c._rid, at, ch, sz, cc)
+			fnt.draw_char(c.out(), at, ch, sz, cc)
 
 
 ## text-shadow: under the text, blurred (Gaussian, sigma = blur / 2), offset
@@ -379,7 +380,7 @@ func radial_ellipse(r: Rect2, cx: float, cy: float, rx: float, ry: float, stops:
 			var b0 := (ri + 1) * n_seg + si
 			var b1 := (ri + 1) * n_seg + (si + 1) % n_seg
 			idx.append_array([a0, a1, b1, a0, b1, b0])
-	RenderingServer.canvas_item_add_triangle_array(c._rid, idx, pts, cols)
+	RenderingServer.canvas_item_add_triangle_array(c.out(), idx, pts, cols)
 
 
 ## a rounded rectangle path
@@ -458,7 +459,7 @@ func _ring_mesh(a: Rect2, b: Rect2, ca: Color, cb: Color, bx: float, by: float, 
 		pts.append_array([xf * pa[i], xf * pa[j], xf * pb[j], xf * pb[i]])
 		cols.append_array([ca, ca, cb, cb])
 		idx.append_array([base, base + 1, base + 2, base, base + 2, base + 3])
-	RenderingServer.canvas_item_add_triangle_array(c._rid, idx, pts, cols)
+	RenderingServer.canvas_item_add_triangle_array(c.out(), idx, pts, cols)
 
 
 static func _erfc(x: float) -> float:

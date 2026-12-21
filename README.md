@@ -37,7 +37,8 @@ At stage 1 it's the world and moving through it — no enemies or story yet. It 
 npm install          # playwright, once
 npx playwright install chromium
 npm test             # the Godot tests, headless — a few seconds
-npm run shots        # photograph both games at 15 places and compare them
+npm run shots        # photograph both games at 28 scenes and compare them
+npm run bench:phone  # time the heaviest scenes on the phone plugged in (USB debugging on)
 npm run test:proto   # the prototype: story + world + moves + levels — about three minutes
 ```
 

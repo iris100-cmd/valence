@@ -25,12 +25,21 @@ extends RefCounted
 
 const View := preload("res://render/view.gd")
 const Look := preload("res://render/look.gd")
+const Atmosphere := preload("res://render/paint/atmosphere.gd")
 
 const HIP := -11.5
 const SHOULDER := -20.5
 const HEAD := Vector2(0.6, -31.0)
 const R := 9.2                  # the head
 const LINE := 0.75              # the outline's width
+
+## Rendering: every part is shaded in three tones - its colour, a lit edge
+## where the light falls on it (up and in front), and a shadow side away
+## from it - each edge the part less a copy of itself moved along the light.
+## The lit edge takes the colour of the place (the cave's cyan, Firstlight's
+## gold), so a figure sits in its light instead of on top of it.
+const LIGHT := Vector2(0.55, -0.83)
+static var _rim := Color(1.0, 0.97, 0.9)
 
 
 ## the player, standing where the prototype's atom was drawn
@@ -45,7 +54,16 @@ static func draw_player(v: View, ch: Dictionary) -> void:
 		var dur: float = ch.light.dur2 if p.atk_kind == 2 else ch.light.dur
 		pose.atk = clampf(1.0 - p.atk / maxf(dur, 0.01), 0, 1)
 		pose.second = p.atk_kind == 2
+	pose.rim = rim_for(v)
 	draw(v, p.x + 11 - v.cam, p.y + p.h, d, pose, ch)
+
+
+## the colour of the light where the camera is: the cave's glow, the open
+## air, the Ionworks' green, Firstlight's afternoon
+static func rim_for(v: View) -> Color:
+	var w: Array = Atmosphere._where(v)
+	var col := Color("#8ff6ff").lerp(Color("#fff4d6"), w[1]).lerp(Color("#c8ffd8"), w[2])
+	return col.lerp(Color("#ffd49a"), w[3])
 
 
 ## someone, feet at (fx, fy) on screen, as `d` designs them and `pose` stands them
@@ -63,11 +81,17 @@ static func draw(v: View, fx: float, fy: float, d: Dictionary, pose: Dictionary,
 	if pose.charge:
 		bob += 1.4
 
+	_rim = pose.get("rim", Color(1.0, 0.97, 0.9))
 	c.save()
 	c.translate(fx, fy)
 	var sy: float = pose.sq
 	var sx: float = 1 + (1 - pose.sq) * 0.8
 	c.scale(pose.face * d.size * sx, d.size * sy)
+	# a soft shadow on the ground under them
+	c.fill_style = Color(0, 0, 0, 0.3 if pose.grounded else 0.12)
+	c.begin_path()
+	c.ellipse(0.4, 0.6, 8.5 if pose.grounded else 6.0, 2.0, 0, 0, TAU)
+	c.fill()
 
 	# where each leg and arm points (radians from straight down, + forward),
 	# and how much its knee or elbow bends
@@ -135,7 +159,7 @@ static func _leg(v: View, d: Dictionary, x: float, leg: Array, far: bool) -> voi
 	_shape(v, _capsule(hip, knee, 2.0), _shade(d.legs, far), line)
 	_shape(v, _capsule(knee, foot, 1.8), _shade(d.legs, far), line)
 	# a little round boot, toe forward
-	_shape(v, _ellipse(foot + Vector2(0.9, -0.6), 2.6, 1.9), _shade(d.boots, far), line)
+	_shape(v, _ellipse(foot + Vector2(0.9, -0.6), 2.6, 1.9), _shade(d.boots, far), line, false)
 
 
 static func _arm(v: View, d: Dictionary, x: float, arm: Array, far: bool, atk: float) -> void:
@@ -149,7 +173,7 @@ static func _arm(v: View, d: Dictionary, x: float, arm: Array, far: bool, atk: f
 	var sleeve: Variant = _shade(d.top, far)
 	_shape(v, _capsule(sh, elbow, 1.8), sleeve, line)
 	_shape(v, _capsule(elbow, hand, 1.5), sleeve, line)
-	_shape(v, _ellipse(hand, 1.5, 1.5), _shade(d.skin, far), line)
+	_shape(v, _ellipse(hand, 1.5, 1.5), _shade(d.skin, far), line, false)
 	if not far and d.weapon == "shield":
 		_shield(v, d, hand)
 	if far and d.weapon == "daggers":
@@ -177,9 +201,9 @@ static func _torso(v: View, d: Dictionary) -> void:
 		for sx in [-3.8, 3.4]:
 			_shape(v, _ellipse(Vector2(sx, SHOULDER + 0.6), 2.8, 2.1), d.metal, line)
 	# the collar
-	_shape(v, _ellipse(Vector2(0.2, SHOULDER), 3.6, 1.6), d.trim, line)
+	_shape(v, _ellipse(Vector2(0.2, SHOULDER), 3.6, 1.6), d.trim, line, false)
 	# the element's mark, a badge on the chest
-	_shape(v, _ellipse(Vector2(1.0, SHOULDER + 4.2), 1.4, 1.4), d.accent, line)
+	_shape(v, _ellipse(Vector2(1.0, SHOULDER + 4.2), 1.4, 1.4), d.accent, line, false)
 
 
 static func _face(v: View, d: Dictionary) -> void:
@@ -187,7 +211,7 @@ static func _face(v: View, d: Dictionary) -> void:
 	var h := HEAD
 	var line: Variant = d.line
 	# the face: a soft round head, a little wider than tall, and a neck
-	_shape(v, _capsule(Vector2(h.x - 0.2, h.y + 7.0), Vector2(h.x - 0.2, h.y + 10.5), 1.6), _dark(d.skin, 0.9), line)
+	_shape(v, _capsule(Vector2(h.x - 0.2, h.y + 7.0), Vector2(h.x - 0.2, h.y + 10.5), 1.6), _dark(d.skin, 0.9), line, false)
 	_shape(v, _ellipse(h + Vector2(0.3, 0.6), R, R * 0.94), d.skin, line)
 	# cheeks
 	for e in [[4.6, 1.0], [-0.6, 0.75]]:
@@ -288,6 +312,13 @@ static func _hair_part(v: View, d: Dictionary, part: String) -> void:
 	var shapes: Array = []
 	for s in style[part]:
 		shapes.append(_piece(s))
+	if part == "front":
+		# the fringe's shadow on the forehead
+		var face := _ellipse(HEAD + Vector2(0.3, 0.6), R, R * 0.94)
+		var down := Transform2D(0.0, Vector2(-0.5, 1.6))
+		for sh in shapes:
+			for p in Geometry2D.intersect_polygons(face, down * sh):
+				_fill(v, p, Color(_dark(d.skin, 0.78), 0.85))
 	_group(v, shapes, d.hair_dk if part == "back" else d.hair, d.line)
 	if part == "front":
 		# the shine across the crown
@@ -398,7 +429,7 @@ static func _scarf(v: View, d: Dictionary, speed: float, bob: float) -> void:
 	var pts := top + bot
 	var accent := Color(d.accent)
 	if water:
-		_shape(v, pts, Color(accent, 0.72), Color(Color(d.line), 0.6))
+		_shape(v, pts, Color(accent, 0.72), Color(Color(d.line), 0.6), false)
 		# the light running along it
 		c.fill_style = Color(1, 1, 1, 0.65)
 		for i in range(1, mid.size() - 1, 2):
@@ -414,9 +445,9 @@ static func _scarf(v: View, d: Dictionary, speed: float, bob: float) -> void:
 			c.arc(b.x, b.y, 0.6 + age * 0.6, 0, TAU)
 			c.fill()
 	else:
-		_shape(v, pts, accent, d.line)
+		_shape(v, pts, accent, d.line, false)
 	# wrapped round the neck
-	_shape(v, _ellipse(Vector2(0.0, SHOULDER - 0.4), 4.0, 1.8), Color(accent, 0.9 if water else 1.0), d.line)
+	_shape(v, _ellipse(Vector2(0.0, SHOULDER - 0.4), 4.0, 1.8), Color(accent, 0.9 if water else 1.0), d.line, false)
 
 
 static func _cape(v: View, d: Dictionary, speed: float, pose: Dictionary) -> void:
@@ -447,7 +478,7 @@ static func _weapon(v: View, d: Dictionary, hand: Vector2, a: float, atk: float)
 				d.metal, line)
 			# the light down the blade
 			_fill(v, PackedVector2Array([hand + n * width * 0.3 + bd * 2, tip - bd * 1.5, hand + bd * 2]), Color(1, 1, 1, 0.7))
-			_shape(v, _capsule(hand - n * 2.4, hand + n * 2.4, 0.7), d.trim, line)
+			_shape(v, _capsule(hand - n * 2.4, hand + n * 2.4, 0.7), d.trim, line, false)
 		"daggers", "hook":
 			var bd := dir.rotated(-1.2) if atk <= 0 else dir
 			var tip := hand + bd * 6.0
@@ -508,67 +539,80 @@ static func _ring(v: View, d: Dictionary, n: int, pose: Dictionary, front: bool)
 		if (sin(a) > 0) != front:
 			continue
 		var e := Vector2(cos(a) * rx, sin(a) * ry).rotated(-0.18) + Vector2(0, cy)
-		c.save()
 		if front:
-			c.shadow_color = d.accent
-			c.shadow_blur = 7
-			c.fill_style = "#ffffff"
+			# a soft glow and a bright middle: plain fills, which go out with the rest
+			_fill(v, _ellipse(e, 3.2, 3.2), Color(Color(d.accent), 0.3))
+			_fill(v, _ellipse(e, 1.4, 1.4), "#ffffff")
 		else:
-			c.global_alpha = 0.55
-			c.fill_style = d.accent
-		c.begin_path()
-		c.arc(e.x, e.y, 1.4, 0, TAU)
-		c.fill()
-		c.restore()
+			_fill(v, _ellipse(e, 1.4, 1.4), Color(Color(d.accent), 0.55))
 
 
 # ── shapes ────────────────────────────────────────────────────────────────
 
-## a shape with its line round it
-static func _shape(v: View, pts: PackedVector2Array, col: Variant, line: Variant) -> void:
-	_group(v, [pts], col, line)
+## a shape with its line round it (shaded, unless it's too small to show it)
+static func _shape(v: View, pts: PackedVector2Array, col: Variant, line: Variant, shade := true) -> void:
+	_group(v, [pts], col, line, shade)
 
 
-## several shapes as one: all their lines, then all their fills
-static func _group(v: View, shapes: Array, col: Variant, line: Variant) -> void:
+## several shapes as one: all their lines, then each one filled and shaded
+## in turn (so where curls overlap, each later curl's shading sits on the
+## one before - which is what makes curls look like curls)
+static func _group(v: View, shapes: Array, col: Variant, line: Variant, shade := true) -> void:
 	for s in shapes:
 		for grown in Geometry2D.offset_polygon(s, LINE, Geometry2D.JOIN_ROUND):
 			_fill(v, grown, line)
+	var base := Color(col) if col is String else col as Color
+	if not shade:
+		for s in shapes:
+			_fill(v, s, base)
+		return
+	var lit := Color(base.lerp(_rim, 0.5), base.a)
+	var shadow := Color(base.r * 0.68, base.g * 0.72, base.b * 0.82, base.a)
+	var away := Transform2D(0.0, -LIGHT * 0.9)
+	var toward := Transform2D(0.0, LIGHT * 1.7)
 	for s in shapes:
-		_fill(v, s, col)
+		_fill(v, s, base)
+		for p in Geometry2D.clip_polygons(s, toward * s):
+			_fill(v, p, shadow)
+		for p in Geometry2D.clip_polygons(s, away * s):
+			_fill(v, p, lit)
 
 
 static func _fill(v: View, pts: PackedVector2Array, col: Variant) -> void:
 	var c = v.c
 	c.fill_style = col
-	c.begin_path()
-	c.move_to(pts[0].x, pts[0].y)
-	for i in range(1, pts.size()):
-		c.line_to(pts[i].x, pts[i].y)
-	c.close_path()
-	c.fill()
+	c.fill_points(pts)
 
 
-static func _ellipse(o: Vector2, rx: float, ry: float, n := 16) -> PackedVector2Array:
-	var pts := PackedVector2Array()
-	for i in n:
-		var a := TAU * i / n
-		pts.append(o + Vector2(cos(a) * rx, sin(a) * ry))
-	return pts
+## shapes are built from these, scaled and placed natively (Transform2D *
+## PackedVector2Array) rather than point by point in script
+static var _circle := PackedVector2Array()
+static var _half := PackedVector2Array()
 
 
-## a limb: a bar with round ends, from a to b
+static func _units() -> void:
+	for i in 12:
+		_circle.append(Vector2.from_angle(TAU * i / 12))
+	for i in 5:
+		_half.append(Vector2.from_angle(PI / 2 - PI * i / 4.0))
+
+
+static func _ellipse(o: Vector2, rx: float, ry: float) -> PackedVector2Array:
+	if _circle.is_empty():
+		_units()
+	return Transform2D(Vector2(rx, 0), Vector2(0, ry), o) * _circle
+
+
+## a limb: a bar with round ends, from a to b - a half circle round each end
 static func _capsule(a: Vector2, b: Vector2, r: float) -> PackedVector2Array:
+	if _half.is_empty():
+		_units()
 	var dvec := b - a
 	if dvec.length() < 0.001:
 		dvec = Vector2(0, 1)
-	var dir := dvec.normalized()
-	var n := Vector2(-dir.y, dir.x)
-	var pts := PackedVector2Array()
-	for i in 7:
-		pts.append(b + n.rotated(-PI * i / 6.0) * r)
-	for i in 7:
-		pts.append(a + (-n).rotated(-PI * i / 6.0) * r)
+	var ang := dvec.angle()
+	var pts := Transform2D(ang, Vector2(r, r), 0.0, b) * _half
+	pts.append_array(Transform2D(ang + PI, Vector2(r, r), 0.0, a) * _half)
 	return pts
 
 

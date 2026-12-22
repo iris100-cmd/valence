@@ -6,6 +6,7 @@ extends RefCounted
 
 const View := preload("res://render/view.gd")
 const Works := preload("res://render/paint/works.gd")
+const Atmosphere := preload("res://render/paint/atmosphere.gd")
 
 
 static func draw_solids(v: View) -> void:
@@ -51,6 +52,10 @@ static func draw_solids(v: View) -> void:
 			continue
 		var key := solid_key(s)
 		v.kept(key, func(): _draw_solid(v, s, s.x - v.cam))
+		# the painted look renders it further: depth, stones, flowers or moss -
+		# not the prototype's
+		if v.look == "painted" and not s.oneway:
+			v.kept("detail " + key, func(): Atmosphere.solid_detail(v, s))
 
 		# ground furniture: only on the floor slab, and only where it actually sits.
 		# The caps sway, so they're drawn live, between the stalagmites and the

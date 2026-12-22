@@ -56,19 +56,22 @@ static func draw_sky(v: View, out: float) -> void:
 	g.add_color_stop(1, "#fff1cf")
 	c.fill_style = g
 	c.fill_rect(0, 0, W, H)
-	# the far forest, two lines of crowns
-	_trees(v, 0.12, FLOOR_Y - 70 - camY * 0.12, 26, 60, "#a9cfae", 9101)
-	_trees(v, 0.2, FLOOR_Y - 40 - camY * 0.2, 34, 90, "#86b993", 9203)
+	_clouds(v)
 	c.restore()
+	# the far forest, two lines of crowns - kept, sliding at their parallax
+	v.kept_parallax("trees far", 0.12, func(): _trees(v, 0.12, FLOOR_Y - 70, 26, 60, "#a9cfae", 9101), out)
+	v.kept_parallax("trees near", 0.2, func(): _trees(v, 0.2, FLOOR_Y - 40, 34, 90, "#86b993", 9203), out)
 
 
 static var _tree_lines := {}
 
 
 ## a line of rounded crowns across the world at parallax `par`, its base at
-## screen y `base` (scenery that starts nowhere and ends nowhere: 46px apart)
-static func _trees(v: View, par: float, base: float, step: float, tall: float, col: String, seed: int) -> void:
+## `base0` above the camera's height at parallax (scenery that starts
+## nowhere and ends nowhere)
+static func _trees(v: View, par: float, base0: float, step: float, tall: float, col: String, seed: int) -> void:
 	var c = v.c
+	var base: float = base0 - v.cam_y * par
 	if not _tree_lines.has(seed):
 		var r := v.seeded(seed)
 		var pts: Array = []
@@ -207,15 +210,8 @@ static func _leaves(v: View, k: float) -> void:
 			var col: String = Look.AUTUMN[int(r.next() * 3)]
 			var sx: float = wx - v.cam + sin(t * 1.3 + ph) * 14
 			var sy: float = fposmod(y0 + t * fall, v.H + 40) - 20
-			c.save()
-			c.global_alpha = 0.85 * k
-			c.translate(sx, sy)
-			c.rotate(t * 2.0 + ph)
-			c.fill_style = col
-			c.begin_path()
-			c.ellipse(0, 0, 3.2, 1.6, 0, 0, TAU)
-			c.fill()
-			c.restore()
+			c.fill_style = Color(Color(col), 0.85 * k)
+			v.blob(sx, sy, 3.2, 1.6, t * 2.0 + ph)
 
 
 ## Firstlight's trees, behind the huts: dark trunks and round crowns in three
@@ -311,13 +307,9 @@ static func _spores(v: View, k: float, col: String, par: float, spacing: float, 
 			var sy: float = fposmod(y0 - t * rise, H + 60) - 30
 			var tw := 0.55 + 0.45 * sin(t * 2.3 + ph)
 			c.fill_style = Color(base, 0.10 * k * tw)
-			c.begin_path()
-			c.arc(sx, sy, sz * 3.2, 0, TAU)
-			c.fill()
+			v.blob(sx, sy, sz * 3.2, sz * 3.2)
 			c.fill_style = Color(base, 0.55 * k * tw)
-			c.begin_path()
-			c.arc(sx, sy, sz * 0.8, 0, TAU)
-			c.fill()
+			v.blob(sx, sy, sz * 0.8, sz * 0.8)
 
 
 ## sunlight through the canopy: long pale wedges leaning one way, slow to move
@@ -348,3 +340,171 @@ static func _shafts(v: View, k: float) -> void:
 		c.line_to(x + lean, H)
 		c.close_path()
 		c.fill()
+
+
+# ── more rendered: depth in the ground, the cave's far rock, clouds ──────
+
+## A piece of ground, rendered: shade deepening into the earth below its
+## top, stones in the soil, and along the grass - flowers in the open, moss
+## that glows in the cave. Static, so kept (Ground.draw_solids keeps it
+## right after the piece it belongs to). Drawn as the rest of a kept
+## drawing is: from cam, which View.kept sets.
+static func solid_detail(v: View, s: Dictionary) -> void:
+	var c = v.c
+	var K: Dictionary = v.K
+	var sx: float = s.x - v.cam
+	var deep := minf(s.h, 240.0)
+	# the earth darkening with depth
+	var g := c.create_linear_gradient(0, s.y + 16, 0, s.y + deep)
+	g.add_color_stop(0, "rgba(0,0,0,0)")
+	g.add_color_stop(1, "rgba(0,0,0,0.42)")
+	c.fill_style = g
+	c.fill_rect(sx, s.y + 16, s.w, deep - 16)
+	if s.h > deep:
+		c.fill_style = "rgba(0,0,0,0.42)"
+		c.fill_rect(sx, s.y + deep, s.w, s.h - deep)
+	var r := v.seeded(int(floorf(s.x)) * 7 + int(floorf(s.y)))
+	# stones bedded in the soil, near the top
+	if not s.rock and s.h > 40:
+		var x: float = s.x + 10 + r.next() * 60
+		while x < s.x + s.w - 14:
+			var sy: float = s.y + 28 + r.next() * minf(140, s.h - 40)
+			var w: float = 6 + r.next() * 10
+			c.fill_style = "rgba(20,14,12,0.55)"
+			c.begin_path()
+			c.ellipse(x - v.cam, sy, w, w * 0.6, 0, 0, TAU)
+			c.fill()
+			c.fill_style = "rgba(255,240,220,0.10)"
+			c.begin_path()
+			c.ellipse(x - v.cam - w * 0.2, sy - w * 0.22, w * 0.55, w * 0.25, 0, 0, TAU)
+			c.fill()
+			x += 70 + r.next() * 120
+	# along the top: flowers outside, glowing moss in the cave
+	if s.rock or s.grate:
+		return
+	var x2: float = s.x + 6 + r.next() * 30
+	while x2 < s.x + s.w - 6:
+		var px: float = x2 - v.cam
+		var cave: bool = x2 < K.CAVE_MOUTH or s.y > K.FLOOR_Y + 10
+		if cave:
+			for i in 3:
+				var dx: float = (r.next() - 0.5) * 10
+				var a: float = 0.35 + r.next() * 0.4
+				c.fill_style = Color(0.45, 1.0, 0.95, a * 0.35)
+				c.begin_path()
+				c.arc(px + dx, s.y + 1 + r.next() * 3, 2.4, 0, TAU)
+				c.fill()
+				c.fill_style = Color(0.7, 1.0, 0.98, a)
+				c.begin_path()
+				c.arc(px + dx, s.y + 1 + r.next() * 3, 0.9, 0, TAU)
+				c.fill()
+		else:
+			var col: String = ["#fff6e0", "#ffd36b", "#ff9ab8", "#c9b8ff"][int(r.next() * 4)]
+			var hgt: float = 4 + r.next() * 5
+			c.fill_style = "#3f8a3a"
+			c.fill_rect(px - 0.5, s.y - hgt, 1.0, hgt)
+			c.fill_style = col
+			for k in 4:
+				var a2 := k * PI / 2 + 0.4
+				c.begin_path()
+				c.arc(px + cos(a2) * 1.5, s.y - hgt + sin(a2) * 1.5, 1.2, 0, TAU)
+				c.fill()
+			c.fill_style = "#ffe58a"
+			c.begin_path()
+			c.arc(px, s.y - hgt, 0.8, 0, TAU)
+			c.fill()
+		x2 += (26 if cave else 40) + r.next() * (60 if cave else 110)
+
+
+## the cave's far rock: two ranks of columns and spires behind everything,
+## paler with distance, fog lying at their feet
+static func draw_cave_back(v: View, k: float) -> void:
+	if k <= 0.01:
+		return
+	var c = v.c
+	var W := v.W
+	var H := v.H
+	var FLOOR_Y: float = v.K.FLOOR_Y
+	# the two ranks never change: kept, sliding at their parallax
+	v.kept_parallax("cave rank far", 0.22, func(): _cave_rank(v, 0), k)
+	v.kept_parallax("cave rank near", 0.42, func(): _cave_rank(v, 1), k)
+	c.save()
+	c.global_alpha = k
+	# fog at their feet
+	var fy: float = FLOOR_Y - v.cam_y * 0.42 + 40
+	var fog := c.create_linear_gradient(0, fy - 160, 0, fy)
+	fog.add_color_stop(0, "rgba(40,140,160,0)")
+	fog.add_color_stop(1, "rgba(40,140,160,0.25)")
+	c.fill_style = fog
+	c.fill_rect(0, fy - 160, W, 160 + H)
+	c.restore()
+
+
+static func _cave_rank(v: View, which: int) -> void:
+	var c = v.c
+	var W := v.W
+	var FLOOR_Y: float = v.K.FLOOR_Y
+	var ranks := [[0.22, Color("#0f3a48", 0.55), 5171, 340.0], [0.42, Color("#11404f", 0.75), 5303, 250.0]]
+	for rank in [ranks[which]]:
+		var par: float = rank[0]
+		var spacing: float = rank[3]
+		var span: float = v.cam * par
+		var floor_y: float = FLOOR_Y - v.cam_y * par + 40
+		var roof_y: float = -40 - v.cam_y * par
+		var first := int(floorf((span - 200) / spacing))
+		c.fill_style = rank[1]
+		for cell in range(first, first + int(ceilf((W + 400) / spacing)) + 1):
+			var r := v.seeded(rank[2] + cell * 13)
+			var x: float = cell * spacing + r.next() * spacing * 0.6 - span
+			var w: float = 22 + r.next() * 40
+			var kind := r.next()
+			c.begin_path()
+			if kind < 0.35:
+				# a pillar where a stalactite met a stalagmite: flared at the roof and
+				# the floor, thin where they joined
+				var mid: float = lerpf(roof_y, floor_y, 0.35 + r.next() * 0.3)
+				c.move_to(x - w * 1.1, roof_y)
+				c.quadratic_curve_to(x - w * 0.15, roof_y + (mid - roof_y) * 0.55, x - w * 0.18, mid)
+				c.quadratic_curve_to(x - w * 0.15, mid + (floor_y - mid) * 0.5, x - w * 1.2, floor_y)
+				c.line_to(x + w * 1.2, floor_y)
+				c.quadratic_curve_to(x + w * 0.15, mid + (floor_y - mid) * 0.5, x + w * 0.18, mid)
+				c.quadratic_curve_to(x + w * 0.15, roof_y + (mid - roof_y) * 0.55, x + w * 1.1, roof_y)
+			else:
+				# a spire up from the floor and a fang down from the roof
+				var up: float = 120 + r.next() * 200
+				var down: float = 80 + r.next() * 160
+				c.move_to(x - w * 0.5, floor_y)
+				c.quadratic_curve_to(x - w * 0.15, floor_y - up * 0.6, x, floor_y - up)
+				c.quadratic_curve_to(x + w * 0.15, floor_y - up * 0.6, x + w * 0.5, floor_y)
+				c.close_path()
+				c.move_to(x - w * 0.4 + 20, roof_y)
+				c.quadratic_curve_to(x + 20 - w * 0.1, roof_y + down * 0.6, x + 20, roof_y + down)
+				c.quadratic_curve_to(x + 20 + w * 0.1, roof_y + down * 0.6, x + w * 0.4 + 20, roof_y)
+			c.close_path()
+			c.fill()
+
+
+## painted clouds, drifting: a few soft heaps, lit on top, lilac underneath
+static func _clouds(v: View) -> void:
+	var c = v.c
+	var spacing := 700.0
+	var drift := v.time * 4.0
+	var span := v.cam * 0.06 - drift
+	var first := int(floorf((span - 300) / spacing))
+	for cell in range(first, first + int(ceilf((v.W + 600) / spacing)) + 1):
+		var r := v.seeded(8807 + cell * 29)
+		if r.next() < 0.3:
+			continue
+		var cx: float = cell * spacing + r.next() * spacing * 0.5 - span
+		var cy: float = 60 + r.next() * 140 - v.cam_y * 0.05
+		var size: float = 30 + r.next() * 30
+		var puffs: Array = []
+		for i in 6:
+			puffs.append([cx + (i - 2.5) * size * 0.55 + (r.next() - 0.5) * 10, cy - absf(i - 2.5) * -size * 0.08 - r.next() * size * 0.35,
+				size * (0.55 + r.next() * 0.35)])
+		c.fill_style = "rgba(196,190,220,0.55)"
+		for p in puffs:
+			v.blob(p[0], p[1] + p[2] * 0.25, p[2], p[2] * 0.6)
+		c.fill_style = "rgba(255,250,238,0.85)"
+		for p in puffs:
+			v.blob(p[0], p[1], p[2] * 0.92, p[2] * 0.55)

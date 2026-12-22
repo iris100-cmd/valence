@@ -115,6 +115,10 @@ static func draw_background(v) -> void:
 		if v.look == "painted":
 			Atmosphere.draw_sky(v, out)
 
+	# the painted look's far cave rock, behind the roof - not the prototype's
+	if v.look == "painted":
+		Atmosphere.draw_cave_back(v, 1 - out)
+
 	# rolling green hills once you are outside
 	if out > 0.02:
 		c.save()

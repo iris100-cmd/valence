@@ -100,6 +100,32 @@ func kept(key: String, fn: Callable) -> void:
 		fn.call()
 
 
+## a kept drawing that slides at a parallax: `fn` subtracts cam * par from x
+## and cam_y * par from y, as a background layer does; it's drawn once, with
+## both at zero, and placed moved by them. `alpha` fades it as a whole.
+func kept_parallax(key: String, par: float, fn: Callable, alpha := 1.0) -> void:
+	var record := func(): _whole_layer(fn, par)
+	if kept_log != null:
+		kept_log.append([key, record])
+	var at := Transform2D(0.0, Vector2(-(cam * par + KEEP_ORIGIN), -cam_y * par))
+	if not c.keep(look + " " + key, record, at, alpha):
+		c.save()
+		c.global_alpha *= alpha
+		fn.call()
+		c.restore()
+
+
+func _whole_layer(fn: Callable, par: float) -> void:
+	var keep := [cam, cam_y, W]
+	cam = -KEEP_ORIGIN / par
+	cam_y = 0.0
+	W = K.WORLD_W * par + KEEP_ORIGIN + 2000
+	fn.call()
+	cam = keep[0]
+	cam_y = keep[1]
+	W = keep[2]
+
+
 func _whole_world(fn: Callable) -> void:
 	var keep_cam := cam
 	var keep_w := W
@@ -127,6 +153,20 @@ static func clamp(v: float, a: float, b: float) -> float:
 
 static func lerp(a: float, b: float, t: float) -> float:
 	return a + (b - a) * t
+
+
+static var _unit_circle := PackedVector2Array()
+
+
+## a filled ellipse (rx by ry, turned by rot) in the current fill style, as
+## one shape transformed natively - for the painted look's spores, leaves and
+## clouds, drawn by the hundred: tracing each with arc() point by point in
+## script was most of what they cost
+func blob(x: float, y: float, rx: float, ry: float, rot := 0.0) -> void:
+	if _unit_circle.is_empty():
+		for i in 12:
+			_unit_circle.append(Vector2.from_angle(TAU * i / 12))
+	c.fill_points(Transform2D(rot, Vector2(rx, ry), 0.0, Vector2(x, y)) * _unit_circle)
 
 
 func glow(x: float, y: float, r: float, color: Variant, alpha: float) -> void:

@@ -265,7 +265,7 @@ func record(rid: RID, fn: Callable) -> bool:
 ## and from then on put that item in the order wherever it's asked for,
 ## moved by `at` on top of the transform in force. Returns false if it can't
 ## be kept (see record), or keeping is off: the caller draws it as it is.
-func keep(key: Variant, fn: Callable, at: Transform2D) -> bool:
+func keep(key: Variant, fn: Callable, at: Transform2D, alpha := 1.0) -> bool:
 	if not keeping or trace != null or _recording:
 		return false
 	var k: Variant = _kept.get(key)
@@ -275,6 +275,7 @@ func keep(key: Variant, fn: Callable, at: Transform2D) -> bool:
 		RenderingServer.canvas_item_set_visible(r, false)
 		save()
 		_xf = Transform2D.IDENTITY
+		global_alpha = 1.0
 		_clip = PackedVector2Array()
 		_clip_box = Rect2()
 		_clip_is_box = false
@@ -288,6 +289,8 @@ func keep(key: Variant, fn: Callable, at: Transform2D) -> bool:
 	if not k.movable:
 		return false
 	place(k.rid, _xf * at)
+	# (`alpha` fades it as a whole: drawn at full, shown at this)
+	RenderingServer.canvas_item_set_modulate(k.rid, Color(1, 1, 1, alpha))
 	return true
 
 
@@ -585,6 +588,15 @@ func fill() -> void:
 	for sp in _subpaths:
 		if sp.pts.size() >= 3:
 			_fill_poly(sp.pts, fill_style)
+
+
+## a closed shape given whole, as points: one native transform instead of a
+## move_to and a line_to per point (the painted look's people are built of
+## a hundred-odd shapes a frame, and building them point by point in script
+## cost 6ms)
+func fill_points(pts: PackedVector2Array) -> void:
+	if pts.size() >= 3:
+		_fill_poly(_xf * pts, fill_style)
 
 
 func fill_rect(x: float, y: float, w: float, h: float) -> void:

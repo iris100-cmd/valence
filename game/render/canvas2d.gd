@@ -76,6 +76,11 @@ var _frame := 0
 var _recording := false         # drawing into a kept item: everything stays on it
 var _movable := true            # and nothing drawn so far depends on where it lands on the pixel grid
 
+## The painted look's recolouring (render/look.gd): rgb → Color. A colour
+## drawn that's in it, by its rgb, is drawn as the map says, with its own
+## alpha. Empty for the prototype's look.
+var recolour := {}
+
 ## counted for the tests, since begin_frame: commands handed to the
 ## RenderingServer, and shapes drawn into the frame (not into a kept item)
 var commands := 0
@@ -310,6 +315,9 @@ static func _blend(op: String) -> RID:
 		match op:
 			"lighter":
 				code = "shader_type canvas_item;\nrender_mode blend_add;\n"
+			"multiply":
+				# (the painted look's grades: the source's rgb times what's there)
+				code = "shader_type canvas_item;\nrender_mode blend_mul;\n"
 			"saturation":
 				code = SATURATION
 			_:
@@ -801,9 +809,16 @@ func _traced(style: Variant) -> Variant:
 
 
 func _style_color(style: Variant) -> Color:
-	var c := color(style) if not (style is Gradient2D) else Color.WHITE
+	var c := _graded(color(style)) if not (style is Gradient2D) else Color.WHITE
 	c.a *= global_alpha
 	return c
+
+
+func _graded(c: Color) -> Color:
+	if recolour.is_empty():
+		return c
+	var to: Variant = recolour.get(Color(c.r, c.g, c.b).to_rgba32())
+	return c if to == null else Color(to.r, to.g, to.b, c.a)
 
 
 func _fill_poly(poly: PackedVector2Array, style: Variant, convex_quad := false) -> void:
@@ -839,6 +854,8 @@ func _fill_poly(poly: PackedVector2Array, style: Variant, convex_quad := false) 
 func _emit(pts: PackedVector2Array, idx: PackedInt32Array, style: Variant) -> void:
 	if style is Gradient2D:
 		var g: Gradient2D = style
+		if not recolour.is_empty():
+			g = g.graded(_graded)
 		# on the shader's own item - except in a kept drawing, which is one
 		# item and drawn once, so the CPU's way costs nothing that matters;
 		# and in the memory's blends, which an item can't do as well
@@ -957,7 +974,7 @@ func _shadow(pts: PackedVector2Array) -> void:
 	var s2 := sigma * sigma + r * r / 4
 	var peak := minf(1.0, r * r / (2 * s2))
 	var reach := 3.0 * sqrt(s2)
-	var sc := color(shadow_color)
+	var sc := _graded(color(shadow_color))
 	var g := Gradient2D.radial(centre.x, centre.y, 0.0, centre.x, centre.y, reach)
 	for i in 7:
 		var t := i / 6.0

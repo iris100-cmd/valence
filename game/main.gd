@@ -38,6 +38,7 @@ var sfx: Sfx = null          # none while the tools are photographing or timing 
 ## what the simulation and the world's drawing have cost since dev/bench.gd last looked (µs)
 var cost := {"step": 0, "draw": 0}
 
+var look := "prototype"  # dev: L flips to the painted look (render/look.gd) and back
 var lineup := 0          # dev: which four of the ten are fielded
 var god_mode := false    # dev: nothing lands
 var place := -1          # dev: the last place T took you
@@ -63,6 +64,11 @@ func _ready() -> void:
 	hud.help_lines = HELP
 	get_tree().root.size_changed.connect(_fit)
 	_fit()
+	# --look=painted: the painted look from the start (for --frame-bench to time it)
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--look="):
+			look = a.substr(7)
+			view.look = look
 	var tool_run := false
 	for a in OS.get_cmdline_user_args():
 		tool_run = tool_run or a.begins_with("--shots=") or a == "--bench" or a.begins_with("--ui-shots=") \
@@ -92,6 +98,7 @@ func _boot() -> void:
 	sim.Editor.load_user_map(sim)            # the map you drew, laid over the world before anything else
 	dev = Dev.new(sim)
 	view = View.new(canvas, sim)
+	view.look = look
 	screen.attach(sim)
 	screen.anim.clear()
 	places = dev.landmarks().filter(func(m): return not is_nan(m.x))
@@ -164,6 +171,7 @@ func _shots(spec_path: String) -> void:
 	# unless the spec asks for the game as shipped
 	sim = Sim.new(spec.get("faithful", true))
 	sim.setup_sandbox()
+	# look: "painted" photographs the painted look instead (for looking at, not comparing)
 	# keep: false draws the ground fresh every frame, as it used to be, for
 	# tools/shots.js to hold the kept ground to;
 	Canvas2D.keeping = spec.get("keep", true)
@@ -173,6 +181,7 @@ func _shots(spec_path: String) -> void:
 	var suffix: String = spec.get("suffix", "godot")
 	dev = Dev.new(sim)
 	view = View.new(canvas, sim)
+	view.look = spec.get("look", "prototype")
 	var width := int(spec.get("width", 960))
 	if width != 960:
 		# anything the drawing doesn't cover shows up magenta
@@ -465,7 +474,7 @@ const HELP := [
 	"A D / arrows  move        SPACE W  jump (hold for height)        S + SPACE  drop through a grating",
 	"CLICK J Z  attack        RIGHT-CLICK K X  heavy (ctrl+click on a trackpad)        1-4  swap   TAB Q  next",
 	"E  talk / use / read     B  bond     P  party     G  summon     N  map     M  mute     ESC  close     F2 or `  map editor",
-	"dev:  [ ]  change who's in the party   T  next place   SHIFT+T  previous   Y  the memory",
+	"dev:  [ ]  change who's in the party   T  next place   SHIFT+T  previous   Y  the memory   L  painted look",
 	"dev:  R  radical   F  drifter   O  fight the Oxidizer   I  fight Brine   C  clear   = -  party level   V  invincible   H  hide this",
 ]
 
@@ -473,6 +482,10 @@ const HELP := [
 func _dev_keys() -> void:
 	if Input.is_action_just_pressed("dev_help"):
 		hud.help_on = not hud.help_on
+	if Input.is_action_just_pressed("dev_look"):
+		look = "prototype" if look == "painted" else "painted"
+		view.look = look
+		sim.toast("the painted look" if look == "painted" else "the prototype's look")
 	var step := 0
 	if Input.is_action_just_pressed("dev_lineup_next"):
 		step = 1

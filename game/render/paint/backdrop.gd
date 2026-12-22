@@ -11,6 +11,9 @@ extends RefCounted
 ## because that order is what decides every later item's shape.
 
 
+const Atmosphere := preload("res://render/paint/atmosphere.gd")
+
+
 static func draw_works_backdrop(v, a: float) -> void:
 	var c = v.c
 	var cam: float = v.cam
@@ -108,6 +111,9 @@ static func draw_background(v) -> void:
 		c.fill_style = PAL.sky
 		c.fill_rect(0, 0, W, H)
 		c.restore()
+		# the painted look's sky and far forest (render/paint/atmosphere.gd) - not the prototype's
+		if v.look == "painted":
+			Atmosphere.draw_sky(v, out)
 
 	# rolling green hills once you are outside
 	if out > 0.02:

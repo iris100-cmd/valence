@@ -39,6 +39,17 @@ static func radial(ax: float, ay: float, ar: float, bx: float, by: float, br: fl
 	return g
 
 
+## a copy with every stop's colour put through `fn` (the painted look's recolouring)
+func graded(fn: Callable) -> RefCounted:
+	var g = load("res://render/gradient2d.gd").new()
+	g.kind = kind
+	g.x0 = x0; g.y0 = y0; g.r0 = r0; g.x1 = x1; g.y1 = y1; g.r1 = r1
+	g.offsets = offsets.duplicate()
+	for col in colors:
+		g.colors.append(fn.call(col))
+	return g
+
+
 func add_color_stop(t: float, c: Variant) -> void:
 	var col: Color = c if c is Color else load("res://render/canvas2d.gd").color(c)
 	# keep stops ordered; an equal offset goes after the ones already there

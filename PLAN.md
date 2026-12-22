@@ -13,7 +13,7 @@ The HTML file proved the game. This is the plan for rebuilding it on a real engi
 | **Platforms** | PC (Steam) and mobile (iOS + Android) |
 | **Business** | Free-to-play, real money can buy pulls |
 | **Engine** | Godot 4 (4.7.x), scripts in GDScript |
-| **Art** | The current code-drawn look, for now — can change later |
+| **Art** | A painted look from the Pinterest board, built beside the prototype's (see "The painted look") — the prototype's stays the measured reference until milestone 1 is signed off |
 | **Team** | You direct, design and playtest; Claude writes the code |
 | **First milestone** | A faithful port of Version 35, built mobile-ready |
 | **The HTML game** | Frozen at Version 35. It is the spec, and stays playable at the artifact link |
@@ -209,6 +209,41 @@ Progress:
 - **An icon**: Aqua, drawn by the game's own drawPlayer on the interface's blue (`game/dev/icon.gd` makes it) — a placeholder like the rest of the art.
 - **Still to do:** plug in the Android phone (USB debugging on) and run `npm run bench:phone`; install Xcode for iOS; then choose the renderer on the numbers. If arriving somewhere stalls on the phone, the ground can be drawn and kept on the title card instead.
 
+### The painted look — started early, beside the port *(2026-12-21)*
+
+You pinned the direction on Pinterest ("游戏", pinterest.com/irisxie100), in nine sections, each a style or a place:
+
+| Section | Pins | What it shows | In Valence |
+|---|---|---|---|
+| character art style | 3 | Cookie Run Kingdom cookies: chibi, big heads and eyes, tinted outlines, themed costumes | how the whole cast is drawn |
+| aqua | 4 | blue curly hair with a shell clip and water on the skin; the Sea Fairy cookie; a knight with a scarf | Aqua |
+| cool character (decide which later) | 5 | moon mage, fencer, leaf elf, sword girl, hooded archer | a pool for the others |
+| general art style | 9 | pixel-art platformer forests and caves, Hollow Knight: Silksong, light through foliage | the overall look |
+| Tutorial cave + outside cave (Firstlight) | 13 | glowing cyan and green caves, light pouring through a cave mouth, forests and streams, an autumn village, a treehouse village | the Silent Cave, the road, Firstlight |
+| ionworks | 8 | giant fans, pipes and gears, a furnace hall, labs of glowing green and blue tanks | the Ionworks |
+| alkali kingdom | 11 | red canyons, lava and crystal caves, an explosion (alkali metal meets water) | Saltmarch (planned) |
+| fluidity kingdom | 8 | underwater ruins, flooded marble halls, glass domes, waterfall stairs | King Mercury's kingdom (planned) |
+| noble gas council | 4 | a golden cathedral, a white palace, ruins floating in cloud | the Noble Gas Council (planned) |
+
+(Pinterest's board page doesn't render to a fetcher; its RSS gives only the newest 25 pins. The sections come from `pinterest.com/resource/BoardSectionsResource/get/` with the board's id, and each section's pins from `BoardSectionPinsResource` with the header `X-Pinterest-PWS-Handler: www/[username]/[slug]/[section_slug].js`.)
+
+Decided:
+
+- **The cast become people who are elements.** Each wears its element: its atom's colours, its weight (Kohl and Aurum broad, Wick and Lume slight), what its class carries, and a ring of its outer electrons turning round it.
+- **The places: painted, flat shapes.** Layered silhouettes, gradients, light, fog and glow — what code draws well.
+- **Now, and switchable.** `L` in play flips between the prototype's look and the painted one. The prototype's stays the default, and everything milestone 1 measures (`npm run shots`, `test_ui`, the parity tests) is measured on it, unchanged.
+
+The first slice (`game/render/look.gd`, `render/paint/people.gd`, `render/paint/atmosphere.gd`):
+
+- **The world is recoloured, not redrawn**: a map from each of the prototype's scenery colours to the board's (the cave deep teal, the grass sunlit, the Ionworks green), applied by the canvas as it draws.
+- **Each place is graded like a painting**: one colour multiplied over the scenery — cool in the cave and darkest at its floor, warm in the open, green in the works — then its lights added back so they glow through it: the caps, the crystals, spores drifting in the dark, slanting sunlight and dust outside. The open air gets a sky deepening upward from warm light, and two far tree lines. The people, enemies and fighting are drawn after the grade, ungraded, so they stand in the light.
+- **All ten as people, in the Cookie Run style**, drawn in code at about 44px: a head nearly half the height, big eyes with light in them, every part outlined in a tinted line, hair built of curls and locks, and an ornament for what each is made of (Aqua's shell, Wick's flame, Oxa's storm cloud, Lume's halo, Kohl's diamond, Vesper's star, Aurum's crown). Aqua is from his own section: blue curls, a seashell clip, water on his cheeks, a scarf of water trailing bubbles. They stand, run (by distance, so feet don't slide), rise, fall and swing in time with the swing. `game/dev/cast.gd` draws the sheet large (`build/cast.png`).
+- **The cave's mouth** lets daylight in: a soft beam leaning in along the floor from the way out, brightest just inside.
+- **Firstlight is the autumn village**: cream walls, red roofs, orange and gold trees behind the huts (drawn once and kept), a golden afternoon grade, leaves coming down.
+- Still atoms in the painted look: the townsfolk and Kess, enemies, compounds (water), the pull card and the HUD tile.
+
+**The honest limit:** code-drawn people at 44px read by colour, silhouette and the Cookie Run shapes, but they're nowhere near the polish of the board's character art. Portraits for pulls, menus and dialogue — where people are seen large — need drawn art, from an artist or generated. That choice is still open. So is pixel art: the "general art style" section leans that way, against the earlier answer of painted, flat shapes.
+
 ### Milestone 1 is done when
 
 1. every ported test passes headless,
@@ -255,6 +290,8 @@ To be planned in detail when we get there.
 | | When |
 |---|---|
 | Renderer | Stage 5, on measured numbers |
+| Who draws the cast's portraits (pulls, menus, dialogue): an artist, or generated | The painted look |
+| Vesper's and Aurum's pronouns — the docs never say | The painted look |
 | Touch scheme; Vesper's aim on a phone | M2 |
 | Server provider (e.g. Nakama, PlayFab, Firebase) | M4 |
 | The game's name | Any time — everything is still a placeholder |

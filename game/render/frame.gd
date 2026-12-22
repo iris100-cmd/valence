@@ -20,6 +20,7 @@ const Overlays := preload("res://render/paint/overlays.gd")
 const Story := preload("res://render/paint/story.gd")
 const Gacha := preload("res://render/paint/gacha.gd")
 const EditorPaint := preload("res://render/paint/editor.gd")
+const Atmosphere := preload("res://render/paint/atmosphere.gd")
 
 
 ## layer_timer, if given, is called as layer_timer.call(name, fn) and must call
@@ -43,8 +44,14 @@ static func paint(v: View, shake: Vector2, layer_timer: Variant = null) -> void:
 	run.call("hazards", Ground.draw_hazards)
 	run.call("works", Works.draw_works)
 	run.call("deposits", Machinery.draw_deposits)
+	if v.look == "painted":
+		run.call("trees", Atmosphere.draw_town_trees)
 	run.call("town", Town.draw_town)
 	run.call("nodes", Machinery.draw_nodes)
+	# the painted look (render/look.gd) grades the places, and not the people
+	# drawn from here on - not the prototype's
+	if v.look == "painted":
+		run.call("grade", Atmosphere.draw_grade)
 	run.call("npcs", Story.draw_npcs)
 	run.call("ions", Foes.draw_ions)
 	run.call("drops", Foes.draw_drops)
@@ -64,6 +71,8 @@ static func paint(v: View, shake: Vector2, layer_timer: Variant = null) -> void:
 	run.call("waves", Effects.draw_waves)
 	run.call("parts", Actors.draw_parts)
 	c.restore()
+	if v.look == "painted":
+		run.call("air", Atmosphere.draw_air)
 	if v.sim.map_open:
 		run.call("map", Overlays.draw_map)
 	run.call("memory", Overlays.draw_memory)

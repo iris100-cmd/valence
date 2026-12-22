@@ -15,6 +15,7 @@ extends RefCounted
 const Canvas2D := preload("res://render/canvas2d.gd")
 const Seeded := preload("res://core/seeded.gd")
 const Data := preload("res://core/data.gd")
+const Look := preload("res://render/look.gd")
 
 var c: Canvas2D
 var sim                  # core/sim/sim.gd
@@ -27,6 +28,9 @@ var PAL: Dictionary
 var WPAL: Dictionary
 var sc: Dictionary       # scenery.json: ceilBands, stals, stalags, mounds, houses, pools, caps, pods, shafts, crystals, motes
 var K: Dictionary        # world.json constants: FLOOR_Y, LEDGE_Y, WORKS_Y, TOWN_X0 ...
+## "prototype" - the prototype's own look, which everything is measured
+## against - or "painted", the art direction from the board (render/look.gd)
+var look := "prototype"
 
 # Ground detail is generated ONCE in world coordinates and cached, then drawn
 # with the camera subtracted — otherwise the grass crawls along with you
@@ -51,6 +55,18 @@ func frame() -> void:
 	time = sim.time
 	W = sim.W
 	H = sim.H
+	c.recolour = _painted_colours() if look == "painted" else {}
+
+
+static var _colours := {}
+
+
+## Look.COLOURS, keyed the way Canvas2D looks colours up
+static func _painted_colours() -> Dictionary:
+	if _colours.is_empty():
+		for k in Look.COLOURS:
+			_colours[Color(k).to_rgba32()] = Color(Look.COLOURS[k])
+	return _colours
 
 
 # ═══ kept drawing ═════════════════════════════════════════════════════════
@@ -79,7 +95,8 @@ func kept(key: String, fn: Callable) -> void:
 	if kept_log != null:
 		kept_log.append([key, fn])
 	var at := Transform2D(0.0, Vector2(-(cam + KEEP_ORIGIN), 0.0))
-	if not c.keep(key, func(): _whole_world(fn), at):
+	# (each look keeps its own: the painted one is recoloured as it's drawn)
+	if not c.keep(look + " " + key, func(): _whole_world(fn), at):
 		fn.call()
 
 

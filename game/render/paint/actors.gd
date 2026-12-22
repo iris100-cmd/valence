@@ -7,6 +7,7 @@ extends RefCounted
 const View := preload("res://render/view.gd")
 const Canvas2D := preload("res://render/canvas2d.gd")
 const Data := preload("res://core/data.gd")
+const People := preload("res://render/paint/people.gd")
 
 
 static func draw_player(v: View) -> void:
@@ -56,6 +57,33 @@ static func draw_player(v: View) -> void:
 		c.stroke()
 		c.restore()
 
+	if v.look == "painted":
+		# the painted look: a person, not an atom (render/paint/people.gd)
+		if not blink:
+			People.draw_player(v, ch)
+	else:
+		_atom(v, ch, px, py, blink, charge_k)
+
+	if player.flare != null:     # the heavy's flare — stage 2 sets it
+		var f: Dictionary = player.flare
+		var k2: float = 1 - f.t / f.dur
+		c.save()
+		c.global_alpha = k2 * 0.9
+		var g2 = c.create_radial_gradient(f.x - cam, f.y, f.r * 0.3, f.x - cam, f.y, f.r)
+		g2.add_color_stop(0, "rgba(255,255,255,.9)")
+		g2.add_color_stop(0.5, "rgba(95,224,200,.5)" if f.col == "#5fe0c8" else "rgba(255,122,89,.5)")
+		g2.add_color_stop(1, "rgba(143,231,255,0)")
+		c.fill_style = g2
+		c.begin_path()
+		c.arc(f.x - cam, f.y, f.r, 0, 6.283)
+		c.fill()
+		c.restore()
+
+
+## the prototype's atom: its shells, its body, its eyes
+static func _atom(v: View, ch: Dictionary, px: float, py: float, blink: bool, charge_k: float) -> void:
+	var c = v.c
+	var player = v.sim.player
 	var sy: float = player.sq
 	var sx: float = 1 + (1 - player.sq) * 0.8
 	c.save()
@@ -122,21 +150,6 @@ static func draw_player(v: View) -> void:
 			c.fill()
 			c.restore()
 	c.restore()
-
-	if player.flare != null:     # the heavy's flare — stage 2 sets it
-		var f: Dictionary = player.flare
-		var k2: float = 1 - f.t / f.dur
-		c.save()
-		c.global_alpha = k2 * 0.9
-		var g2 = c.create_radial_gradient(f.x - cam, f.y, f.r * 0.3, f.x - cam, f.y, f.r)
-		g2.add_color_stop(0, "rgba(255,255,255,.9)")
-		g2.add_color_stop(0.5, "rgba(95,224,200,.5)" if f.col == "#5fe0c8" else "rgba(255,122,89,.5)")
-		g2.add_color_stop(1, "rgba(143,231,255,0)")
-		c.fill_style = g2
-		c.begin_path()
-		c.arc(f.x - cam, f.y, f.r, 0, 6.283)
-		c.fill()
-		c.restore()
 
 
 ## Any compound, drawn from its own atom layout. Bonds run from the first

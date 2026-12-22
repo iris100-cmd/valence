@@ -149,3 +149,51 @@ func test_nothing_kept_moves() -> void:
 	eq(moved, [], "and none of them moves with the clock")
 	v.kept_log = null           # (it holds drawing that holds the view: let them go)
 	node.free()
+
+
+## The painted look (render/look.gd) draws everywhere, as every one of the
+## cast, standing, running, in the air and mid-swing - and switching back
+## leaves the prototype's look exactly as it was: no recolouring left on the
+## canvas, and none of its kept ground shared with the painted look's.
+func test_the_painted_look_draws_everywhere() -> void:
+	var sim := Sim.new()
+	sim.setup_sandbox()
+	var node := Node2D.new()
+	var c := Canvas2D.new(node)
+	var v := View.new(c, sim)
+	v.look = "painted"
+	var p = sim.player
+	var drawn := 0
+	for spot in SPOTS:
+		sim.cam = spot[0]
+		sim.cam_y = spot[1]
+		p.x = spot[0] + 470.0
+		p.y = spot[1] + 300.0
+		for id in sim.roster:
+			sim.set_party([id])
+			sim.active = 0
+			sim.sync_active()
+			for pose in [[0.0, 0.0, true, 0.0], [288.0, 0.0, true, 0.0], [100.0, -400.0, false, 0.0],
+					[0.0, 300.0, false, 0.0], [0.0, 0.0, true, 0.2]]:
+				p.vx = pose[0]
+				p.vy = pose[1]
+				p.grounded = pose[2]
+				p.atk = pose[3]
+				v.frame()
+				var n := [0]
+				Frame.paint(v, Vector2.ZERO, func(name: String, fn: Callable):
+					var before := c.drawn
+					fn.call(v)
+					if name == "player":
+						n[0] = c.drawn - before)
+				drawn += 1 if n[0] > 20 else 0
+	eq(drawn, SPOTS.size() * sim.roster.size() * 5, "every one of the cast drawn as a person, in every pose, everywhere")
+	check(not c.recolour.is_empty(), "the painted look recolours the world")
+	v.look = "prototype"
+	v.frame()
+	Frame.paint(v, Vector2.ZERO)
+	check(c.recolour.is_empty(), "and back in the prototype's look, nothing is recoloured")
+	var keys: Array = c._kept.keys()
+	check(keys.any(func(k): return k.begins_with("painted ")) and keys.any(func(k): return k.begins_with("prototype ")),
+		"each look keeps its own ground")
+	node.free()

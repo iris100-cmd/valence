@@ -71,6 +71,7 @@ const ACTIONS := {
 	"dev_place": [KEY_T],
 	"dev_help": [KEY_H],
 	"dev_look": [KEY_L],
+	"dev_pixels": [KEY_U],
 }
 
 ## the actions the simulation reads each tick (light and heavy, and the

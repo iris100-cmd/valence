@@ -98,8 +98,12 @@ func test_keys_reach_the_game() -> void:
 
 	var before := Vector2(p.x, p.y)
 	await tap(KEY_T)
+	await frames(2)
+	check(main.hud.places_open, "T opens the list of places (dev)")
+	await tap(KEY_ENTER)
 	await frames(60)
-	check(Vector2(p.x, p.y).distance_to(before) > 200, "T goes somewhere else (dev)")
+	check(not main.hud.places_open, "Enter goes to the one it opened on, and closes it")
+	check(Vector2(p.x, p.y).distance_to(before) > 200, "which is somewhere else")
 	check(p.grounded, "and lands on its feet")
 
 	main.queue_free()

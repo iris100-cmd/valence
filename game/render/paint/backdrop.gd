@@ -12,6 +12,7 @@ extends RefCounted
 
 
 const Atmosphere := preload("res://render/paint/atmosphere.gd")
+const Scenery := preload("res://render/paint/scenery.gd")
 
 
 static func draw_works_backdrop(v, a: float) -> void:
@@ -143,6 +144,10 @@ static func draw_background(v) -> void:
 		c.fill()
 		c.restore()
 
+	# the painted look's forest in the middle distance - not the prototype's
+	if v.look == "painted":
+		Atmosphere.draw_midground(v, out)
+
 	# ── roof ──
 	var roof_lift: float = out * 340
 	if roof_lift < 330:
@@ -162,11 +167,16 @@ static func draw_background(v) -> void:
 			c.line_to(W + 300, -400)
 			c.close_path()
 			c.fill()
-		for s in sc.stals:
+		for si in sc.stals.size():
+			var s: Dictionary = sc.stals[si]
 			var sx: float = s.x - cam * s.par
 			if sx < -120 or sx > W + 120:
 				continue
 			var ty: float = s.top - roof_lift - camY * s.par
+			# the painted look's: rounded, banded, each its own (Scenery) - not the prototype's
+			if v.look == "painted":
+				Scenery.stalactite(v, si, s, sx, ty)
+				continue
 			c.fill_style = s.col
 			c.begin_path()
 			c.move_to(sx, ty)

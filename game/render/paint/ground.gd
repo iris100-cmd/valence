@@ -7,6 +7,7 @@ extends RefCounted
 const View := preload("res://render/view.gd")
 const Works := preload("res://render/paint/works.gd")
 const Atmosphere := preload("res://render/paint/atmosphere.gd")
+const Scenery := preload("res://render/paint/scenery.gd")
 
 
 static func draw_solids(v: View) -> void:
@@ -51,11 +52,14 @@ static func draw_solids(v: View) -> void:
 			_draw_solid(v, s, sx)
 			continue
 		var key := solid_key(s)
-		v.kept(key, func(): _draw_solid(v, s, s.x - v.cam))
-		# the painted look renders it further: depth, stones, flowers or moss -
-		# not the prototype's
-		if v.look == "painted" and not s.oneway:
-			v.kept("detail " + key, func(): Atmosphere.solid_detail(v, s))
+		if v.look == "painted" and not s.grate:
+			# the painted look: drawn through a clip that rounds its open corners,
+			# then rendered further - depth, stones, flowers or moss (Scenery,
+			# Atmosphere) - not the prototype's
+			v.kept(key, func(): _rounded(v, s, func(): _draw_solid(v, s, s.x - v.cam)))
+			v.kept("detail " + key, func(): _rounded(v, s, func(): Atmosphere.solid_detail(v, s)))
+		else:
+			v.kept(key, func(): _draw_solid(v, s, s.x - v.cam))
 
 		# ground furniture: only on the floor slab, and only where it actually sits.
 		# The caps sway, so they're drawn live, between the stalagmites and the
@@ -91,6 +95,21 @@ static func draw_solids(v: View) -> void:
 				c.ellipse(cx2 + sway - cp.r * 0.3, s.y - cp.h - cp.r * 0.18, cp.r * 0.34, cp.r * 0.24, 0, 0, 6.283)
 				c.fill()
 			v.kept("pools " + key, func(): _pools(v, s))
+
+
+## draw `fn` through the painted look's rounded clip for this piece of ground
+static func _rounded(v: View, s: Dictionary, fn: Callable) -> void:
+	var c = v.c
+	var pts: PackedVector2Array = Scenery.ground_clip(v, s)
+	c.save()
+	c.begin_path()
+	c.move_to(pts[0].x, pts[0].y)
+	for i in range(1, pts.size()):
+		c.line_to(pts[i].x, pts[i].y)
+	c.close_path()
+	c.clip()
+	fn.call()
+	c.restore()
 
 
 ## what a piece of ground's look depends on: the same key, the same picture

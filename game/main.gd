@@ -39,6 +39,8 @@ var sfx: Sfx = null          # none while the tools are photographing or timing 
 var cost := {"step": 0, "draw": 0}
 
 var look := "prototype"  # dev: L flips to the painted look (render/look.gd) and back
+var pixels := false      # dev: U - the painted look in pixel art, or smooth (you preferred smooth)
+var pixel_layer: CanvasLayer
 var lineup := 0          # dev: which four of the ten are fielded
 var god_mode := false    # dev: nothing lands
 var place := -1          # dev: the last place T took you
@@ -53,6 +55,7 @@ func _ready() -> void:
 	add_child(ui_layer)
 	screen = Screen.new()
 	ui_layer.add_child(screen)
+	_pixel_filter()
 	screen.on_new = func(name: String): sim.new_game(name)
 	screen.on_sandbox = func(): sim.start_sandbox()
 	screen.on_load = func(name: String):
@@ -182,6 +185,7 @@ func _shots(spec_path: String) -> void:
 	dev = Dev.new(sim)
 	view = View.new(canvas, sim)
 	view.look = spec.get("look", "prototype")
+	pixels = spec.get("pixels", false)
 	var width := int(spec.get("width", 960))
 	if width != 960:
 		# anything the drawing doesn't cover shows up magenta
@@ -357,6 +361,12 @@ func _input(e: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if hud.places_open:
+		if Input.is_action_just_pressed("dev_place") or Input.is_action_just_pressed("cancel"):
+			hud.close_places()
+		elif Input.is_action_just_pressed("confirm"):
+			hud.choose_focused()
+		return
 	# the end card: R plays it again (the prototype reloaded the page)
 	if sim.state == "end" and Input.is_physical_key_pressed(KEY_R) and not _r_down:
 		_r_down = true
@@ -404,6 +414,53 @@ var _r_down := false
 
 func _process(_delta: float) -> void:
 	queue_redraw()
+	pixel_layer.visible = pixels and view.look == "painted"
+	if pixel_layer.visible:
+		# a block is PIXEL of the game's pixels, however big the window draws them
+		var scale: float = get_window().size.y / 540.0
+		(pixel_layer.get_child(0) as ColorRect).material.set_shader_parameter("block", PIXEL * scale)
+
+
+# ── the painted look in pixel art ─────────────────────────────────────────
+# The board's "general art style" section is mostly pixel-art platformers.
+# The painted look's world - not the interface, which is drawn on a layer
+# above - is shown through a filter that samples it in blocks of PIXEL of the
+# game's pixels and narrows its colours a little, so it reads as pixel art
+# (a 960 x 540 view becomes 480 x 270 pixels). U turns it off and on.
+
+const PIXEL := 2.0
+# (narrowing the colours bands a smooth gradient - the sky came out in rings -
+# so, as pixel artists do, it's dithered: a 4 x 4 ordered pattern nudges each
+# block before it's rounded, and the bands break up into a fine weave)
+const PIXEL_SHADER := """shader_type canvas_item;
+uniform sampler2D screen : hint_screen_texture, filter_nearest;
+uniform float block = 2.0;
+uniform float levels = 28.0;
+const float BAYER[16] = float[16](0.0, 8.0, 2.0, 10.0, 12.0, 4.0, 14.0, 6.0, 3.0, 11.0, 1.0, 9.0, 15.0, 7.0, 13.0, 5.0);
+void fragment() {
+	vec2 cell = floor(FRAGCOORD.xy / block);
+	vec2 px = (cell + 0.5) * block;
+	vec3 c = texture(screen, px * SCREEN_PIXEL_SIZE).rgb;
+	int i = int(mod(cell.y, 4.0)) * 4 + int(mod(cell.x, 4.0));
+	float d = (BAYER[i] / 16.0 - 0.47) / levels;
+	COLOR = vec4(floor((c + d) * levels + 0.5) / levels, 1.0);
+}
+"""
+
+
+func _pixel_filter() -> void:
+	pixel_layer = CanvasLayer.new()
+	pixel_layer.layer = 5            # over the world, under the interface (10)
+	pixel_layer.visible = false
+	add_child(pixel_layer)
+	var rect := ColorRect.new()
+	rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var m := ShaderMaterial.new()
+	m.shader = Shader.new()
+	m.shader.code = PIXEL_SHADER
+	rect.material = m
+	pixel_layer.add_child(rect)
 
 
 var _draw_us := 0
@@ -474,7 +531,7 @@ const HELP := [
 	"A D / arrows  move        SPACE W  jump (hold for height)        S + SPACE  drop through a grating",
 	"CLICK J Z  attack        RIGHT-CLICK K X  heavy (ctrl+click on a trackpad)        1-4  swap   TAB Q  next",
 	"E  talk / use / read     B  bond     P  party     G  summon     N  map     M  mute     ESC  close     F2 or `  map editor",
-	"dev:  [ ]  change who's in the party   T  next place   SHIFT+T  previous   Y  the memory   L  painted look",
+	"dev:  [ ]  change who's in the party   T  go to a place (a list)   Y  the memory   L  painted look   U  pixels",
 	"dev:  R  radical   F  drifter   O  fight the Oxidizer   I  fight Brine   C  clear   = -  party level   V  invincible   H  hide this",
 ]
 
@@ -482,6 +539,9 @@ const HELP := [
 func _dev_keys() -> void:
 	if Input.is_action_just_pressed("dev_help"):
 		hud.help_on = not hud.help_on
+	if Input.is_action_just_pressed("dev_pixels"):
+		pixels = not pixels
+		sim.toast("pixel art" if pixels else "smooth")
 	if Input.is_action_just_pressed("dev_look"):
 		look = "prototype" if look == "painted" else "painted"
 		view.look = look
@@ -541,13 +601,48 @@ func _dev_keys() -> void:
 		p.iframe = maxf(p.iframe, 0.2)
 
 	if Input.is_action_just_pressed("dev_place") and places.size():
-		place = (place + (-1 if Input.is_key_pressed(KEY_SHIFT) else 1) + places.size()) % places.size()
-		var m: Dictionary = places[place]
-		sim.unbond()
-		dev.warp(m.x, m.y)
-		sim.cam = clampf(m.x + 11 - sim.W / 2, 0, sim.WORLD_W - sim.W)
-		sim.cam_y = clampf(m.y - 300, sim.CAM_TOP, sim.CAM_BOT)
-		sim.area_key = ""        # say the name again on arrival
+		_open_places()
+
+
+## the teleport list (ui/hud.gd): every named place - the cave's several
+## stretches told apart by where they are - and the two boss fights
+func _open_places() -> void:
+	var list: Array = []
+	var seen := {}
+	for i in places.size():
+		var m: Dictionary = places[i]
+		var name: String = m.name
+		seen[name] = seen.get(name, 0) + 1
+		if seen[name] > 1 or places.filter(func(o): return o.name == name).size() > 1:
+			name += " · %d" % seen[name]
+		list.append({"label": name, "go": func(): _go_place(i)})
+	list.append({"label": "FIGHT THE OXIDIZER", "go": func(): _fight("ox")})
+	list.append({"label": "FIGHT BRINE", "go": func(): _fight("brine")})
+	hud.open_places(list, (place + 1) % places.size())
+
+
+func _go_place(i: int) -> void:
+	place = i
+	var m: Dictionary = places[i]
+	sim.unbond()
+	dev.warp(m.x, m.y)
+	sim.cam = clampf(m.x + 11 - sim.W / 2, 0, sim.WORLD_W - sim.W)
+	sim.cam_y = clampf(m.y - 300, sim.CAM_TOP, sim.CAM_BOT)
+	sim.area_key = ""        # say the name again on arrival
+
+
+## the same as the dev keys O and I
+func _fight(who: String) -> void:
+	var brine := who == "brine"
+	var p := sim.player
+	dev.clear()
+	dev.drop_boss()
+	sim.unbond()
+	dev.warp(7940.0 if brine else 4940.0, -1140.0 if brine else 398.0)
+	sim.cam = clampf(p.x + 11 - sim.W / 2, 0, sim.WORLD_W - sim.W)
+	sim.cam_y = (sim.WORKS_Y - 240) if brine else 0.0
+	dev.summon_boss(who)
+	sim.toast(("BRINE" if brine else "THE OXIDIZER") + " — level %d" % sim.boss.lvl)
 
 
 func _status() -> String:

@@ -6,6 +6,8 @@ extends RefCounted
 ## A world-layer function: it runs inside translate(0, -camY), so it
 ## subtracts `cam` from x and never subtracts camY.
 
+const Scenery := preload("res://render/paint/scenery.gd")
+
 
 static func draw_town(v) -> void:
 	var c = v.c
@@ -18,6 +20,10 @@ static func draw_town(v) -> void:
 	var TOWN_Y: float = v.K.TOWN_Y
 
 	if cam > TOWN_X1 + 200 or cam + W < TOWN_X0 - 200:
+		return
+	# the painted look builds its huts in detail (Scenery) - not the prototype's
+	if v.look == "painted":
+		Scenery.draw_town(v)
 		return
 	for hh in houses:
 		var sx: float = hh.x - cam

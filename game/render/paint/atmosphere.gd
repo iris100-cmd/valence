@@ -20,6 +20,7 @@ extends RefCounted
 
 const View := preload("res://render/view.gd")
 const Look := preload("res://render/look.gd")
+const Scenery := preload("res://render/paint/scenery.gd")
 
 
 ## how much of the view is cave, open air, and Ionworks, and how near
@@ -51,16 +52,17 @@ static func draw_sky(v: View, out: float) -> void:
 	c.save()
 	c.global_alpha = out
 	var g := c.create_linear_gradient(0, horizon - 520, 0, horizon + 40)
-	g.add_color_stop(0, "#6fa9a6")
-	g.add_color_stop(0.55, "#bcdcc4")
-	g.add_color_stop(1, "#fff1cf")
+	g.add_color_stop(0, "#5f8cc0")
+	g.add_color_stop(0.4, "#a9a8d8")
+	g.add_color_stop(0.72, "#f0c4b8")
+	g.add_color_stop(1, "#ffe7bc")
 	c.fill_style = g
 	c.fill_rect(0, 0, W, H)
 	_clouds(v)
 	c.restore()
 	# the far forest, two lines of crowns - kept, sliding at their parallax
-	v.kept_parallax("trees far", 0.12, func(): _trees(v, 0.12, FLOOR_Y - 70, 26, 60, "#a9cfae", 9101), out)
-	v.kept_parallax("trees near", 0.2, func(): _trees(v, 0.2, FLOOR_Y - 40, 34, 90, "#86b993", 9203), out)
+	v.kept_parallax("trees far", 0.12, func(): _trees(v, 0.12, FLOOR_Y - 70, 26, 60, "#a6bccb", 9101), out)
+	v.kept_parallax("trees near", 0.2, func(): _trees(v, 0.2, FLOOR_Y - 40, 34, 90, "#7fa894", 9203), out)
 
 
 static var _tree_lines := {}
@@ -143,6 +145,20 @@ static func draw_air(v: View) -> void:
 			c.fill_rect(0, fy - 130, W, 160)
 	if w[3] > 0.02:
 		_leaves(v, w[3])
+	if open > 0.02:
+		_butterflies(v, open)
+		# (not over Firstlight: its own autumn trees frame it)
+		v.kept_parallax("canopy", 1.15, func(): _canopy(v), open * (1.0 - w[3]))
+		v.kept_parallax("foreground open", 1.25, func(): Scenery.foreground(v, false), open)
+	if cave > 0.02:
+		v.kept_parallax("cave vines", 0.95, func(): _cave_vines(v), cave)
+		v.kept_parallax("foreground cave", 1.25, func(): Scenery.foreground(v, true), cave)
+	# the corners pressed darker, as the board's scenes are
+	var vg := c.create_radial_gradient(W / 2, H * 0.55, H * 0.45, W / 2, H * 0.55, H * 1.0)
+	vg.add_color_stop(0, "rgba(0,0,0,0)")
+	vg.add_color_stop(1, "rgba(8,4,20,0.32)")
+	c.fill_style = vg
+	c.fill_rect(0, 0, W, H)
 	c.save()
 	c.global_composite_operation = "lighter"
 	if cave > 0.02:
@@ -218,35 +234,13 @@ static func _leaves(v: View, k: float) -> void:
 ## autumn tones, the sunlit side up and to the right. They never move, so
 ## they're drawn once and kept (View.kept) - see draw_town_trees.
 static func _town_trees(v: View) -> void:
-	var c = v.c
 	var K: Dictionary = v.K
-	var base: float = K.TOWN_Y
 	var r := v.seeded(7341)
 	var x: float = K.TOWN_X0 - 320
 	while x < K.TOWN_X1 + 320:
-		var h: float = 70 + r.next() * 60
-		var crown: float = 26 + r.next() * 14
-		var sx: float = x - v.cam
-		var top: float = base - h
-		c.fill_style = "#4e3020"
-		c.begin_path()
-		c.move_to(sx - 5, base + 2)
-		c.line_to(sx - 3, top + crown * 0.4)
-		c.line_to(sx + 3, top + crown * 0.4)
-		c.line_to(sx + 6, base + 2)
-		c.close_path()
-		c.fill()
-		for tone in 3:
-			c.fill_style = Look.AUTUMN[tone]
-			var rr := v.seeded(int(x) + tone * 11)
-			for i in 5 - tone:
-				var ox: float = (rr.next() - 0.5) * crown * 1.3 + tone * crown * 0.18
-				var oy: float = (rr.next() - 0.5) * crown * 0.8 - tone * crown * 0.22
-				var rad: float = crown * (0.55 + rr.next() * 0.3) * (1.0 - tone * 0.18)
-				c.begin_path()
-				c.arc(sx + ox, top + oy, rad, 0, TAU)
-				c.fill()
-		x += 90 + r.next() * 70
+		var rr := v.seeded(int(x) + 3)
+		Scenery.tree(v, x - v.cam, K.TOWN_Y + 2, rr, Scenery.AUTUMN_LEAVES, 0.36 + r.next() * 0.14)
+		x += 80 + r.next() * 80
 
 
 ## behind the huts, in the world's own layer (so inside translate(0, -camY))
@@ -326,12 +320,12 @@ static func _shafts(v: View, k: float) -> void:
 			continue
 		var x: float = cell * spacing + r.next() * spacing - span
 		var wide: float = 40 + r.next() * 90
-		var a: float = (0.10 + r.next() * 0.08) * (0.85 + 0.15 * sin(v.time * 0.3 + cell))
+		var a: float = (0.16 + r.next() * 0.1) * (0.85 + 0.15 * sin(v.time * 0.3 + cell))
 		var lean := 0.38 * H
 		var g := c.create_linear_gradient(0, -20, 0, H)
-		g.add_color_stop(0, Color(1.0, 0.93, 0.7, a * k))
-		g.add_color_stop(0.75, Color(1.0, 0.93, 0.7, a * k * 0.35))
-		g.add_color_stop(1, Color(1.0, 0.93, 0.7, 0.0))
+		g.add_color_stop(0, Color(1.0, 0.95, 0.7, a * k))
+		g.add_color_stop(0.75, Color(1.0, 0.92, 0.62, a * k * 0.45))
+		g.add_color_stop(1, Color(1.0, 0.92, 0.62, 0.0))
 		c.fill_style = g
 		c.begin_path()
 		c.move_to(x, -20)
@@ -340,6 +334,10 @@ static func _shafts(v: View, k: float) -> void:
 		c.line_to(x + lean, H)
 		c.close_path()
 		c.fill()
+		# and the ground it lands on, lit
+		var gy: float = v.K.FLOOR_Y - v.cam_y
+		var gx: float = x + lean * (gy + 20) / (H + 20) + wide * 0.8
+		v.glow(gx, gy, wide * 1.3, "#fff0b8", 0.35 * a * k / 0.2)
 
 
 # ── more rendered: depth in the ground, the cave's far rock, clouds ──────
@@ -379,6 +377,61 @@ static func solid_detail(v: View, s: Dictionary) -> void:
 			c.ellipse(x - v.cam - w * 0.2, sy - w * 0.22, w * 0.55, w * 0.25, 0, 0, TAU)
 			c.fill()
 			x += 70 + r.next() * 120
+	# roots and vines hanging from under a ledge
+	if s.h < 80 and s.y < K.FLOOR_Y - 20:
+		var rx: float = s.x + 4 + r.next() * 20
+		while rx < s.x + s.w - 4:
+			var rl: float = 8 + r.next() * 30
+			var cave_r: bool = rx < K.CAVE_MOUTH or s.y > K.FLOOR_Y + 10
+			c.fill_style = "#0f4a4a" if cave_r else "#3a2a1e"
+			c.fill_rect(rx - v.cam, s.y + s.h - 2, 1.5, rl)
+			v.blob(rx - v.cam + 1, s.y + s.h + rl, 2.0, 1.4)
+			rx += 10 + r.next() * 26
+	# bushes and ferns along the top edge, in front of it
+	if not s.rock and not s.grate and s.w > 60:
+		var bx: float = s.x + 20 + r.next() * 80
+		while bx < s.x + s.w - 20:
+			var cave_b: bool = bx < K.CAVE_MOUTH or s.y > K.FLOOR_Y + 10
+			var size: float = 7 + r.next() * 10
+			var tones: Array = ["#14423f", "#1d5a52", "#2f7a6a"] if cave_b else ["#2e6b34", "#4a9440", "#8cc75a"]
+			for tone in 3:
+				c.fill_style = tones[tone]
+				var rr := v.seeded(int(bx) * 3 + tone)
+				for i in 4 - tone:
+					v.blob(bx - v.cam + (rr.next() - 0.5) * size * 1.6, s.y + 2 - size * 0.35 - tone * size * 0.18 + rr.next() * 3,
+						size * (0.5 + rr.next() * 0.3) * (1.0 - tone * 0.2), size * (0.38 + rr.next() * 0.2) * (1.0 - tone * 0.2))
+			if cave_b:
+				c.fill_style = Color(0.55, 1.0, 0.95, 0.8)
+				v.blob(bx - v.cam + (r.next() - 0.5) * size, s.y - size * 0.6, 1.2, 1.2)
+				var extra := r.next()
+				if extra < 0.35:
+					# a cluster of violet crystal, as the board's purple caves have
+					var cx0: float = bx - v.cam + size * 1.2
+					for q in 3:
+						var ch: float = 6 + r.next() * 10
+						var cw: float = 2.5 + r.next() * 2
+						var lean2: float = (q - 1) * 3.0
+						c.fill_style = ["#7a5ac8", "#9a7ae0", "#c4a8ff"][q]
+						c.begin_path()
+						c.move_to(cx0 + q * 4 - cw, s.y + 1)
+						c.line_to(cx0 + q * 4 + lean2, s.y - ch)
+						c.line_to(cx0 + q * 4 + cw, s.y + 1)
+						c.close_path()
+						c.fill()
+					c.fill_style = Color(0.75, 0.6, 1.0, 0.25)
+					v.blob(cx0 + 4, s.y - 5, 12, 9)
+				elif extra < 0.6:
+					# little pink mushrooms
+					for q in 2 + int(r.next() * 2):
+						var mx: float = bx - v.cam - size + q * 5
+						var mh: float = 3 + r.next() * 4
+						c.fill_style = "#e8d8e0"
+						c.fill_rect(mx - 0.6, s.y - mh, 1.2, mh)
+						c.fill_style = "#ff7ab8"
+						v.blob(mx, s.y - mh, 2.6, 1.6)
+						c.fill_style = Color(1, 0.6, 0.85, 0.25)
+						v.blob(mx, s.y - mh, 5, 4)
+			bx += 90 + r.next() * 220
 	# along the top: flowers outside, glowing moss in the cave
 	if s.rock or s.grate:
 		return
@@ -502,9 +555,111 @@ static func _clouds(v: View) -> void:
 		for i in 6:
 			puffs.append([cx + (i - 2.5) * size * 0.55 + (r.next() - 0.5) * 10, cy - absf(i - 2.5) * -size * 0.08 - r.next() * size * 0.35,
 				size * (0.55 + r.next() * 0.35)])
-		c.fill_style = "rgba(196,190,220,0.55)"
+		c.fill_style = "rgba(226,170,200,0.6)"
 		for p in puffs:
 			v.blob(p[0], p[1] + p[2] * 0.25, p[2], p[2] * 0.6)
 		c.fill_style = "rgba(255,250,238,0.85)"
 		for p in puffs:
 			v.blob(p[0], p[1], p[2] * 0.92, p[2] * 0.55)
+
+
+# ── the board's "general art style": a forest in layers, foliage framing the
+# view, the ground overgrown, things alive in the air ───────────────────────
+
+## the middle distance outside: big trunks under heavy crowns, between the
+## far tree lines and the ground you stand on. Kept, at its parallax.
+static func draw_midground(v: View, out: float) -> void:
+	if out <= 0.02:
+		return
+	v.kept_parallax("forest middle", 0.62, func(): _midground(v), out)
+
+
+static func _midground(v: View) -> void:
+	var par := 0.62
+	var span: float = v.cam * par
+	var ground: float = v.K.FLOOR_Y - v.cam_y * par + 30
+	var spacing := 190.0
+	var first := int(floorf((span - 300) / spacing))
+	for cell in range(first, first + int(ceilf((v.W + 600) / spacing)) + 1):
+		var r := v.seeded(6151 + cell * 23)
+		if r.next() < 0.25:
+			continue
+		var x: float = cell * spacing + r.next() * spacing * 0.7 - span
+		# mostly greens, now and then blue-teal, pink or violet
+		var pick := r.next()
+		var palettes: Array = Scenery.LEAVES.slice(0, 3) if pick < 0.72 else [Scenery.LEAVES[3 + int(r.next() * 3) % 3]]
+		Scenery.tree(v, x, ground, r, palettes, 0.85 + r.next() * 0.35)
+
+
+## foliage hanging into the top of the view outside, nearest of all, dark
+## against the sky - the board's forests are seen from under their canopy
+static func _canopy(v: View) -> void:
+	var c = v.c
+	var par := 1.15
+	var span: float = v.cam * par
+	var spacing := 260.0
+	var top: float = v.K.FLOOR_Y - 500 - v.cam_y * par
+	var first := int(floorf((span - 200) / spacing))
+	for cell in range(first, first + int(ceilf((v.W + 400) / spacing)) + 1):
+		var r := v.seeded(7019 + cell * 41)
+		if r.next() < 0.4:
+			continue
+		var x: float = cell * spacing + r.next() * spacing - span
+		var size: float = 50 + r.next() * 60
+		c.fill_style = "#1d3324"
+		for i in 7:
+			v.blob(x + (r.next() - 0.5) * size * 2.2, top + r.next() * size * 0.7, size * (0.35 + r.next() * 0.25),
+				size * (0.25 + r.next() * 0.2))
+		# leaves and vines trailing down from it
+		for i in 4:
+			var vx: float = x + (r.next() - 0.5) * size * 1.8
+			var vl: float = 40 + r.next() * 120
+			c.fill_rect(vx, top, 2, vl)
+			for k in int(vl / 14):
+				v.blob(vx + (2.5 if k % 2 else -1.5), top + 8 + k * 14, 3.5, 2.0, 0.5 if k % 2 else -0.5)
+
+
+## vines down from the cave's roof, tips glowing
+static func _cave_vines(v: View) -> void:
+	var c = v.c
+	var par := 0.95
+	var span: float = v.cam * par
+	var spacing := 140.0
+	var top: float = 30 - v.cam_y * par
+	var first := int(floorf((span - 100) / spacing))
+	for cell in range(first, first + int(ceilf((v.W + 200) / spacing)) + 1):
+		var r := v.seeded(3307 + cell * 19)
+		if r.next() < 0.35:
+			continue
+		var x: float = cell * spacing + r.next() * spacing - span
+		var vl: float = 40 + r.next() * 150
+		c.fill_style = "#0f4a4a"
+		c.fill_rect(x, top - 40, 2, vl + 40)
+		for k in int(vl / 12):
+			c.fill_style = "#12605c" if k % 2 else "#0f4a4a"
+			v.blob(x + (3.0 if k % 2 else -2.0), top + k * 12, 3.2, 1.8, 0.6 if k % 2 else -0.6)
+		c.fill_style = Color(0.55, 1.0, 0.95, 0.85)
+		v.blob(x + 1, top + vl, 2.2, 2.6)
+		c.fill_style = Color(0.55, 1.0, 0.95, 0.22)
+		v.blob(x + 1, top + vl, 6.0, 6.0)
+
+
+## butterflies in the open: pale, wandering, wings opening and closing
+static func _butterflies(v: View, k: float) -> void:
+	var c = v.c
+	var t := v.time
+	var spacing := 520.0
+	var first := int(floorf((v.cam - 60) / spacing))
+	for cell in range(first, first + int(ceilf((v.W + 120) / spacing)) + 1):
+		var r := v.seeded(5501 + cell * 53)
+		for i in 2:
+			var hx: float = cell * spacing + r.next() * spacing
+			var hy: float = v.K.FLOOR_Y - 60 - r.next() * 160
+			var ph: float = r.next() * TAU
+			var col: String = ["#fff6d8", "#ffe08a", "#cfe8ff"][int(r.next() * 3)]
+			var x: float = hx + sin(t * 0.6 + ph) * 60 + sin(t * 1.7 + ph * 2) * 12 - v.cam
+			var y: float = hy + sin(t * 0.9 + ph) * 26 - v.cam_y
+			var flap: float = absf(sin(t * 14.0 + ph))
+			c.fill_style = Color(Color(col), 0.9 * k)
+			v.blob(x - 2.2 * flap, y, 2.4 * flap + 0.3, 2.0)
+			v.blob(x + 2.2 * flap, y, 2.4 * flap + 0.3, 2.0)

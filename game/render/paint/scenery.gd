@@ -65,13 +65,59 @@ static func _corner(pts: PackedVector2Array, p: Vector2, round: bool, r: float, 
 
 # ── stalactites ───────────────────────────────────────────────────────────
 
-## One of the cave roof's stalactites, the painted way: rounded and a little
-## lumpy, banded with mineral, lit down one side, and no two alike - each
-## takes its own shade of the roof's teal, some lean violet, some carry a
-## crystal that glows, and some drip.
-static func stalactite(v: View, i: int, s: Dictionary, sx: float, ty: float) -> void:
+## The cave roof's stalactites, the painted way: thin, rounded and a little
+## lumpy, lined in a deeper shade of themselves, banded with mineral, lit
+## down one side, and no two alike - each its own shade of the roof's teal,
+## some leaning violet, some carrying a crystal that glows, some dripping.
+## They never move but for the drips, so each depth of them (the prototype
+## hangs them at two parallaxes) is drawn once and kept, and slides at its
+## own; the drips are drawn live.
+static func draw_stalactites(v: View, roof_lift: float, alpha: float) -> void:
+	for par in [0.34, 0.56]:
+		v.kept_parallax("stalactites %s" % par, par, func(): _stalactite_layer(v, par), alpha, -roof_lift)
 	var c = v.c
-	var r := v.seeded(9001 + i * 17)
+	c.save()
+	c.global_alpha = alpha
+	var stals: Array = v.sc.stals
+	for i in stals.size():
+		var st: Dictionary = stals[i]
+		var sx: float = st.x - v.cam * st.par
+		if sx < -120 or sx > v.W + 120:
+			continue
+		_drip(v, i, st, sx, st.top - roof_lift - v.cam_y * st.par)
+	c.restore()
+
+
+static func _stalactite_layer(v: View, par: float) -> void:
+	var stals: Array = v.sc.stals
+	for i in stals.size():
+		var st: Dictionary = stals[i]
+		if absf(st.par - par) > 0.001:
+			continue
+		var sx: float = st.x - v.cam * par
+		if sx < -120 or sx > v.W + 120:
+			continue
+		_stalactite(v, i, st, sx, st.top - v.cam_y * par)
+
+
+## its shape, the same every time it's asked for
+static func _stal_shape(v: View, i: int, s: Dictionary, sx: float, ty: float) -> Dictionary:
+	# (seeds a few apart give this generator alike first numbers - most of
+	# them came out the same violet - so each is scrambled first)
+	var r := v.seeded(hash(9001 + i * 17))
+	var w: float = s.w * 0.52                 # thinner than the prototype's
+	var x0: float = sx + s.w * 0.24          # about the same middle
+	var L: float = s.len * 1.05
+	var lean: float = (r.next() - 0.5) * w * 0.5
+	var bulge: float = 0.85 + r.next() * 0.35
+	return {"x": x0, "w": w, "L": L, "lean": lean, "bulge": bulge,
+		"tip": Vector2(x0 + w * 0.5 + lean, ty + L), "tr": maxf(1.2, w * 0.09)}
+
+
+static func _stalactite(v: View, i: int, s: Dictionary, sx: float, ty: float) -> void:
+	var c = v.c
+	var f := _stal_shape(v, i, s, sx, ty)
+	var r := v.seeded(hash(9301 + i * 29))
 	var base := Color(Look.COLOURS.get(s.col, s.col))
 	var tint := r.next()
 	if tint < 0.26:
@@ -79,68 +125,65 @@ static func stalactite(v: View, i: int, s: Dictionary, sx: float, ty: float) -> 
 	elif tint < 0.38:
 		base = base.lerp(Color("#3f8f86"), 0.4)           # some green with damp
 	base = base.lightened((r.next() - 0.5) * 0.3) if r.next() < 0.5 else base.darkened(r.next() * 0.15)
-	var w: float = s.w
-	var L: float = s.len
-	var lean: float = (r.next() - 0.5) * w * 0.5
-	var bulge: float = 0.85 + r.next() * 0.35
-	var tip := Vector2(sx + w * 0.5 + lean, ty + L)
-	var tr := maxf(1.2, w * 0.09)
+	var x0: float = f.x
+	var w: float = f.w
+	var L: float = f.L
+	var tip: Vector2 = f.tip
+	var tr: float = f.tr
+	var bulge: float = f.bulge
 	c.fill_style = base
 	c.begin_path()
-	c.move_to(sx - 2, ty - 4)
-	c.line_to(sx + w + 2, ty - 4)
-	c.quadratic_curve_to(sx + w * (0.86 + 0.1 * bulge), ty + L * 0.45, tip.x + tr, tip.y - tr * 1.2)
+	c.move_to(x0 - 2, ty - 6)
+	c.line_to(x0 + w + 2, ty - 6)
+	c.quadratic_curve_to(x0 + w * (0.86 + 0.1 * bulge), ty + L * 0.45, tip.x + tr, tip.y - tr * 1.2)
 	c.quadratic_curve_to(tip.x, tip.y + tr * 0.9, tip.x - tr, tip.y - tr * 1.2)
-	c.quadratic_curve_to(sx + w * (0.14 - 0.1 * bulge), ty + L * 0.45, sx - 2, ty - 4)
+	c.quadratic_curve_to(x0 + w * (0.14 - 0.1 * bulge), ty + L * 0.45, x0 - 2, ty - 6)
 	c.close_path()
-	c.fill()
+	c.fill_lined(View.ink(base), 1.0)
 	# the lit side
-	c.fill_style = Color(base.lightened(0.28), 0.8)
+	c.fill_style = Color(base.lightened(0.3), 0.85)
 	c.begin_path()
-	c.move_to(sx + w * 0.62, ty)
-	c.quadratic_curve_to(sx + w * 0.8, ty + L * 0.45, tip.x + tr * 0.4, tip.y - tr * 1.6)
-	c.quadratic_curve_to(sx + w * 0.62, ty + L * 0.5, sx + w * 0.5, ty)
+	c.move_to(x0 + w * 0.62, ty)
+	c.quadratic_curve_to(x0 + w * 0.8, ty + L * 0.45, tip.x + tr * 0.3, tip.y - tr * 1.8)
+	c.quadratic_curve_to(x0 + w * 0.62, ty + L * 0.5, x0 + w * 0.5, ty)
 	c.close_path()
 	c.fill()
-	# mineral bands across it
-	c.fill_style = Color(base.darkened(0.25), 0.55)
+	# mineral bands, and a few short strokes of texture
+	c.fill_style = Color(View.ink(base), 0.45)
 	for b in 1 + int(r.next() * 3):
 		var k: float = 0.15 + r.next() * 0.55
-		var half: float = w * 0.5 * (1.0 - k) * bulge
-		var cxb: float = sx + w * 0.5 + lean * k
-		v.blob(cxb, ty + L * k, half, 1.2 + r.next() * 1.0)
-	var feature := r.next()
-	if feature < 0.22:
+		v.blob(x0 + w * 0.5 + f.lean * k, ty + L * k, w * 0.5 * (1.0 - k) * bulge, 0.9 + r.next() * 0.8)
+	for m in 2:
+		var k2: float = 0.2 + r.next() * 0.5
+		c.fill_rect(x0 + w * (0.3 + r.next() * 0.2) + f.lean * k2, ty + L * k2, 0.8, L * 0.12)
+	if r.next() < 0.22:
 		# a crystal growing out of it, glowing
 		var col := Color("#b98cff") if r.next() < 0.5 else Color("#7ff6ff")
-		var cp := Vector2(sx + w * (0.3 + r.next() * 0.4), ty + L * (0.3 + r.next() * 0.4))
+		var cp := Vector2(x0 + w * (0.3 + r.next() * 0.4), ty + L * (0.3 + r.next() * 0.4))
 		v.glow(cp.x, cp.y, 14, col, 0.35)
 		c.fill_style = col
-		c.begin_path()
-		c.move_to(cp.x, cp.y - 5)
-		c.line_to(cp.x + 2.5, cp.y)
-		c.line_to(cp.x, cp.y + 5)
-		c.line_to(cp.x - 2.5, cp.y)
-		c.close_path()
-		c.fill()
+		c.fill_points_lined(PackedVector2Array([cp + Vector2(0, -5), cp + Vector2(2.5, 0), cp + Vector2(0, 5),
+			cp + Vector2(-2.5, 0)]), View.ink(col), 0.8)
 		c.fill_style = Color(1, 1, 1, 0.7)
-		c.begin_path()
-		c.move_to(cp.x, cp.y - 5)
-		c.line_to(cp.x + 2.5, cp.y)
-		c.line_to(cp.x, cp.y)
-		c.close_path()
-		c.fill()
-	elif feature < 0.4:
-		# a drip, gathering at the tip and falling
-		var cycle: float = fmod(v.time * 0.45 + r.next() * 7.0, 1.0)
-		var drop := tip + Vector2(0, tr)
-		if cycle < 0.7:
-			c.fill_style = Color(0.75, 0.97, 1.0, 0.8)
-			v.blob(drop.x, drop.y + cycle * 2.0, 1.0 + cycle * 1.2, 1.2 + cycle * 1.6)
-		else:
-			var k := (cycle - 0.7) / 0.3
-			c.fill_style = Color(0.75, 0.97, 1.0, 0.8 * (1.0 - k))
-			v.blob(drop.x, drop.y + 4 + k * k * 120, 1.2, 2.4)
+		c.fill_points(PackedVector2Array([cp + Vector2(0, -5), cp + Vector2(2.5, 0), cp]))
+
+
+## the stalactites that drip: a drop gathering at the tip, and falling
+static func _drip(v: View, i: int, s: Dictionary, sx: float, ty: float) -> void:
+	var r := v.seeded(hash(9501 + i * 13))
+	if r.next() > 0.2:
+		return
+	var c = v.c
+	var f := _stal_shape(v, i, s, sx, ty)
+	var cycle: float = fmod(v.time * 0.45 + r.next() * 7.0, 1.0)
+	var drop: Vector2 = f.tip + Vector2(0, f.tr)
+	if cycle < 0.7:
+		c.fill_style = Color(0.75, 0.97, 1.0, 0.8)
+		v.blob(drop.x, drop.y + cycle * 2.0, 1.0 + cycle * 1.2, 1.2 + cycle * 1.6)
+	else:
+		var k := (cycle - 0.7) / 0.3
+		c.fill_style = Color(0.75, 0.97, 1.0, 0.8 * (1.0 - k))
+		v.blob(drop.x, drop.y + 4 + k * k * 120, 1.2, 2.4)
 
 
 # ── trees ─────────────────────────────────────────────────────────────────
@@ -164,77 +207,140 @@ const BARK := ["#3d3a40", "#4e3a2c", "#5c4a3c", "#c8c2b8"]
 
 
 ## a tree of one of four kinds - round, a layered pine, a slender birch, a
-## willow - its colours from `palettes`, standing on `ground` at x
-static func tree(v: View, x: float, ground: float, r, palettes: Array, scale := 1.0) -> void:
+## willow - its colours from `palettes`, standing on `ground` at x. Drawn as
+## the board's illustrations draw: each shape lined in a deeper shade of
+## itself, flat colour with a lit side, and marks for texture - bark
+## strokes, moss, leaf ticks.
+static func tree(v: View, x: float, ground: float, r, palettes: Array, scale := 1.0, pines := 0.0,
+		barks: Array = BARK, willows := true) -> void:
 	var c = v.c
 	var kind: float = r.next()
+	if r.next() < pines:
+		kind = 0.0
+	if not willows and kind >= 0.5 and kind < 0.7:
+		kind = 0.85
 	var leaves: Array = palettes[int(r.next() * palettes.size()) % palettes.size()]
-	var bark: String = BARK[int(r.next() * 3)]
+	var bark: String = barks[int(r.next() * mini(3, barks.size())) % barks.size()]
 	var tall: float = (200 + r.next() * 160) * scale
 	var w: float = (12 + r.next() * 14) * scale
 	var top: float = ground - tall
+	var lw: float = 1.0 + 0.6 * clampf(scale, 0.3, 1.5)
+	var ink := View.ink(leaves[0])
 	if kind < 0.3:
-		# a layered pine: tiers drooping at the ends, narrowing upward
-		_trunk(c, x, ground, top + tall * 0.2, w * 0.7, bark)
+		# a layered pine: tiers with ragged, drooping lower edges, each lined,
+		# stacked from the bottom up so each sits over the one below
+		_trunk(v, x, ground, top + tall * 0.2, w * 0.7, bark, lw)
 		var tiers := 4 + int(r.next() * 3)
 		for t in tiers:
 			var k := float(t) / tiers
-			var ty: float = ground - tall * (0.25 + 0.75 * k)
-			var half: float = tall * (0.36 - 0.27 * k)
-			for tone in 3:
-				c.fill_style = leaves[tone]
-				var dy: float = -tone * 4.0 * scale
-				var hw: float = half * (1.0 - tone * 0.18)
-				c.begin_path()
-				c.move_to(x - hw, ty + 8 * scale + dy)
-				c.quadratic_curve_to(x - hw * 0.5, ty - 6 * scale + dy, x, ty - tall * 0.16 + dy)
-				c.quadratic_curve_to(x + hw * 0.5, ty - 6 * scale + dy, x + hw, ty + 8 * scale + dy)
-				c.quadratic_curve_to(x, ty + dy, x - hw, ty + 8 * scale + dy)
-				c.close_path()
-				c.fill()
+			var ty: float = ground - tall * (0.3 + 0.7 * k)
+			var hw: float = tall * (0.42 - 0.3 * k)
+			var th: float = tall * 0.15
+			var droop: float = 10 * scale
+			var rt := v.seeded(int(x) * 13 + t * 7)
+			var pts := PackedVector2Array([Vector2(x - hw, ty + droop)])
+			for q in range(1, 6):
+				var e := float(q) / 6.0
+				pts.append(Vector2(x - hw + hw * e, ty + droop - (th + droop) * sin(e * PI / 2) * (0.6 + 0.4 * e)))
+			pts.append(Vector2(x, ty - th))
+			for q in range(5, 0, -1):
+				var e := float(q) / 6.0
+				pts.append(Vector2(x + hw - hw * e, ty + droop - (th + droop) * sin(e * PI / 2) * (0.6 + 0.4 * e)))
+			pts.append(Vector2(x + hw, ty + droop))
+			var n := 5 + int(rt.next() * 3)
+			for j in n:
+				pts.append(Vector2(x + hw - hw * 2 * (j + 0.5) / n, ty + 3 * scale + rt.next() * 2 * scale))
+				pts.append(Vector2(x + hw - hw * 2 * (j + 1.0) / n, ty + droop * (0.6 + rt.next() * 0.5)))
+			pts.remove_at(pts.size() - 1)
+			c.fill_style = leaves[1]
+			c.fill_points_lined(pts, ink, lw)
+			# the dark under each tier, the lit edge along its top
+			c.fill_style = Color(leaves[0])
+			c.fill_points(PackedVector2Array([Vector2(x - hw * 0.8, ty + droop * 0.5), Vector2(x + hw * 0.8, ty + droop * 0.5),
+				Vector2(x + hw * 0.55, ty + 2 * scale), Vector2(x - hw * 0.55, ty + 2 * scale)]))
+			c.fill_style = leaves[2]
+			c.fill_points(PackedVector2Array([Vector2(x + 1 * scale, ty - th + 2 * scale), Vector2(x + hw * 0.55, ty - th * 0.2),
+				Vector2(x + hw * 0.45, ty - th * 0.05), Vector2(x + 1 * scale, ty - th * 0.6)]))
 	elif kind < 0.5:
-		# a slender birch: pale and marked, a small airy crown
-		_trunk(c, x, ground, top + 30, w * 0.55, BARK[3])
+		# a slender birch: pale and marked, a small airy crown in clumps
+		var rr := v.seeded(int(x) * 5)
+		var clumps: Array = []
+		for i in 6:
+			clumps.append([x + (rr.next() - 0.5) * tall * 0.32, top + (rr.next() - 0.3) * tall * 0.25,
+				tall * (0.07 + rr.next() * 0.05), tall * (0.06 + rr.next() * 0.04)])
+		_trunk(v, x, ground, _into(clumps), w * 0.55, BARK[3], lw)
 		c.fill_style = "#3d3a40"
 		for m in 6:
 			c.fill_rect(x - w * 0.25, ground - tall * (0.1 + m * 0.13), w * 0.3, 2)
-		for tone in 3:
-			c.fill_style = leaves[tone]
-			var rr := v.seeded(int(x) * 5 + tone)
-			for i in 7 - tone * 2:
-				v.blob(x + (rr.next() - 0.5) * tall * 0.32, top + (rr.next() - 0.3) * tall * 0.25 - tone * 6 * scale,
-					tall * (0.07 + rr.next() * 0.05), tall * (0.06 + rr.next() * 0.04))
+		_clump(v, clumps, leaves, ink, lw)
 	elif kind < 0.7:
-		# a willow: a round head with a curtain hanging from it
-		_trunk(c, x, ground, top + 40, w, bark)
+		# a willow: a round head, and a curtain hanging from it, each strand lined
+		_trunk(v, x, ground, top, w, bark, lw)
 		var crown: float = tall * 0.3
-		c.fill_style = leaves[0]
 		for i in 9:
 			var vx: float = x - crown + i * crown * 0.25
 			var vl: float = crown * (0.9 + 0.5 * sin(i * 1.7))
+			c.fill_style = ink
+			c.fill_rect(vx - lw, top, 3 * scale + lw * 2, vl + lw)
+			c.fill_style = leaves[1]
 			c.fill_rect(vx, top, 3 * scale, vl)
-			v.blob(vx + 1.5 * scale, top + vl, 3 * scale, 4 * scale)
-		for tone in 3:
-			c.fill_style = leaves[tone]
-			v.blob(x, top - tone * 6 * scale, crown * (1.0 - tone * 0.22), crown * (0.55 - tone * 0.12))
+			v.blob_lined(vx + 1.5 * scale, top + vl, 3 * scale, 4 * scale, ink, lw * 0.8)
+		_clump(v, [[x, top, crown, crown * 0.55], [x - crown * 0.5, top + crown * 0.1, crown * 0.6, crown * 0.4],
+			[x + crown * 0.5, top + crown * 0.1, crown * 0.6, crown * 0.4]], leaves, ink, lw)
 	else:
 		# round: a heavy crown in clumps, dark underneath, lit on top
-		_trunk(c, x, ground, top + 40, w, bark)
 		var crown: float = tall * 0.28
-		for tone in 3:
-			c.fill_style = leaves[tone]
-			var rr := v.seeded(int(x) * 7 + tone)
-			for i in 6:
-				var ox: float = (rr.next() - 0.5) * crown * 1.5 + tone * crown * 0.1
-				var oy: float = (rr.next() - 0.6) * crown * 0.6 - tone * crown * 0.18
-				v.blob(x + ox, top + oy, crown * (0.42 + rr.next() * 0.2) * (1.0 - tone * 0.18),
-					crown * (0.34 + rr.next() * 0.15) * (1.0 - tone * 0.18))
-		c.fill_style = leaves[0]
-		for i in 3:
-			c.fill_rect(x + (r.next() - 0.5) * crown * 1.2, top + crown * 0.2, 2, 30 + r.next() * 60)
+		var rr := v.seeded(int(x) * 7)
+		var clumps: Array = []
+		for i in 7:
+			clumps.append([x + (rr.next() - 0.5) * crown * 1.5, top + (rr.next() - 0.6) * crown * 0.6,
+				crown * (0.42 + rr.next() * 0.2), crown * (0.34 + rr.next() * 0.15)])
+		_trunk(v, x, ground, _into(clumps), w, bark, lw)
+		_clump(v, clumps, leaves, ink, lw)
+		# vines hanging from it - on a big tree; on a small one they read as drips
+		if scale > 0.7:
+			c.fill_style = leaves[0]
+			for i in 3:
+				c.fill_rect(x + (r.next() - 0.5) * crown * 1.2, top + crown * 0.2, 2, (30 + r.next() * 60) * scale)
 
 
-static func _trunk(c, x: float, ground: float, top: float, w: float, col: String) -> void:
+## how high a trunk reaches: up to the middle of its crown's lowest clump -
+## inside the crown, whatever the tree's size. (It stopped a fixed 30 or
+## 40px under the crown's top, and on Firstlight's small trees the whole
+## crown sat higher than that: you saw trunks that didn't touch their trees.)
+static func _into(clumps: Array) -> float:
+	var y := -INF
+	for k in clumps:
+		y = maxf(y, k[1])
+	return y
+
+
+## a crown of clumps: their lines all first and their fills after, so the
+## crown has one outline, scalloped where the clumps bulge; then each clump
+## dark beneath and lit on its upper side, and a scatter of leaf ticks
+static func _clump(v: View, clumps: Array, leaves: Array, ink: Color, lw: float) -> void:
+	var c = v.c
+	c.fill_style = ink
+	for k in clumps:
+		v.blob(k[0], k[1], k[2] + lw, k[3] + lw)
+	c.fill_style = leaves[1]
+	for k in clumps:
+		v.blob(k[0], k[1], k[2], k[3])
+	c.fill_style = leaves[0]
+	for k in clumps:
+		v.blob(k[0] - k[2] * 0.12, k[1] + k[3] * 0.35, k[2] * 0.8, k[3] * 0.45)
+	c.fill_style = leaves[2]
+	for k in clumps:
+		v.blob(k[0] + k[2] * 0.15, k[1] - k[3] * 0.35, k[2] * 0.55, k[3] * 0.4)
+	c.fill_style = Color(ink, 0.55)
+	var rr := v.seeded(int(clumps[0][0] * 3.0))
+	for k in clumps:
+		for m in 3:
+			v.blob(k[0] + (rr.next() - 0.5) * k[2] * 1.2, k[1] + (rr.next() - 0.3) * k[3], 2.2, 0.7, (rr.next() - 0.5) * 1.2)
+
+
+static func _trunk(v: View, x: float, ground: float, top: float, w: float, col: String, lw := 1.4) -> void:
+	var c = v.c
 	c.fill_style = col
 	c.begin_path()
 	c.move_to(x - w * 1.3, ground)
@@ -244,9 +350,9 @@ static func _trunk(c, x: float, ground: float, top: float, w: float, col: String
 	c.line_to(x + w * 0.5, ground - 60)
 	c.quadratic_curve_to(x + w * 0.5, ground - 30, x + w * 1.4, ground)
 	c.close_path()
-	c.fill()
+	c.fill_lined(View.ink(col), lw)
 	# the shadowed side of it
-	c.fill_style = Color(0, 0, 0, 0.18)
+	c.fill_style = Color(0, 0, 0, 0.2)
 	c.begin_path()
 	c.move_to(x - w * 1.3, ground)
 	c.quadratic_curve_to(x - w * 0.5, ground - 30, x - w * 0.5, ground - 60)
@@ -255,6 +361,16 @@ static func _trunk(c, x: float, ground: float, top: float, w: float, col: String
 	c.line_to(x - w * 0.1, ground)
 	c.close_path()
 	c.fill()
+	# bark: a few long strokes, and moss up one side of some
+	var r := v.seeded(int(x * 3.0))
+	c.fill_style = Color(View.ink(col), 0.55)
+	for m in 3:
+		var bx: float = x + (r.next() - 0.5) * w * 0.6
+		var by: float = top + (ground - top) * (0.15 + r.next() * 0.5)
+		c.fill_rect(bx, by, 1.0, (ground - top) * (0.1 + r.next() * 0.2))
+	if r.next() < 0.5:
+		c.fill_style = Color("#6f9a4a", 0.75)
+		v.blob(x - w * 0.25, ground - (ground - top) * (0.2 + r.next() * 0.3), w * 0.3, w * 0.6)
 
 
 # ── Firstlight ────────────────────────────────────────────────────────────
@@ -315,7 +431,7 @@ static func _house(v: View, i: int, hh: Dictionary) -> void:
 	c.quadratic_curve_to(sx + w, top, sx + w, top + 16)
 	c.line_to(sx + w, base)
 	c.close_path()
-	c.fill()
+	c.fill_lined(View.ink(TIMBER), 1.2)
 	# shade down the far side
 	c.fill_style = Color(0.45, 0.25, 0.15, 0.16)
 	c.fill_rect(sx + w * 0.8, top + 10, w * 0.2, hh.h - 10)
@@ -354,7 +470,7 @@ static func _house(v: View, i: int, hh: Dictionary) -> void:
 		c.quadratic_curve_to(sx + w / 2, ry - hh.h * 0.42 * (1.0 - k) * 0.95 - 6, sx + w / 2 + half, ry)
 		c.quadratic_curve_to(sx + w / 2, ry - 6, sx + w / 2 - half, ry)
 		c.close_path()
-		c.fill()
+		c.fill_lined(View.ink(roof[0]), 1.1)
 		# scalloped tile edges along the row
 		c.fill_style = roof[(row + 1) % 3]
 		var n: int = int(half * 2 / 9)
@@ -404,7 +520,7 @@ static func _house(v: View, i: int, hh: Dictionary) -> void:
 	c.quadratic_curve_to(dx, base - 44, dx + 14, base - 25)
 	c.line_to(dx + 14, base)
 	c.close_path()
-	c.fill()
+	c.fill_lined(View.ink("#7a4a2a"), 1.0)
 	c.fill_style = "#5a3418"
 	for p in 3:
 		c.fill_rect(dx - 7 + p * 7, base - 36, 1, 36)
@@ -482,7 +598,8 @@ static func foreground(v: View, cave: bool) -> void:
 	var ground: float = v.K.FLOOR_Y - v.cam_y * par + 70
 	var spacing := 180.0
 	var first := int(floorf((span - 200) / spacing))
-	c.fill_style = "#061a1e" if cave else "#14261a"
+	var dark := "#061a1e" if cave else "#14261a"
+	var rim := Color("#7ff6ff", 0.45) if cave else Color("#ffe9b0", 0.4)
 	for cell in range(first, first + int(ceilf((v.W + 400) / spacing)) + 1):
 		var r := v.seeded((3911 if cave else 3917) + cell * 7)
 		if r.next() < 0.45:
@@ -493,10 +610,16 @@ static func foreground(v: View, cave: bool) -> void:
 			var bx: float = x + (r.next() - 0.5) * 70
 			var hgt: float = 30 + r.next() * 70
 			var lean: float = (r.next() - 0.5) * 30
-			c.begin_path()
-			c.move_to(bx - 4, ground)
-			c.quadratic_curve_to(bx + lean * 0.3, ground - hgt * 0.6, bx + lean, ground - hgt)
-			c.quadratic_curve_to(bx + lean * 0.3 + 3, ground - hgt * 0.5, bx + 4, ground)
-			c.close_path()
-			c.fill()
+			# each blade twice: a pale copy up and to the side, then the dark
+			# blade over it, so its lit edge shows - Hollow Knight's rim light
+			for pass_ in 2:
+				var o: Vector2 = Vector2(1.6, -1.4) if pass_ == 0 else Vector2.ZERO
+				c.fill_style = rim if pass_ == 0 else dark
+				c.begin_path()
+				c.move_to(bx - 4 + o.x, ground + o.y)
+				c.quadratic_curve_to(bx + lean * 0.3 + o.x, ground - hgt * 0.6 + o.y, bx + lean + o.x, ground - hgt + o.y)
+				c.quadratic_curve_to(bx + lean * 0.3 + 3 + o.x, ground - hgt * 0.5 + o.y, bx + 4 + o.x, ground + o.y)
+				c.close_path()
+				c.fill()
+		c.fill_style = dark
 		v.blob(x, ground + 10, 50, 22)

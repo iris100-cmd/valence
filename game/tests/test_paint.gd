@@ -197,3 +197,49 @@ func test_the_painted_look_draws_everywhere() -> void:
 	check(keys.any(func(k): return k.begins_with("painted ")) and keys.any(func(k): return k.begins_with("prototype ")),
 		"each look keeps its own ground")
 	node.free()
+
+
+
+## Every tree's trunk reaches into its crown - for every kind, at every size
+## the painted look draws them (Firstlight's are a third of the forest's).
+## Drawn with the canvas tracing what it fills: the trunk is the fill in the
+## bark's colour that stands on the ground; the crown is the fills in the
+## leaves' middle tone; the trunk's top must not be below the crown's bottom.
+## (Trunks stopped a fixed 30-40px under the crown's top, and small trees'
+## crowns sat higher than that.)
+func test_every_trunk_reaches_its_crown() -> void:
+	const Scenery := preload("res://render/paint/scenery.gd")
+	var sim := Sim.new()
+	sim.setup_sandbox()
+	var node := Node2D.new()
+	var c := Canvas2D.new(node)
+	var v := View.new(c, sim)
+	var leaves: Array = [Scenery.LEAVES[0]]
+	var mid := Color(leaves[0][1])
+	var ground := 400.0
+	var bad: Array = []
+	var tried := 0
+	for scale in [0.36, 0.5, 0.85, 1.2, 1.6]:
+		for seed in 120:
+			c.trace = []
+			Scenery.tree(v, 500.0, ground, v.seeded(hash(seed * 7 + 1)), leaves, scale)
+			var trunk_top := INF
+			var crown_bottom := -INF
+			for t in c.trace:
+				if t[0] != "fill" or not (t[2] is Color):
+					continue
+				var col: Color = t[2]
+				var box: Rect2 = t[1]
+				if col.is_equal_approx(mid):
+					crown_bottom = maxf(crown_bottom, box.end.y)
+				elif absf(box.end.y - ground) < 0.5 and Scenery.BARK.any(func(b): return Color(b).is_equal_approx(col)):
+					trunk_top = minf(trunk_top, box.position.y)
+			if trunk_top == INF or crown_bottom == -INF:
+				continue
+			tried += 1
+			if trunk_top > crown_bottom:
+				bad.append("scale %s seed %d: trunk ends %.0fpx under the crown" % [scale, seed, trunk_top - crown_bottom])
+	c.trace = null
+	check(tried > 400, "%d trees drawn, of every kind" % tried)
+	eq(bad.slice(0, 5), [], "every trunk reaches into its crown")
+	node.free()

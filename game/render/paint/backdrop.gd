@@ -167,16 +167,20 @@ static func draw_background(v) -> void:
 			c.line_to(W + 300, -400)
 			c.close_path()
 			c.fill()
+		# the painted look's: thin, lined, banded, each its own, kept (Scenery) - not the prototype's
+		if v.look == "painted":
+			c.restore()
+			Scenery.draw_stalactites(v, roof_lift, 1 - out)
+			c.save()
+			c.global_alpha = 1 - out
 		for si in sc.stals.size():
+			if v.look == "painted":
+				break
 			var s: Dictionary = sc.stals[si]
 			var sx: float = s.x - cam * s.par
 			if sx < -120 or sx > W + 120:
 				continue
 			var ty: float = s.top - roof_lift - camY * s.par
-			# the painted look's: rounded, banded, each its own (Scenery) - not the prototype's
-			if v.look == "painted":
-				Scenery.stalactite(v, si, s, sx, ty)
-				continue
 			c.fill_style = s.col
 			c.begin_path()
 			c.move_to(sx, ty)

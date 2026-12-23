@@ -599,6 +599,31 @@ func fill_points(pts: PackedVector2Array) -> void:
 		_fill_poly(_xf * pts, fill_style)
 
 
+## The painted look's line work: the current path filled, with an ink line
+## `width` wide round the outside of it - the shape grown by the width and
+## filled in `ink` first, then the shape over it. (The board's illustrated
+## forests and Hollow Knight both draw every shape this way.)
+func fill_lined(ink: Variant, width: float) -> void:
+	var k := sqrt(absf(_xf.determinant()))
+	for sp in _subpaths:
+		if sp.pts.size() < 3:
+			continue
+		for grown in Geometry2D.offset_polygon(sp.pts, width * k, Geometry2D.JOIN_ROUND):
+			_fill_poly(grown, ink)
+		_fill_poly(sp.pts, fill_style)
+
+
+## fill_points with its ink line round it (see fill_lined)
+func fill_points_lined(pts: PackedVector2Array, ink: Variant, width: float) -> void:
+	if pts.size() < 3:
+		return
+	var dev := _xf * pts
+	var k := sqrt(absf(_xf.determinant()))
+	for grown in Geometry2D.offset_polygon(dev, width * k, Geometry2D.JOIN_ROUND):
+		_fill_poly(grown, ink)
+	_fill_poly(dev, fill_style)
+
+
 func fill_rect(x: float, y: float, w: float, h: float) -> void:
 	var poly := PackedVector2Array([_xf * Vector2(x, y), _xf * Vector2(x + w, y),
 		_xf * Vector2(x + w, y + h), _xf * Vector2(x, y + h)])

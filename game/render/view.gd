@@ -103,11 +103,11 @@ func kept(key: String, fn: Callable) -> void:
 ## a kept drawing that slides at a parallax: `fn` subtracts cam * par from x
 ## and cam_y * par from y, as a background layer does; it's drawn once, with
 ## both at zero, and placed moved by them. `alpha` fades it as a whole.
-func kept_parallax(key: String, par: float, fn: Callable, alpha := 1.0) -> void:
+func kept_parallax(key: String, par: float, fn: Callable, alpha := 1.0, dy := 0.0) -> void:
 	var record := func(): _whole_layer(fn, par)
 	if kept_log != null:
 		kept_log.append([key, record])
-	var at := Transform2D(0.0, Vector2(-(cam * par + KEEP_ORIGIN), -cam_y * par))
+	var at := Transform2D(0.0, Vector2(-(cam * par + KEEP_ORIGIN), -cam_y * par + dy))
 	if not c.keep(look + " " + key, record, at, alpha):
 		c.save()
 		c.global_alpha *= alpha
@@ -167,6 +167,20 @@ func blob(x: float, y: float, rx: float, ry: float, rot := 0.0) -> void:
 		for i in 12:
 			_unit_circle.append(Vector2.from_angle(TAU * i / 12))
 	c.fill_points(Transform2D(rot, Vector2(rx, ry), 0.0, Vector2(x, y)) * _unit_circle)
+
+
+## a blob with an ink line round it (Canvas2D.fill_points_lined)
+func blob_lined(x: float, y: float, rx: float, ry: float, ink: Variant, width: float, rot := 0.0) -> void:
+	if _unit_circle.is_empty():
+		blob(-1e6, -1e6, 0, 0)
+	c.fill_points_lined(Transform2D(rot, Vector2(rx, ry), 0.0, Vector2(x, y)) * _unit_circle, ink, width)
+
+
+## the ink for a colour: the same hue, much darker - as the board's
+## illustrations line each shape in a deeper shade of itself
+static func ink(col: Variant) -> Color:
+	var cc := Color(col) if col is String else col as Color
+	return Color.from_hsv(cc.h, minf(1.0, cc.s * 1.1 + 0.1), cc.v * 0.28, 1.0)
 
 
 func glow(x: float, y: float, r: float, color: Variant, alpha: float) -> void:

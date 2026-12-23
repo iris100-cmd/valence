@@ -147,8 +147,16 @@ static func draw_air(v: View) -> void:
 		_leaves(v, w[3])
 	if open > 0.02:
 		_butterflies(v, open)
-		# (not over Firstlight: its own autumn trees frame it)
-		v.kept_parallax("canopy", 1.15, func(): _canopy(v), open * (1.0 - w[3]))
+		# Only over the forest road - between the cave's mouth and Firstlight,
+		# down at the road's height - and held to the top of the view. (Placed
+		# at one height in the world, it floated across the cliff at the Spine,
+		# leaves and vines in the middle of the sky.)
+		var mid_x: float = v.cam + W / 2
+		var forest: float = View.clamp(minf(mid_x - (v.K.CAVE_MOUTH + 100), (v.K.TOWN_X0 - 250) - mid_x) / 300, 0, 1)
+		var level: float = View.clamp(1 - absf(v.cam_y + 50) / 250, 0, 1)
+		var canopy: float = open * forest * level * (1.0 - w[3])
+		if canopy > 0.01:
+			v.kept_parallax("canopy", 1.15, func(): _canopy(v), canopy, v.cam_y * 1.15)
 		v.kept_parallax("foreground open", 1.25, func(): Scenery.foreground(v, false), open)
 	if cave > 0.02:
 		v.kept_parallax("cave vines", 0.95, func(): _cave_vines(v), cave)
@@ -161,6 +169,7 @@ static func draw_air(v: View) -> void:
 	c.fill_rect(0, 0, W, H)
 	c.save()
 	c.global_composite_operation = "lighter"
+	_orbs(v, cave, open, w[2])
 	if cave > 0.02:
 		_mouth(v, cave)
 		_spores(v, cave, "#6ff6ff", 0.9, 900, 2)
@@ -238,8 +247,10 @@ static func _town_trees(v: View) -> void:
 	var r := v.seeded(7341)
 	var x: float = K.TOWN_X0 - 320
 	while x < K.TOWN_X1 + 320:
-		var rr := v.seeded(int(x) + 3)
-		Scenery.tree(v, x - v.cam, K.TOWN_Y + 2, rr, Scenery.AUTUMN_LEAVES, 0.36 + r.next() * 0.14)
+		var rr := v.seeded(hash(int(x) + 3))
+		# (no willows: in autumn one looked like a mushroom, dripping)
+		Scenery.tree(v, x - v.cam, K.TOWN_Y + 2, rr, Scenery.AUTUMN_LEAVES, 0.36 + r.next() * 0.14, 0.0,
+			Scenery.BARK, false)
 		x += 80 + r.next() * 80
 
 
@@ -377,8 +388,9 @@ static func solid_detail(v: View, s: Dictionary) -> void:
 			c.ellipse(x - v.cam - w * 0.2, sy - w * 0.22, w * 0.55, w * 0.25, 0, 0, TAU)
 			c.fill()
 			x += 70 + r.next() * 120
-	# roots and vines hanging from under a ledge
-	if s.h < 80 and s.y < K.FLOOR_Y - 20:
+	# roots hanging from under a ledge of earth (not stone: under the Spine's
+	# rock ledges they made no sense)
+	if s.h < 80 and s.y < K.FLOOR_Y - 20 and not s.rock and not s.oneway:
 		var rx: float = s.x + 4 + r.next() * 20
 		while rx < s.x + s.w - 4:
 			var rl: float = 8 + r.next() * 30
@@ -581,7 +593,7 @@ static func _midground(v: View) -> void:
 	var spacing := 190.0
 	var first := int(floorf((span - 300) / spacing))
 	for cell in range(first, first + int(ceilf((v.W + 600) / spacing)) + 1):
-		var r := v.seeded(6151 + cell * 23)
+		var r := v.seeded(hash(6151 + cell * 23))       # (scrambled: neighbouring seeds draw alike)
 		if r.next() < 0.25:
 			continue
 		var x: float = cell * spacing + r.next() * spacing * 0.7 - span
@@ -663,3 +675,27 @@ static func _butterflies(v: View, k: float) -> void:
 			c.fill_style = Color(Color(col), 0.9 * k)
 			v.blob(x - 2.2 * flap, y, 2.4 * flap + 0.3, 2.0)
 			v.blob(x + 2.2 * flap, y, 2.4 * flap + 0.3, 2.0)
+
+
+## Hollow Knight's drifting orbs: big soft discs of light, out of focus,
+## floating slowly through the near air - cyan in the cave, warm in the open,
+## pale green in the Ionworks
+static func _orbs(v: View, cave: float, open: float, works: float) -> void:
+	var c = v.c
+	var t := v.time
+	var col := Color("#9ff8ff") * cave + Color("#fff0c8") * open + Color("#d8ffe0") * works
+	var spacing := 360.0
+	var par := 1.1
+	var span: float = v.cam * par
+	var first := int(floorf((span - 80) / spacing))
+	for cell in range(first, first + int(ceilf((v.W + 160) / spacing)) + 1):
+		var r := v.seeded(hash(2203 + cell))
+		for i in 2:
+			var x: float = cell * spacing + r.next() * spacing - span + sin(t * 0.2 + i * 2.0 + cell) * 30
+			var y: float = 40 + r.next() * (v.H - 80) + sin(t * 0.3 + cell * 1.3 + i) * 20
+			var rad: float = 10 + r.next() * 22
+			var a: float = (0.05 + r.next() * 0.07) * (0.7 + 0.3 * sin(t * 0.8 + cell + i))
+			c.fill_style = Color(col, a * 0.6)
+			v.blob(x, y, rad * 1.4, rad * 1.4)
+			c.fill_style = Color(col, a)
+			v.blob(x, y, rad, rad)
